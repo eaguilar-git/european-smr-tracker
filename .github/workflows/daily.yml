@@ -1,0 +1,43 @@
+name: Daily update
+
+# Runs the pipeline in docs/PIPELINE.md. For now in log-only mode: it collects, deduplicates and
+# screens news, then commits the run log (runs/) and state (pipeline/state/). The workbook is not changed.
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC = 06:00 UK in winter, 07:00 in summer
+  workflow_dispatch:
+    inputs:
+      weekly:
+        description: "Also read the weekly sources"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Screening tests
+        run: python -m pytest pipeline/tests -q
+      - name: Run pipeline (log-only)
+        run: python pipeline/run.py --mode log-only ${{ inputs.weekly && '--weekly' || '' }}
+      - name: Commit run log
+        run: |
+          git config user.name "smr-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs pipeline/state
+          git diff --cached --quiet || git commit -m "Daily run $(date -u +%F) (log-only)"
+          git push

@@ -1,0 +1,124 @@
+# Sources the daily pipeline reads. See docs/PIPELINE.md, section "Sources".
+#
+# tier:  1 regulator or government, 2 developer/vendor/utility, 3 trusted trade press, 4 discovery only (never cited)
+# kind:  rss  = a feed; every new item is collected
+#        page = a web page with no feed; the pipeline stores a fingerprint and collects the page when it changes
+# every: daily or weekly
+#
+# Feed addresses marked "verify" are checked on the first runs: the run log reports any feed that fails,
+# and the address is corrected here.
+
+sources:
+  # ---- Tier 3: trusted trade press (main daily intake) ----
+  - id: wnn
+    name: World Nuclear News
+    tier: 3
+    kind: rss
+    url: https://www.world-nuclear-news.org/rss
+    every: daily
+  - id: wnn_regulation
+    name: World Nuclear News, Regulation and Safety
+    tier: 3
+    kind: rss
+    url: https://www.world-nuclear-news.org/Regulation-Safety?rss=feed
+    every: daily
+  - id: nei
+    name: NEI Magazine
+    tier: 3
+    kind: rss
+    url: https://www.neimagazine.com/feed/
+    every: daily
+  - id: nucnet
+    name: NucNet
+    tier: 3
+    kind: rss
+    url: https://www.nucnet.org/news/rss   # verify
+    every: daily
+  - id: ans
+    name: ANS Nuclear Newswire
+    tier: 3
+    kind: rss
+    url: https://www.ans.org/news/feed/
+    every: daily
+
+  # ---- Tier 1: regulators and governments ----
+  - id: asnr_smr
+    name: ASNR, SMR projects page
+    tier: 1
+    kind: page
+    url: https://regulation-oversight.asnr.fr/oversight/small-modular-reactors/smr-projects
+    every: daily
+  - id: onr_news
+    name: Office for Nuclear Regulation, news
+    tier: 1
+    kind: rss
+    url: https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=office-for-nuclear-regulation
+    every: daily
+  - id: uk_anp
+    name: UK Advanced Nuclear Pipeline, list of projects
+    tier: 1
+    kind: page
+    url: https://www.gov.uk/government/publications/uk-advanced-nuclear-pipeline-projects/uk-advanced-nuclear-pipeline-list-of-projects
+    every: weekly
+  - id: gov_se
+    name: Government of Sweden, press releases
+    tier: 1
+    kind: rss
+    url: https://www.regeringen.se/Filter/RssFeed?filterType=Taxonomy&filterByType=FilterablePageBase&preFilteredCategories=1324&rootPageReference=0   # verify
+    every: daily
+  - id: paa
+    name: PAA (Polish nuclear regulator), news
+    tier: 1
+    kind: page
+    url: https://www.gov.pl/web/paa/wiadomosci   # verify
+    every: daily
+  - id: ensreg
+    name: ENSREG, SMR task force page
+    tier: 1
+    kind: page
+    url: https://www.ensreg.eu/   # verify: point at the SMR dashboard page
+    every: weekly
+  - id: nea_smr
+    name: OECD NEA, SMR dashboard
+    tier: 1
+    kind: page
+    url: https://www.oecd-nea.org/jcms/pl_122015/release-of-the-nea-small-modular-reactor-digital-dashboard-fourth-edition
+    every: weekly
+
+  # ---- Tier 2: developers, vendors and utilities ----
+  - id: rr_smr
+    name: Rolls-Royce SMR, press
+    tier: 2
+    kind: page
+    url: https://www.rolls-royce-smr.com/press
+    every: daily
+  - id: gevh
+    name: GE Vernova, press releases
+    tier: 2
+    kind: page
+    url: https://www.gevernova.com/news/press-releases
+    every: daily
+  - id: fortum
+    name: Fortum, media
+    tier: 2
+    kind: page
+    url: https://www.fortum.com/media
+    every: daily
+  - id: cez
+    name: ČEZ, news
+    tier: 2
+    kind: page
+    url: https://www.cez.cz/en/media/press-releases   # verify
+    every: daily
+  - id: last_energy
+    name: Last Energy, news
+    tier: 2
+    kind: page
+    url: https://www.lastenergy.com/news-press
+    every: daily
+  - id: steady
+    name: Steady Energy, news
+    tier: 2
+    kind: page
+    url: https://www.steadyenergy.com/news
+    every: daily

@@ -6,7 +6,17 @@ A sourced tracker of small modular reactor (SMR) projects, signals and designs i
 - **Data:** `SMR_Pipeline_Tracker_data.xlsx` is the single source of truth. See its *Read me* sheet for definitions.
 - **Build:** `tracker_build/` holds the page template, the build script and map data.
 - **Tests:** `tests/` holds browser checks for the dashboard.
-- **Daily update pipeline:** specified in [`docs/PIPELINE.md`](docs/PIPELINE.md). Code to follow in `pipeline/`.
+- **Daily update pipeline:** specified in [`docs/PIPELINE.md`](docs/PIPELINE.md); code in `pipeline/`, schedule in `.github/workflows/daily.yml`. Each run writes `runs/YYYY-MM-DD.json` (every item and its decision) and `runs/YYYY-MM-DD.md` (the digest).
+
+## Pipeline status
+
+| Step | Status |
+| --- | --- |
+| 1 to 3: collect, deduplicate, screen (`collect.py`, `screen.py`, sources in `sources.yaml`) | Running daily, log-only |
+| 4 to 8: match, classify, extract, validate, write | Next |
+| 9 to 10: build, test, publish; weekly digest email | After that |
+
+Run it by hand: `python pipeline/run.py --mode log-only [--weekly]`. Screening tests: `python -m pytest pipeline/tests -q`.
 
 ## Rebuild the dashboard
 
