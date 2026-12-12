@@ -78,7 +78,10 @@ def say(c):
 def collect(today, days):
     since = today - dt.timedelta(days=days)
     runs = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*.json"))):
+    def _order(p):  # 2026-12-12.json is the day's first run, then -2, -3 ...
+        b = os.path.basename(p)[:-5]
+        return (b[:10], int(b[11:] or 1) if b[11:].isdigit() or not b[11:] else 0)
+    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*.json")), key=_order):
         try:
             d = dt.date.fromisoformat(os.path.basename(p)[:10])
         except ValueError:
@@ -89,11 +92,10 @@ def collect(today, days):
     written = [c for r in runs for c in r.get("written", [])]
     done = {c["record_id"] for c in written}
     held = [c for r in runs for c in r.get("held", []) if c["record_id"] not in done]  # record later written: resolved
-    fails = {}
-    for r in runs:
-        for h in r.get("health", []):
-            if not h["ok"]:
-                fails.setdefault(h["source"], h["detail"])
+    fails = {}  # only sources still failing in the latest run; earlier failures since fixed are not news
+    for h in (runs[-1].get("health", []) if runs else []):
+        if not h["ok"]:
+            fails[h["source"]] = h["detail"]
     items = sum(len(r.get("items", [])) for r in runs)
     passed = sum(1 for r in runs for i in r.get("items", []) if i.get("screen", {}).get("decision") == "pass")
     usage = [r.get("usage") or {} for r in runs]
