@@ -103,10 +103,13 @@ def main(argv=None):
     if a.mode == "write":
         result = model_pass(items, day)
     os.makedirs(RUNS, exist_ok=True)
-    with open(os.path.join(RUNS, f"{day}.json"), "w", encoding="utf-8") as f:
+    name, n = f"{day}", 2
+    while os.path.exists(os.path.join(RUNS, name + ".json")):  # a second run on the same day keeps the first log
+        name, n = f"{day}-{n}", n + 1
+    with open(os.path.join(RUNS, name + ".json"), "w", encoding="utf-8") as f:
         json.dump({"date": day.isoformat(), "mode": a.mode, "health": health, "items": items, **result}, f,
                   ensure_ascii=False, indent=1)
-    with open(os.path.join(RUNS, f"{day}.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(RUNS, name + ".md"), "w", encoding="utf-8") as f:
         f.write(digest_md(day, items, health, result, a.mode))
     n = sum(1 for i in items if i["screen"]["decision"] == "pass")
     print(f"{day}: {len(items)} items, {n} passed, {sum(1 for h in health if not h['ok'])} sources failed")

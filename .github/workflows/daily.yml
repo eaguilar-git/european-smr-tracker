@@ -61,7 +61,7 @@ jobs:
         if: steps.build.outcome == 'failure'
         run: |
           git checkout -- SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html
-          echo "Build or browser checks failed; workbook changes discarded." >> "runs/$(date -u +%F).md"
+          echo "Build or browser checks failed; workbook changes discarded." >> "$(ls -t runs/*.md | head -1)"
       - name: Publish and commit
         run: |
           cp SMR_Pipeline_Tracker.html docs/index.html
