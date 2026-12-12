@@ -29,7 +29,7 @@ One run a day, at 06:00 UK time (01:00 New York), takes ten steps. Each step wri
 6. **Extract.** Fill the exact fields the rule needs (date, value, note, source details). Each field must be stated in the source text. Nothing is inferred.
 7. **Validate.** Run the checks in the Safeguards section. A change that fails is not written and goes to the run log as "Held: failed check".
 8. **Write.** Apply the change to the workbook. Add or reuse the Sources row, add a Change log row, and add a Coverage check row for any new record.
-9. **Build and test.** Run `build_tracker.py`, then the browser tests. If either fails, the run stops and the dashboard stays on yesterday's version.
+9. **Build and test.** Run `build_tracker.py`, then the browser tests. If either fails, the day's workbook changes are thrown away and the dashboard stays on yesterday's version, because the code cannot always tell which change broke it. The day's articles go back in the queue and are read again at the next run. An article that fails twice is set aside, kept out of the queue and named in the digest for a person to look at.
 10. **Publish.** Commit the workbook, the built HTML and the run log to GitHub, and publish the dashboard. A short daily digest lists what changed.
 
 ## Sources

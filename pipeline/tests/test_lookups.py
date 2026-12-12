@@ -93,3 +93,38 @@ def test_collect_page_source_sends_only_new_text(tmp_path, monkeypatch):
     assert detail == "changed: 1 new line"
     assert items[0]["summary"] == "Otrera filed a safety options file." and items[0]["page_change"]
     assert out[3] == ([], "changed: lines removed only, nothing new")
+
+
+def test_requeue_puts_failed_items_back_then_sets_aside(tmp_path, monkeypatch):
+    import json
+    import requeue
+    monkeypatch.setattr(collect, "STATE", str(tmp_path))
+    (tmp_path / "pages").mkdir()
+    url = "https://www.world-nuclear-news.org/articles/lodz"
+    seen = {collect.norm_url(url): "2026-12-12", "https://other": "2026-12-12"}
+    (tmp_path / "seen.json").write_text(json.dumps(seen))
+    (tmp_path / "pages.json").write_text(json.dumps({"asnr_smr": "newfp"}))
+    (tmp_path / "pages" / "asnr_smr.txt").write_text("old\nnew line")
+    log = {"date": "2026-12-13", "items": [
+        {"url": url, "title": "Lodz", "source": "wnn", "screen": {"decision": "pass"}},
+        {"url": "https://x/asnr", "title": "ASNR", "source": "asnr_smr", "summary": "new line", "page_change": True,
+         "screen": {"decision": "pass"}},
+        {"url": "https://other", "title": "Other", "source": "wnn", "screen": {"decision": "out"}}]}
+    committed = {"state/pages.json": json.dumps({"asnr_smr": "oldfp"}), "state/pages/asnr_smr.txt": "old"}.get
+    back, aside = requeue.requeue(log, committed)
+    assert len(back) == 2 and aside == []
+    assert json.loads((tmp_path / "seen.json").read_text()) == {"https://other": "2026-12-12"}
+    assert json.loads((tmp_path / "pages.json").read_text()) == {"asnr_smr": "oldfp"}
+    assert (tmp_path / "pages" / "asnr_smr.txt").read_text() == "old"
+    back, aside = requeue.requeue(log, committed)  # second failure: set aside
+    assert back == [] and len(aside) == 2
+    assert set(json.loads((tmp_path / "set_aside.json").read_text())) == {collect.norm_url(url), "page:asnr_smr:new line"}
+
+
+def test_clear_forgets_past_failures(tmp_path, monkeypatch):
+    import json
+    import requeue
+    monkeypatch.setattr(collect, "STATE", str(tmp_path))
+    (tmp_path / "retries.json").write_text(json.dumps({"https://a": 1, "https://b": 1}))
+    requeue.clear({"items": [{"url": "https://a", "source": "wnn", "screen": {"decision": "pass"}}]})
+    assert json.loads((tmp_path / "retries.json").read_text()) == {"https://b": 1}

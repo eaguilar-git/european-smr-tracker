@@ -3,7 +3,8 @@ name: Daily update
 # The pipeline in docs/PIPELINE.md. With the ANTHROPIC_API_KEY secret set it runs in write mode:
 # collect, screen, extract with Claude, validate, write the workbook, rebuild, test and publish.
 # Without the secret it runs log-only. If the build or the browser checks fail, the workbook and
-# dashboard changes are discarded and only the run log is committed.
+# dashboard changes are discarded, the day's articles go back in the queue (pipeline/requeue.py)
+# and only the run log and queue state are committed.
 on:
   schedule:
     - cron: "0 6 * * *"   # 06:00 UTC = 06:00 UK in winter, 07:00 in summer
@@ -61,7 +62,10 @@ jobs:
         if: steps.build.outcome == 'failure'
         run: |
           git checkout -- SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html
-          echo "Build or browser checks failed; workbook changes discarded." >> "$(ls -t runs/*.md | head -1)"
+          python pipeline/requeue.py "$(ls -t runs/*.json | head -1)"
+      - name: Clear retry counts after a good build
+        if: steps.build.outcome == 'success'
+        run: python pipeline/requeue.py --clear "$(ls -t runs/*.json | head -1)"
       - name: Publish and commit
         run: |
           cp SMR_Pipeline_Tracker.html docs/index.html
