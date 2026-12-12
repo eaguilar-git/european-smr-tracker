@@ -1,7 +1,9 @@
 name: Daily update
 
-# Runs the pipeline in docs/PIPELINE.md. For now in log-only mode: it collects, deduplicates and
-# screens news, then commits the run log (runs/) and state (pipeline/state/). The workbook is not changed.
+# The pipeline in docs/PIPELINE.md. With the ANTHROPIC_API_KEY secret set it runs in write mode:
+# collect, screen, extract with Claude, validate, write the workbook, rebuild, test and publish.
+# Without the secret it runs log-only. If the build or the browser checks fail, the workbook and
+# dashboard changes are discarded and only the run log is committed.
 on:
   schedule:
     - cron: "0 6 * * *"   # 06:00 UTC = 06:00 UK in winter, 07:00 in summer
@@ -11,6 +13,11 @@ on:
         description: "Also read the weekly sources"
         type: boolean
         default: false
+      mode:
+        description: "write or log-only"
+        type: choice
+        options: [write, log-only]
+        default: write
 
 permissions:
   contents: write
@@ -22,22 +29,44 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: pip install -r requirements.txt
-      - name: Screening tests
+      - name: Pipeline tests
         run: python -m pytest pipeline/tests -q
-      - name: Run pipeline (log-only)
-        run: python pipeline/run.py --mode log-only ${{ inputs.weekly && '--weekly' || '' }}
-      - name: Commit run log
+      - name: Run pipeline
         run: |
+          WEEKLY=""
+          if [ "${{ inputs.weekly }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then WEEKLY="--weekly"; fi
+          python pipeline/run.py --mode "${{ inputs.mode || 'write' }}" $WEEKLY
+      - name: Build dashboard
+        id: build
+        continue-on-error: true
+        run: |
+          python tracker_build/build_tracker.py
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          ./tests/run_all.sh
+      - name: Discard data changes if build or checks failed
+        if: steps.build.outcome == 'failure'
+        run: |
+          git checkout -- SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html
+          echo "Build or browser checks failed; workbook changes discarded." >> "runs/$(date -u +%F).md"
+      - name: Publish and commit
+        run: |
+          cp SMR_Pipeline_Tracker.html docs/index.html
           git config user.name "smr-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add runs pipeline/state
-          git diff --cached --quiet || git commit -m "Daily run $(date -u +%F) (log-only)"
+          git add runs pipeline/state SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html docs/index.html
+          git diff --cached --quiet || git commit -m "Daily run $(date -u +%F)"
           git push

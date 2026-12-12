@@ -1,0 +1,28 @@
+name: Weekly digest email
+
+# Emails a summary of the past seven daily runs. Needs these repository secrets:
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD  (for Gmail: smtp.gmail.com, 465, the address, an app password)
+#   DIGEST_TO                                     (recipient address; kept secret because the repository is public)
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays 12:00 UTC (07:00 New York)
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send digest
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: python pipeline/weekly_digest.py

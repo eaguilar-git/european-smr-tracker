@@ -17,6 +17,7 @@ sources:
     url: https://www.world-nuclear-news.org/rss
     every: daily
   - id: wnn_regulation
+    enabled: false   # feed empty; the main WNN feed covers it (first run, 12 Dec 2026)
     name: World Nuclear News, Regulation and Safety
     tier: 3
     kind: rss
@@ -29,6 +30,7 @@ sources:
     url: https://www.neimagazine.com/feed/
     every: daily
   - id: nucnet
+    enabled: false   # feed address not found (404); find the right one (first run, 12 Dec 2026)
     name: NucNet
     tier: 3
     kind: rss
@@ -79,6 +81,7 @@ sources:
     url: https://www.ensreg.eu/   # verify: point at the SMR dashboard page
     every: weekly
   - id: nea_smr
+    enabled: false   # site blocks automated reads (403) (first run, 12 Dec 2026)
     name: OECD NEA, SMR dashboard
     tier: 1
     kind: page
@@ -87,6 +90,7 @@ sources:
 
   # ---- Tier 2: developers, vendors and utilities ----
   - id: rr_smr
+    enabled: false   # site blocks automated reads (403); WNN and NEI cover its news (first run, 12 Dec 2026)
     name: Rolls-Royce SMR, press
     tier: 2
     kind: page
@@ -99,6 +103,7 @@ sources:
     url: https://www.gevernova.com/news/press-releases
     every: daily
   - id: fortum
+    enabled: false   # page address not found (404); find the right one (first run, 12 Dec 2026)
     name: Fortum, media
     tier: 2
     kind: page
@@ -111,6 +116,7 @@ sources:
     url: https://www.cez.cz/en/media/press-releases   # verify
     every: daily
   - id: last_energy
+    enabled: false   # page address not found (404); find the right one (first run, 12 Dec 2026)
     name: Last Energy, news
     tier: 2
     kind: page

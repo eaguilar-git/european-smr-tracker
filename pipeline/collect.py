@@ -71,6 +71,8 @@ def collect(today=None, weekly=None, fetch=None):
     pages = _load("pages.json", {})
     items, health = [], []
     for s in load_sources():
+        if s.get("enabled") is False:
+            continue
         if s.get("every") == "weekly" and not weekly:
             continue
         try:

@@ -12,11 +12,15 @@ A sourced tracker of small modular reactor (SMR) projects, signals and designs i
 
 | Step | Status |
 | --- | --- |
-| 1 to 3: collect, deduplicate, screen (`collect.py`, `screen.py`, sources in `sources.yaml`) | Running daily, log-only |
-| 4 to 8: match, classify, extract, validate, write | Next |
-| 9 to 10: build, test, publish; weekly digest email | After that |
+| 1 to 3: collect, deduplicate, screen (`collect.py`, `screen.py`, sources in `sources.yaml`) | Built |
+| 4 to 6: match, classify, extract with Claude (`extract.py`; rules read from `docs/PIPELINE.md`) | Built; runs once the `ANTHROPIC_API_KEY` secret is set |
+| 7 to 8: validate and write, with Change log and Coverage check rows (`apply.py`) | Built |
+| 9 to 10: build, browser checks, publish (`.github/workflows/daily.yml`) | Built; a failed build discards that day's data changes |
+| Weekly digest email (`weekly_digest.py`, `.github/workflows/weekly-digest.yml`) | Built; needs the SMTP and `DIGEST_TO` secrets |
 
-Run it by hand: `python pipeline/run.py --mode log-only [--weekly]`. Screening tests: `python -m pytest pipeline/tests -q`.
+**Repository secrets.** `ANTHROPIC_API_KEY` (Claude, for the extraction step). For the weekly email: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `DIGEST_TO`. The recipient is a secret because the repository is public.
+
+Run it by hand: `python pipeline/run.py --mode write|log-only [--weekly]`. Screening tests: `python -m pytest pipeline/tests -q`.
 
 ## Rebuild the dashboard
 

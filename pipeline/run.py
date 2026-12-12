@@ -2,7 +2,9 @@
 
 Modes
   log-only  steps 1 to 3: collect, deduplicate, screen; write the run log and digest. The workbook is not touched.
-  write     all ten steps (match, classify, extract, validate, write, build, publish). Not built yet.
+  write     also steps 4 to 8: Claude reads each item that passed (extract.py), and every proposed change is
+            checked and written to the workbook (apply.py). The workflow then rebuilds, tests and publishes.
+            Needs ANTHROPIC_API_KEY; without it the run falls back to log-only.
 
 Usage: python pipeline/run.py [--mode log-only] [--date YYYY-MM-DD] [--weekly]
 """
@@ -21,14 +23,53 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join(ROOT, "runs")
 
 
-def digest_md(day, items, health):
+def model_pass(items, day):
+    """Steps 4 to 8 for every item that passed the screen."""
+    from apply import Applier, Workbook
+    from extract import Extractor, fetch_article, load_rows, record_context
+    wbk = Workbook()
+    ap = Applier(wbk, run_id=f"{day}", today=day)
+    ex = Extractor()
+    usage = {"input": 0, "output": 0, "cache_read": 0}
+    for it in [i for i in items if i["screen"]["decision"] == "pass"]:
+        text = fetch_article(it["url"]) if not it.get("page_change") else it.get("summary", "")
+        source_text = " ".join([it.get("title") or "", it.get("summary") or "", text])
+        try:
+            res = ex.extract(it, text, record_context(load_rows(), it["screen"]["matches"], it["screen"]["countries"]))
+        except Exception as e:  # one bad item never stops the run
+            it["model"] = {"error": f"{type(e).__name__}: {e}"[:300]}
+            continue
+        for k in usage:
+            usage[k] += (res.get("usage") or {}).get(k, 0)
+        it["model"] = {k: res.get(k) for k in ("relevant", "reason", "event_date", "error")}
+        if res.get("relevant"):
+            it["changes"] = ap.apply_item(it, res, source_text)
+            wbk.save()  # later items see this item's changes
+    ap.stamp()
+    wbk.save()
+    return {"written": ap.written, "held": ap.held, "flagged": ap.flags, "usage": usage}
+
+
+def digest_md(day, items, health, result=None, mode="log-only"):
+    result = result or {}
     passed = [i for i in items if i["screen"]["decision"] == "pass"]
     out = [i for i in items if i["screen"]["decision"] == "out"]
     bad = [h for h in health if not h["ok"]]
     L = [f"# Daily run {day}", "", f"**{len(items)} new items collected, {len(passed)} passed the relevance filter, "
-         f"{len(out)} out of scope.** Mode: log-only (the workbook was not changed).", ""]
+         f"{len(out)} out of scope.** Mode: {mode}" + (" (the workbook was not changed)." if mode == "log-only" else
+         f": {len(result.get('written', []))} changes written, {len(result.get('held', []))} held, "
+         f"{len(result.get('flagged', []))} flagged."), ""]
+    for title, key in (("Written", "written"), ("Flagged for extra care", "flagged"), ("Held (not written)", "held")):
+        rows = result.get(key) or []
+        if rows:
+            L += [f"## {title}", "", "| Record | Change | Detail | Source |", "| --- | --- | --- | --- |"]
+            for c in rows:
+                det = "; ".join(f"{k}={v}" for k, v in c["fields"].items())[:160].replace("|", "/")
+                extra = c.get("flag") if key == "flagged" else (c["outcome"] if key == "held" else "")
+                L.append(f"| {c['record_id']} | {c['op']} | {det}{' (' + extra + ')' if extra else ''} | [link]({c['item']}) |")
+            L.append("")
     if passed:
-        L += ["## Passed (would go to the model pass)", "", "| Source | Item | Why |", "| --- | --- | --- |"]
+        L += ["## Passed the relevance filter", "", "| Source | Item | Why |", "| --- | --- | --- |"]
         for i in passed:
             t = (i["title"] or "").replace("|", "/")
             L.append(f"| {i['source_name']} | [{t}]({i['url']}) | {i['screen']['reason']} |")
@@ -50,19 +91,23 @@ def main(argv=None):
     ap.add_argument("--date")
     ap.add_argument("--weekly", action="store_true")
     a = ap.parse_args(argv)
-    if a.mode == "write":
-        sys.exit("write mode is not built yet: run with --mode log-only")
+    if a.mode == "write" and not os.environ.get("ANTHROPIC_API_KEY"):
+        print("ANTHROPIC_API_KEY not set: running log-only")
+        a.mode = "log-only"
     day = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
     items, health = collect(today=day, weekly=True if a.weekly else None)
     sc = Screener(load_vocab())
     for it in items:
         it["screen"] = sc.screen(it)
+    result = {}
+    if a.mode == "write":
+        result = model_pass(items, day)
     os.makedirs(RUNS, exist_ok=True)
     with open(os.path.join(RUNS, f"{day}.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": day.isoformat(), "mode": a.mode, "health": health, "items": items}, f,
+        json.dump({"date": day.isoformat(), "mode": a.mode, "health": health, "items": items, **result}, f,
                   ensure_ascii=False, indent=1)
     with open(os.path.join(RUNS, f"{day}.md"), "w", encoding="utf-8") as f:
-        f.write(digest_md(day, items, health))
+        f.write(digest_md(day, items, health, result, a.mode))
     n = sum(1 for i in items if i["screen"]["decision"] == "pass")
     print(f"{day}: {len(items)} items, {n} passed, {sum(1 for h in health if not h['ok'])} sources failed")
 
