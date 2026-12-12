@@ -13,6 +13,7 @@ import unicodedata
 import requests
 from openpyxl import load_workbook
 
+import checks  # noqa: E402
 from build_keys import MILESTONE_KEYS, MILESTONE_LABEL
 from vocab import EUROPE, XLSX
 
@@ -139,6 +140,8 @@ class Applier:
     # ---------- checks ----------
     def check(self, item, ch, f, text):
         op, rid = ch["op"], ch["record_id"]
+        if checks.was_rejected(rid, op, item.get("url")):
+            return "A reviewer undid this change from this source before"
         if item["tier"] > 3:
             return "Source is Tier 4 (discovery only)"
         q = norm(ch.get("supporting_quote"))
@@ -372,7 +375,12 @@ class Applier:
             else:
                 sid = sid or self.source_id(item, result.get("source_organisation"))
                 flag = self.flag_for(item, ch, f)
+                spec = checks.undo_spec(self.w, ch["op"], ch["record_id"], f) if checks.needs_check(flag) else None
                 self.write(item, ch, f, sid, flag)
+                if spec is not None:
+                    from weekly_digest import say
+                    entry["check_no"] = checks.add(self.w, self.run_id, self.today, ch["record_id"], ch["op"],
+                                                   say({"op": ch["op"], "fields": f}), flag, sid, spec, item["url"])
                 self.per_record[ch["record_id"]] = self.per_record.get(ch["record_id"], 0) + 1
                 entry.update(outcome="written", source_id=sid, flag=flag)
                 self.written.append(dict(entry, item=item["url"]))

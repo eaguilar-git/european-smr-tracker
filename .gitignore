@@ -4,4 +4,4 @@ __pycache__/
 .DS_Store
 ~$*.xlsx
 .pytest_cache/
-runs/digest_preview.html
+runs/digest_preview*.html

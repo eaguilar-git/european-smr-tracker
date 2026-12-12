@@ -146,7 +146,16 @@ Every change can be traced to an article and undone in one step. Three records m
 - **Run log.** One file per run in the repository (`runs/YYYY-MM-DD.json`): every item collected, its relevance decision and reason, and what it became (written, held or out of scope).
 - **Git history.** Each run is one commit with the workbook, the built HTML and the run log. Reverting a run means reverting its commit.
 
-**Daily digest.** A short note after each run, in plain language: what changed (grouped by country), what was held and why, and what was flagged for extra care. Each day's digest is saved as a file in the repository, and a weekly email summarises the week.
+**Daily digest.** A short note after each run, in plain language: what changed (grouped by country), what was held and why, and what was flagged for extra care. Each day's digest is saved as a file in the repository.
+
+**Two weekly emails.** The *manager* email (to `DIGEST_TO`) has everything: the numbers, model cost, open checks, what changed, what was held back and any source still failing. The *user* email (Bcc to the addresses in `DIGEST_USERS`) has only what changed on the dashboard. Both carry the draft notice and the AI caveat.
+
+**Checks and email replies.** A written change that moves a design to level 3 or higher, moves a project to Licensed to build or further, records a setback or removal, or adds a record also gets a numbered row in the **Checks** sheet (`check_no`, `flagged_on`, `record_id`, `op`, `summary`, `why`, `source_id`, `status`, `resolved_on`, `resolution`, `undo`). The `undo` column holds the exact recipe to reverse the change, taken before it was written. The manager email lists every open check by number, and the manager replies to it:
+
+- `ok 1 3` confirms checks 1 and 3; `ok all` confirms every check in that email.
+- `wrong 2` undoes check 2 on the next daily run: the rows it added are removed or the earlier values put back, the undo is written to the Change log, and the change is not written again from the same source (`pipeline/state/rejected.json`).
+
+Replies are read by `pipeline/replies.py` at the start of each daily run (Gmail IMAP, same app password). A reply counts only if it comes from the `DIGEST_TO` address and its subject still carries the digest's reference code (`[ref XXXXXX]`, made from the mail password, valid 21 days); each reply is used once. If the rebuilt dashboard fails its checks, the undo is discarded with the rest of the day's changes and the reply is read again the next day. After a good build the manager gets a short email saying what was done.
 
 **Existing sheets keep their roles.** Verification stays the record of the Phase 1 clean-up. Coverage check gets a row for every new record the pipeline creates and every reference-list entry it rules out.
 

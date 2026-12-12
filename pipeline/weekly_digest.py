@@ -5,8 +5,10 @@ Summarises the last seven daily runs (runs/*.json) for a person who has two minu
   2. what needs a check (design approvals, licences, setbacks, new records)
   3. every change, grouped by country, in plain words with its source
   4. what was held back and why, and any source that failed
-Sends an HTML email with a plain-text copy by SMTP when the secrets are set; otherwise writes
-runs/digest_preview.html and prints the text.
+Two versions: the manager email (everything, plus numbered checks the manager can clear by replying;
+see pipeline/replies.py) and the user email (only what changed). Sends by SMTP when the secrets are set;
+otherwise writes runs/digest_preview_manager.html and runs/digest_preview_user.html.
+Usage: python pipeline/weekly_digest.py [--only manager|user]
 """
 import datetime as dt
 import glob
@@ -105,55 +107,84 @@ def collect(today, days):
     return dict(runs=len(runs), items=items, passed=passed, written=written, held=held, fails=fails, cost=cost)
 
 
-def build(today=None, days=7, nm=None):
+def load_checks():
+    """All rows of the workbook's Checks sheet (pipeline/checks.py)."""
+    from openpyxl import load_workbook
+    from vocab import XLSX
+    wb = load_workbook(XLSX, read_only=True)
+    if "Checks" not in wb.sheetnames:
+        return []
+    it = wb["Checks"].iter_rows(values_only=True)
+    h = next(it)
+    return [dict(zip(h, r)) for r in it if r and r[0] is not None]
+
+
+def build(today=None, days=7, nm=None, audience="manager", checks_rows=None):
+    """Return (subject, text, html). audience "manager": everything, with numbered checks to reply to.
+    audience "user": only what changed on the dashboard, in plain words."""
+    from replies import ref_code
     today = today or dt.date.today()
     nm = nm if nm is not None else names()
+    mgr = audience == "manager"
     D = collect(today, days)
-    W = D["written"]
-    check = [c for c in W if c.get("flag") and c["flag"] != ROUTINE_FLAG]
+    C = checks_rows if checks_rows is not None else load_checks()
+    undone = {(c["record_id"], c["op"], c["summary"]) for c in C if c.get("status") == "Undone"}
+    W = [c for c in D["written"] if (c["record_id"], c["op"], say(c)) not in undone]
+    open_ = sorted((c for c in C if c.get("status") == "Open"), key=lambda c: int(c["check_no"]))
     records = {c["record_id"] for c in W}
     nm_of = lambda rid: nm.get(rid, (rid, "Other"))  # noqa: E731
     by_place = {}
     for c in W:
         by_place.setdefault(nm_of(c["record_id"])[1], {}).setdefault(c["record_id"], []).append(c)
-    subject = (f"SMR tracker weekly: {len(records)} records changed"
-               + (f", {len(check)} to check" if check else "") + f" (week to {today:%d %b})")
+    new_recs = sum(1 for c in W if c["op"] in ("new_project", "new_design"))
+    setbacks = sum(1 for c in W if c["op"] == "remove_milestone" or (c["op"] == "add_update" and c["fields"].get("grade") == "Setback"))
+    if mgr:
+        subject = (f"SMR tracker weekly (manager): {len(records)} records changed"
+                   + (f", {len(open_)} to check" if open_ else "") + f" (week to {today:%d %b}) [ref {ref_code(today)}]")
+    else:
+        subject = f"SMR tracker weekly: {len(records)} records changed (week to {today:%d %b})"
     repo = os.environ.get("REPO_URL", "https://github.com/eaguilar-git/european-smr-tracker")
-    flag_text = lambda c: "; ".join(x for x in (c.get("flag") or "").split("; ") if x != ROUTINE_FLAG)  # noqa: E731
 
     # ---- plain text ----
-    T = [subject, "", f"{D['runs']} runs. {D['items']} news items collected, {D['passed']} read by Claude. "
-         f"{len(W)} changes to {len(records)} records, {len(D['held'])} held back. Model cost about ${D['cost']:.2f}.", ""]
-    if check:
-        T.append("NEEDS A CHECK")
-        T += [f"- {nm_of(c['record_id'])[0]}: {say(c)} [{flag_text(c)}] {c['item']}" for c in check]
-        T.append("")
+    T = [subject, "", "WORKING DRAFT: not an official CATF product. A draft being prepared by consultant Edgar Aguilar.", ""]
+    if mgr:
+        T += [f"{D['runs']} pipeline runs. {D['items']} news items collected, {D['passed']} read by Claude. "
+              f"{len(W)} changes to {len(records)} records, {len(D['held'])} held back. Model cost about ${D['cost']:.2f}.", ""]
+        if open_:
+            T.append("CHECKS (reply 'ok 1 3' to confirm, 'wrong 2' to undo, 'ok all' to confirm all)")
+            T += [f"  {c['check_no']}. {nm_of(c['record_id'])[0]}: {c['summary']} [{c['why']}]" for c in open_]
+            T.append("")
+    else:
+        T += [f"{len(W)} changes to {len(records)} records this week.", ""]
     for place in sorted(by_place, key=lambda p: (p == "Designs", p)):
         T.append(place.upper())
         for rid, cs in by_place[place].items():
             T.append(f"  {nm_of(rid)[0]}")
             T += [f"  - {say(c)} {c['item']}" for c in cs]
         T.append("")
-    if D["held"]:
-        T.append("HELD BACK (not written)")
+    if mgr and D["held"]:
+        T.append("HELD BACK")
         T += [f"- {nm_of(c['record_id'])[0]}: {c['outcome'][6:]} {c['item']}" for c in D["held"]]
         T.append("")
-    if D["fails"]:
+    if mgr and D["fails"]:
         T += ["SOURCES THAT FAILED: " + ", ".join(D["fails"]), ""]
-    T += ["ABOUT THIS UPDATE: " + AI_CAVEAT, ""]
-    T += [f"Dashboard: {DASHBOARD}", f"Every change with its quote: Change log sheet, {repo}/blob/main/SMR_Pipeline_Tracker_data.xlsx",
-          f"Daily logs: {repo}/tree/main/runs"]
+    T += ["ABOUT THIS UPDATE: " + AI_CAVEAT, "", f"Dashboard: {DASHBOARD}"]
+    if mgr:
+        T += [f"Every change with its quote: Change log sheet, {repo}/blob/main/SMR_Pipeline_Tracker_data.xlsx",
+              f"Daily logs: {repo}/tree/main/runs"]
     text = "\n".join(T)
 
     # ---- HTML (inline styles and tables: email clients ignore style sheets). Styled like the dashboard. ----
     e = html.escape
     BAND, MAGENTA, PAGE, CARD_LINE, FONT = "#0E0C55", "#A3257F", "#F4F6FB", "#E3E8F5", "'DM Sans',Arial,Helvetica,sans-serif"
     a = lambda url, label="source": f'<a href="{e(url)}" style="color:#6A7080;font-size:12px">{e(label)}</a>'  # noqa: E731
-    def kpi(n, label, dark=False):  # noqa: E306
+
+    def kpi(n, label, dark=False):
         bg, fg, sub = (BAND, "#fff", "#C9CBE8") if dark else ("#fff", BAND, MUTED)
         return (f'<td width="33%" style="padding:0 4px"><div style="background:{bg};border:1px solid {BAND if dark else CARD_LINE};'
                 f'border-radius:12px;padding:12px 14px"><div style="font-size:28px;font-weight:700;color:{fg};line-height:1.1">{n}</div>'
                 f'<div style="font-size:13px;color:{sub};margin-top:2px">{label}</div></div></td>')
+
     def card(title, body, note=""):
         return (f'<div style="background:#fff;border:1px solid {CARD_LINE};border-radius:14px;padding:18px 20px;margin:14px 0 0">'
                 f'<div style="font-size:17px;font-weight:700;color:{BAND}">{title}</div>'
@@ -168,18 +199,30 @@ def build(today=None, days=7, nm=None):
          f'<td style="padding:18px 20px 20px;width:90px;vertical-align:middle"><img src="{DASHBOARD}catf-logo.png" alt="Clean Air Task Force" height="36" style="display:block;height:36px;width:auto;border:0"></td>'
          '<td style="padding:18px 20px 20px 4px;vertical-align:middle;color:#fff">'
          '<div style="font-size:18px;font-weight:700">European SMR Pipeline Tracker</div>'
-         f'<div style="font-size:13px;color:#D6D4F0">Weekly update · week to {today:%d %B %Y}</div></td></tr></table></div>',
+         f'<div style="font-size:13px;color:#D6D4F0">{"Manager update" if mgr else "Weekly update"} · week to {today:%d %B %Y}</div></td></tr></table></div>',
          '<div style="max-width:680px;margin:0 auto;padding:0 16px">',
          '<div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A3257F;margin:20px 4px 10px">This week</div>',
-         f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr>'
-         f'{kpi(len(records), "records changed", True)}{kpi(len(check), "need a check")}{kpi(len(D["held"]), "held back")}</tr></table>',
-         f'<p style="color:{MUTED};font-size:13px;margin:10px 4px 0">{D["runs"]} pipeline runs read {D["items"]} news items; '
-         f'{D["passed"]} passed the relevance filter and were read by Claude. Model cost about ${D["cost"]:.2f}.</p>']
-    if check:
-        body = "".join(f'<div style="border-left:3px solid {AMBER};background:#FFF8EC;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0">'
-                       f'<strong>{e(nm_of(c["record_id"])[0])}</strong> · {e(say(c))} '
-                       f'<span style="color:{MUTED};font-size:12px">({e(flag_text(c))})</span> {a(c["item"])}</div>' for c in check)
-        H.append(card("Needs a check", body, "Already on the dashboard. These move a design or project a long way, or add a record, so a second look is worth it."))
+         '<table role="presentation" width="100%" style="border-collapse:collapse"><tr>'
+         + (kpi(len(records), "records changed", True) + kpi(len(open_), "checks open") + kpi(len(D["held"]), "held back") if mgr
+            else kpi(len(records), "records changed", True) + kpi(new_recs, "new records") + kpi(setbacks, "setbacks"))
+         + '</tr></table>']
+    if mgr:
+        H.append(f'<p style="color:{MUTED};font-size:13px;margin:10px 4px 0">{D["runs"]} pipeline runs read {D["items"]} news items; '
+                 f'{D["passed"]} passed the relevance filter and were read by Claude. Model cost about ${D["cost"]:.2f}.</p>')
+        if open_:
+            body = "".join(
+                f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0;background:#FFF8EC;border-left:3px solid {AMBER}"><tr>'
+                f'<td style="width:34px;padding:8px 0 8px 10px;vertical-align:top"><span style="display:inline-block;min-width:22px;text-align:center;background:{BAND};color:#fff;'
+                f'border-radius:999px;font-weight:700;font-size:13px;padding:2px 6px">{e(str(c["check_no"]))}</span></td>'
+                f'<td style="padding:8px 12px 8px 6px;font-size:14px;line-height:1.45;color:#1B2133"><strong>{e(nm_of(c["record_id"])[0])}</strong> · {e(c["summary"] or "")} '
+                f'<span style="color:{MUTED};font-size:12px">({e(c["why"] or "")}; flagged {e(str(c["flagged_on"]))})</span></td></tr></table>' for c in open_)
+            how = (f'<div style="margin-top:12px;background:{PAGE};border-radius:10px;padding:10px 14px;font-size:13px">'
+                   '<b>To clear them, reply to this email</b> with the numbers, for example:<br>'
+                   '<code style="font-size:13px">ok 1 3</code> to confirm &nbsp;·&nbsp; <code style="font-size:13px">wrong 2</code> to undo the change '
+                   '&nbsp;·&nbsp; <code style="font-size:13px">ok all</code> to confirm every check<br>'
+                   f'<span style="color:{MUTED}">Replies are read at the next daily run (06:00 UTC); you get a short note of what was done. '
+                   'An undone change is logged and not written again from the same source.</span></div>')
+            H.append(card("Checks open", body + how, "Already on the dashboard. These move a design or project a long way, add a record or record a setback, so a second look is worth it."))
     if W:
         body = []
         for place in sorted(by_place, key=lambda p: (p == "Designs", p)):
@@ -192,34 +235,29 @@ def build(today=None, days=7, nm=None):
         H.append(card("What changed", "".join(body)))
     else:
         H.append(card("What changed", "<p style='margin:0'>No changes this week.</p>"))
-    if D["held"]:
+    if mgr and D["held"]:
         body = '<ul style="margin:0;padding-left:18px">' + "".join(f'<li style="margin:3px 0">{e(nm_of(c["record_id"])[0])}: {e(c["outcome"][6:])} {a(c["item"])}</li>' for c in D["held"]) + '</ul>'
         H.append(card("Held back", body, "Proposed by Claude but stopped by a check, so not on the dashboard."))
-    if D["fails"]:
+    if mgr and D["fails"]:
         H.append(card("Sources that failed", '<ul style="margin:0;padding-left:18px">' + "".join(f'<li>{e(k)}: {e(v)}</li>' for k, v in D["fails"].items()) + '</ul>', "Still failing in the latest run."))
     H.append(f'<div style="text-align:center;margin:22px 0 0"><a href="{DASHBOARD}" style="display:inline-block;background:{BAND};color:#fff;'
              f'padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700">Open the dashboard</a></div>'
              f'<div style="border:1px solid {CARD_LINE};background:#fff;border-radius:10px;padding:10px 14px;margin:20px 0 0;font-size:12.5px;color:#3B414E">'
-             f'<b>About this update.</b> {AI_CAVEAT}</div>'
-             f'<p style="color:{MUTED};font-size:12px;margin:12px 4px 0">Every change, with the quote it rests on, is in the '
-             f'{a(repo + "/blob/main/SMR_Pipeline_Tracker_data.xlsx", "Change log sheet")}. Daily logs: {a(repo + "/tree/main/runs", "runs folder")}.</p>'
-             '</div></div>')
+             f'<b>About this update.</b> {AI_CAVEAT}</div>')
+    if mgr:
+        H.append(f'<p style="color:{MUTED};font-size:12px;margin:12px 4px 0">Every change, with the quote it rests on, is in the '
+                 f'{a(repo + "/blob/main/SMR_Pipeline_Tracker_data.xlsx", "Change log sheet")}. Checks: the Checks sheet. Daily logs: {a(repo + "/tree/main/runs", "runs folder")}.</p>')
+    H.append('</div></div>')
     return subject, text, "".join(H)
 
 
-def main():
-    subject, text, body = build()
-    need = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "DIGEST_TO"]
-    if not all(os.environ.get(k) for k in need):
-        with open(os.path.join(ROOT, "runs", "digest_preview.html"), "w", encoding="utf-8") as f:
-            f.write(body)
-        print("Email secrets not set; preview written to runs/digest_preview.html\n")
-        print(text)
-        return
+def send(subject, text, body, to, bcc=None):
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = f"SMR tracker <{os.environ['SMTP_USER']}>"
-    msg["To"] = os.environ["DIGEST_TO"]
+    msg["To"] = to
+    if bcc:
+        msg["Bcc"] = ", ".join(bcc)
     msg.set_content(text)
     msg.add_alternative(body, subtype="html")
     port = int(os.environ["SMTP_PORT"])
@@ -233,7 +271,33 @@ def main():
             s.starttls(context=ctx)
             s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
             s.send_message(msg)
-    print("Digest sent.")
+
+
+def main():
+    """Manager email to DIGEST_TO; user email (Bcc) to the comma-separated DIGEST_USERS, if set."""
+    need = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "DIGEST_TO"]
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
+    if not all(os.environ.get(k) for k in need):
+        for aud in ("manager", "user"):
+            subject, text, body = build(audience=aud)
+            with open(os.path.join(ROOT, "runs", f"digest_preview_{aud}.html"), "w", encoding="utf-8") as f:
+                f.write(body)
+            print(f"[{aud}] {subject}")
+        print("Email secrets not set; previews written to runs/digest_preview_manager.html and _user.html")
+        return
+    if only in (None, "manager"):
+        send(*build(audience="manager"), os.environ["DIGEST_TO"])
+        print("Manager digest sent.")
+    users = [x.strip() for x in os.environ.get("DIGEST_USERS", "").split(",") if x.strip()]
+    if only in (None, "user"):
+        if users:
+            send(*build(audience="user"), os.environ["SMTP_USER"], bcc=users)
+            print(f"User digest sent to {len(users)} address(es).")
+        elif only == "user":  # a pilot of the user version goes to the manager
+            send(*build(audience="user"), os.environ["DIGEST_TO"])
+            print("User digest (pilot) sent to the manager.")
+        else:
+            print("No DIGEST_USERS secret; user digest not sent.")
 
 
 if __name__ == "__main__":

@@ -45,6 +45,13 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Pipeline tests
         run: python -m pytest pipeline/tests -q
+      - name: Read the manager's email replies (clear or undo checks)
+        continue-on-error: true
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+        run: python pipeline/replies.py
       - name: Run pipeline
         run: |
           WEEKLY=""
@@ -62,6 +69,8 @@ jobs:
         if: steps.build.outcome == 'failure'
         run: |
           git checkout -- SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html
+          git checkout -- pipeline/state/replies.json pipeline/state/rejected.json 2>/dev/null || true
+          rm -f pipeline/state/replies_last.json
           python pipeline/requeue.py "$(ls -t runs/*.json | head -1)"
       - name: Clear retry counts after a good build
         if: steps.build.outcome == 'success'
@@ -74,3 +83,13 @@ jobs:
           git add runs pipeline/state SMR_Pipeline_Tracker_data.xlsx SMR_Pipeline_Tracker.html docs/index.html
           git diff --cached --quiet || git commit -m "Daily run $(date -u +%F)"
           git push
+      - name: Tell the manager what their reply did
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+        run: python pipeline/replies.py --ack

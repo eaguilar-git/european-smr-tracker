@@ -2,11 +2,19 @@ name: Weekly digest email
 
 # Emails a summary of the past seven daily runs. Needs these repository secrets:
 #   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD  (for Gmail: smtp.gmail.com, 465, the address, an app password)
-#   DIGEST_TO                                     (recipient address; kept secret because the repository is public)
+#   DIGEST_TO     the manager's address: full email with numbered checks, cost and failures; replies clear checks
+#   DIGEST_USERS  optional, comma-separated readers' addresses (sent as Bcc): only what changed
+# All addresses are secrets because the repository is public.
 on:
   schedule:
     - cron: "0 12 * * 1"   # Mondays 12:00 UTC (07:00 New York)
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Send only one version (a user pilot goes to the manager if DIGEST_USERS is not set)"
+        type: choice
+        options: [both, manager, user]
+        default: both
 
 jobs:
   send:
@@ -24,7 +32,9 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          DIGEST_USERS: ${{ secrets.DIGEST_USERS }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
           pip install -r requirements.txt
-          python pipeline/weekly_digest.py
+          ONLY="${{ inputs.only || 'both' }}"
+          if [ "$ONLY" = "both" ]; then python pipeline/weekly_digest.py; else python pipeline/weekly_digest.py --only "$ONLY"; fi
