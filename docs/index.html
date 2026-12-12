@@ -35,6 +35,9 @@ button,input,select{font-family:inherit}
 .sugg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:none;background:#fff;padding:10px 14px;font-size:14px;color:#1B1F3B;cursor:pointer;min-height:40px}
 .sugg button:hover,.sugg button:focus{background:#ECEFF7;outline:none}
 .sugg small{color:#5A606D}
+.qf{position:relative;max-width:560px;margin-top:8px}
+.qf input{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #C6CCDD;border-radius:10px;padding:0 14px;font-size:14.5px;background:#fff}
+.qf input:focus{outline:2px solid #A3257F}
 .tog{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:42px;padding:0 12px;cursor:pointer}
 .tog input{width:18px;height:18px;accent-color:#A3257F}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -287,14 +290,14 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   ALL.forEach(function (p) { p.tgroup = techGroup(p.tech); });
 
   // ---------------- state ----------------
-  var G = { c: '', t: '', d: '', p: '', sourced: false };
-  var UI = { dOpen: {}, ask: '', obT: 0, obD: '', fMin: 2, fs: { p: '', ds: {} }, obSig: false, ovSig: false, grades: { Binding: true, 'Formal step': true, Intent: false, Setback: true }, period: '365', pq: '', ps: '', pm: '', pe: '', showSignals: false };
+  var G = { c: '', t: '', d: '', p: '', j: '', sourced: false };
+  var UI = { dOpen: {}, ask: '', obT: 0, obD: '', fMin: 2, fs: { p: '', ds: {} }, obSig: false, ovSig: false, grades: { Binding: true, 'Formal step': true, Intent: false, Setback: true }, period: '365', pq: '', ps: '', pm: '', pe: '', showSignals: false, qf: {} };
   function stg(p) { return G.sourced ? p.stage_s : p.stage; }
   function sidx(p) { return M.stages.indexOf(stg(p)); }
   var OBX = false;
   function ot(p) { var t = G.sourced ? p.order_s : p.order; return OBX && !t && p.ptype === 'Demonstrator' ? 1 : t; }
   function isProj(p) { return stg(p) !== 'Interest'; }
-  function scoped() { return ALL.filter(function (p) { return (!G.c || p.country === G.c) && (!G.t || p.tgroup === G.t) && (!G.d || p.design_id === G.d) && (!G.p || !isProj(p) || p.ptype === G.p); }); }
+  function scoped() { return ALL.filter(function (p) { return (!G.c || p.country === G.c) && (!G.t || p.tgroup === G.t) && (!G.d || p.design_id === G.d) && (!G.j || p.id === G.j) && (!G.p || !isProj(p) || p.ptype === G.p); }); }
   function designsIn(recs) { return uniq(recs.map(function (p) { return p.design_id; })).filter(function (id) { return id !== 'none' && DMAP[id]; }).map(function (id) { return DMAP[id]; }); }
   function designsAll(recs) { var ds = designsIn(recs); if (G.c || G.p || G.d) return ds;
     return ds.concat(DES.filter(function (d) { return d.id !== 'none' && ds.indexOf(d) < 0 && !ALL.some(function (p) { return p.design_id === d.id; }) && (!G.t || techGroup(d.tech) === G.t); })); }
@@ -728,20 +731,50 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
 
   // ---------------- filter bar ----------------
+  // Quick look: type a name, pick it, and a short summary from the tracker's own data opens in place.
+  function quickLook(page, kinds, ph) {
+    var cur = UI.qf[page];
+    return '<section class="card qfc"><label class="asklab" for="qf">Quick look</label><div class="qf"><input id="qf" data-page="' + page + '" data-kinds="' + kinds.join(',') + '" type="search" autocomplete="off" placeholder="' + esc(ph) + '"><div class="sugg" id="qfs"></div></div>' +
+      '<div id="qfo">' + (cur ? qfOut(cur) : '') + '</div></section>';
+  }
+  function qfOut(key) { return '<div style="margin-top:12px">' + briefCard(brief(key), true) + '<button type="button" class="btn" id="qfx" style="margin-top:8px">Close summary</button></div>'; }
+  function qfCands(kinds) {
+    var out = [];
+    if (kinds.indexOf('design') >= 0) DES.filter(function (d) { return d.id !== 'none'; }).forEach(function (d) { out.push({ key: 'design:' + d.id, t: d.name, s: 'Design · ' + d.vendor, x: d.vendor + ' ' + d.tech }); });
+    if (kinds.indexOf('project') >= 0) ALL.forEach(function (p) { out.push({ key: 'project:' + p.id, t: p.name, s: (isProj(p) ? 'Project' : 'Signal') + ' · ' + p.country, x: p.developer + ' ' + p.site + ' ' + p.design }); });
+    if (kinds.indexOf('country') >= 0) uniq(ALL.map(function (p) { return p.country; })).sort().forEach(function (c) { out.push({ key: 'country:' + c, t: c, s: 'Country', x: '' }); });
+    return out;
+  }
+  function wireQuick() {
+    var inp = $('qf'); if (!inp) return;
+    var out = $('qfs'), page = inp.dataset.page, cands = qfCands(inp.dataset.kinds.split(','));
+    var show = function (key) { UI.qf[page] = key; $('qfo').innerHTML = qfOut(key); wireBriefs($('qfo')); $('qfx').addEventListener('click', function () { UI.qf[page] = ''; $('qfo').innerHTML = ''; }); out.style.display = 'none'; inp.value = ''; };
+    if ($('qfx')) { wireBriefs($('qfo')); $('qfx').addEventListener('click', function () { UI.qf[page] = ''; $('qfo').innerHTML = ''; }); }
+    inp.addEventListener('input', function () {
+      var q = inp.value.trim().toLowerCase(); if (!q) { out.style.display = 'none'; return; }
+      var hits = cands.filter(function (c) { return (c.t + ' ' + c.x).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return (a.t.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.t.toLowerCase().indexOf(q) === 0 ? 0 : 1); }).slice(0, 10);
+      out.innerHTML = hits.length ? hits.map(function (c) { return '<button type="button" data-k="' + esc(c.key) + '"><span>' + esc(c.t) + '</span><small>' + esc(c.s) + '</small></button>'; }).join('') : '<div class="muted" style="padding:12px 14px">No match</div>';
+      out.style.display = 'block';
+      out.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.k); }); });
+    });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = out.querySelector('[data-k]'); if (b) b.click(); } if (e.key === 'Escape') out.style.display = 'none'; });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.qf')) out.style.display = 'none'; });
+  }
   function filterBar(which) {
     var base = ALL.filter(function (p) { return true; });
     var o = function (id, label, vals, cur) { return '<label class="fl" for="' + id + '">' + label + '<select id="' + id + '"><option value="">All</option>' + vals.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (v[0] === cur ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join('') + '</select></label>'; };
     var cs = uniq(base.map(function (p) { return p.country; })).map(function (v) { return [v, v]; });
     var ts = uniq(base.map(function (p) { return p.tgroup; })).map(function (v) { return [v, v]; });
     var ds = uniq(base.map(function (p) { return p.design_id; })).filter(function (id) { return DMAP[id] && id !== 'none'; }).map(function (id) { return [id, DMAP[id].name]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); });
-    var parts = [G.c, G.t, G.d && DMAP[G.d] ? DMAP[G.d].name : '', G.p].filter(Boolean);
-    return '<div class="fbar">' + (which.c ? o('gc', 'Country', cs, G.c) : '') + o('gt', 'Technology', ts, G.t) + (which.d ? o('gd', 'Design', ds, G.d) : '') +
+    var js = which.j ? ALL.filter(function (p) { return (!G.c || p.country === G.c) && (!G.d || p.design_id === G.d); }).map(function (p) { return [p.id, p.name + ' (' + p.country + (isProj(p) ? '' : ', signal') + ')']; }).sort(function (a, b) { return a[1].localeCompare(b[1]); }) : [];
+    var parts = [G.c, G.t, G.d && DMAP[G.d] ? DMAP[G.d].name : '', G.j && PMAP[G.j] ? PMAP[G.j].name : '', G.p].filter(Boolean);
+    return '<div class="fbar">' + (which.c ? o('gc', 'Country', cs, G.c) : '') + o('gt', 'Technology', ts, G.t) + (which.d ? o('gd', 'Design', ds, G.d) : '') + (which.j ? o('gj', 'Project', js, G.j) : '') +
       o('gp', 'Project type', [['Commercial', 'Commercial'], ['Demonstrator', 'Demonstrator']], G.p) + (which.x || '') +
       (parts.length ? '<button type="button" class="btn" id="gclear">Clear filters</button><span class="muted" style="align-self:center">Showing ' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
   }
   function wireFilters() {
-    [['gc', 'c'], ['gt', 't'], ['gd', 'd'], ['gp', 'p']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('change', function () { G[x[1]] = this.value; render(); }); });
-    var cl = $('gclear'); if (cl) cl.addEventListener('click', function () { G.c = G.t = G.d = G.p = ''; render(); });
+    [['gc', 'c'], ['gt', 't'], ['gd', 'd'], ['gj', 'j'], ['gp', 'p']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('change', function () { G[x[1]] = this.value; render(); }); });
+    var cl = $('gclear'); if (cl) cl.addEventListener('click', function () { G.c = G.t = G.d = G.j = G.p = ''; render(); });
   }
 
   function popList(title, groups) { return '<div class="pt">' + title + '</div>' + groups.map(function (g) { return '<div class="pg"><div class="ph">' + g[0] + '</div><ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join(''); }
@@ -822,7 +855,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var R = scoped(), rows = countryRows(R);
     var exp = function () { exportCSV('smr_countries', ['Country', 'Projects', 'Signals', 'Designs', 'Furthest stage', 'Capacity stated (MWe)', 'Last tangible update'], rows.map(function (r) { return [r.c, r.P.length, r.S, r.ds.map(function (d) { return d.name; }).join('; '), r.top ? stg(r.top) : 'Signals only', r.mw || '', r.tang ? r.tang.u.date + ' ' + r.tang.u.text : '']; })); };
     vCountries.exp = exp;
-    return '<div><div class="eyebrow">Countries</div><h1 style="margin-top:6px">' + plural(rows.length, 'country', 'countries') + ' with SMR projects or signals</h1></div>' + filterBar({ c: true, d: true }) +
+    return '<div><div class="eyebrow">Countries</div><h1 style="margin-top:6px">' + plural(rows.length, 'country', 'countries') + ' with SMR projects or signals</h1></div>' + quickLook('countries', ['country'], 'Type a country, e.g. Poland') + filterBar({ c: true, d: true }) +
       '<div class="kgrid k5c">' + kc(rows.length, 'Countries tracked', 'Every country with an SMR project or signal', { cls: 'dark' }) + '<div class="ksep" aria-hidden="true"></div><div class="kgroup"><div class="kgh">Where each country\'s most advanced project stands</div><div class="kg4">' +
         [['Signals only', 'No project with a named site yet', SIG_MAP, ['']], ['Defined', 'Site and design named, no licence work under way', STAGE_COL.Defined, ['Defined']], ['Development', 'Licensing or site work under way', STAGE_COL.Development, ['Development']], ['Licensed to build or further', 'Project licensed to build, committed, building or operating', STAGE_COL['Licensed to build'] || STAGE_COL.Committed, ['Licensed to build', 'Committed', 'Construction', 'Operating']]].map(function (x) { var n = rows.filter(function (r) { return x[3].indexOf(r.top ? stg(r.top) : '') >= 0; }); return kc(n.length, esc(x[0]), n.length ? esc(n.map(function (r) { return r.c; }).join(', ')) : esc(x[1]) + ' (none yet)', { stripe: x[2] }); }).join('') + '</div></div></div>' +
       (function () { var dsC = designsIn(R), cN = function (d) { return uniq(R.filter(function (p) { return p.design_id === d.id; }).map(function (p) { return p.country; })).length; };
@@ -838,7 +871,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
 
   function vDesigns() {
-    var R = scoped(), ds = designsAll(R);
+    var R = scoped(), ds = designsAll(R).filter(function (d) { return !G.d || d.id === G.d; });
     var rows = ds.map(function (d) {
       var ps = R.filter(function (p) { return p.design_id === d.id; }), P = ps.filter(isProj);
       var cnt = function (st) { return P.filter(function (p) { return st.indexOf(stg(p)) >= 0; }).length; };
@@ -846,7 +879,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     }).sort(function (a, b) { return b.d.level - a.d.level || (b.lic * 100 + b.dev * 10 + b.def) - (a.lic * 100 + a.dev * 10 + a.def) || b.S - a.S; });
     vDesigns.exp = function () { exportCSV('smr_designs', ['Design', 'Vendor', 'Technology', 'Maturity level', 'Maturity', 'Countries', 'Projects', 'Signals', 'Capacity stated (MWe)'], rows.map(function (r) { return [r.d.name, r.d.vendor, r.d.tech, r.d.level, r.d.level_label, r.cs.join('; '), r.P.length, r.S, r.mw || '']; })); };
     var c = function (l) { return ds.filter(function (d) { return d.level === l; }).length; };
-    return '<div><div class="eyebrow">Designs</div><h1 style="margin-top:6px">' + ds.length + ' SMR designs pursued in Europe: ' + c(2) + ' in pre-licensing, ' + (function () { var n = ds.filter(function (d) { return d.level >= 3; }).length; return n ? n + ' approved by a regulator somewhere' : 'none yet approved by a regulator'; })() + '</h1></div>' + filterBar({ c: true }) +
+    return '<div><div class="eyebrow">Designs</div><h1 style="margin-top:6px">' + ds.length + ' SMR designs pursued in Europe: ' + c(2) + ' in pre-licensing, ' + (function () { var n = ds.filter(function (d) { return d.level >= 3; }).length; return n ? n + ' approved by a regulator somewhere' : 'none yet approved by a regulator'; })() + '</h1></div>' + quickLook('designs', ['design', 'country'], 'Type a design, vendor or country, e.g. BWRX-300') + filterBar({ c: true, d: true }) +
       '<div class="kgrid k6">' + (function () { var z = ds.filter(function (d) { return !d.level; }); return kc(ds.length, 'Designs tracked', 'Every design with a project, signal or entry in the dataset. Split by furthest level reached →' + (z.length ? ' (' + z.length + ' not yet assessed)' : ''), { cls: 'dark' }) + '<div class="ksep" aria-hidden="true"></div>'; })() + M.maturity.map(function (m) { return kc(c(m[0]), esc(m[1]), esc(m[2]), { stripe: MAT_COL[m[0]] }); }).join('') + '</div>' +
       '<section class="card"><h2>Where each design sits on the path to a reference plant, furthest anywhere</h2><p class="sub">One chip per design, coloured by technology. Each design is counted once, at the furthest level it has reached in any country, based on sourced design milestones. Where it stands with each country\'s regulator is on its design page.</p>' + maturityChart(R) + '</section>' +
       '<section class="card"><div class="secthead"><div><h2>All designs</h2><p class="sub">Select a design to open its full profile over the list.</p></div>' + actionBar('Summarise these designs', true) + '</div><div class="tblwrap scroll3 s10"><table class="t" style="min-width:900px"><thead><tr><th>Design</th><th>Technology</th><th>Maturity (furthest anywhere)</th><th>Countries</th><th>Projects by stage</th><th>Signals</th><th>Capacity stated</th></tr></thead><tbody>' +
@@ -862,7 +895,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       .sort(function (a, b) { return sidx(b) - sidx(a) || MOM.indexOf(a.momentum) - MOM.indexOf(b.momentum) || nm(b) - nm(a); });
     vProjects.exp = function () { exportCSV('smr_projects', ['Project', 'Country', 'Developer', 'Design', 'Type', 'Stage', 'Site licensing', 'Design licensing', 'Milestones met', 'Financing', 'Momentum', 'Evidence', 'Units', 'Total MWe', 'Next milestone'], rows.map(function (p) { return [p.name, p.country, p.developer, p.design, p.ptype, stg(p), PLIC_SHORT[plic(p)], DMAP[p.design_id] && p.design_id !== 'none' ? dlic(DMAP[p.design_id]) : 'No design', nm(p), p.fin_label, p.momentum, p.evidence, p.units || '', p.mwe || '', p.watch]; })); };
     var sel = function (id, label, vals, cur) { return '<label class="fl" for="' + id + '">' + label + '<select id="' + id + '"><option value="">All</option>' + vals.map(function (v) { return '<option' + (v === cur ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select></label>'; };
-    return '<div><div class="eyebrow">Projects</div><h1 style="margin-top:6px">' + plural(P.length, 'project') + ' and ' + plural(S.length, 'signal') + '; the furthest stage reached is ' + (P.length ? M.stages[Math.max.apply(null, P.map(sidx))] : 'none') + '</h1></div>' + filterBar({ c: true, d: true }) +
+    return '<div><div class="eyebrow">Projects</div><h1 style="margin-top:6px">' + plural(P.length, 'project') + ' and ' + plural(S.length, 'signal') + '; the furthest stage reached is ' + (P.length ? M.stages[Math.max.apply(null, P.map(sidx))] : 'none') + '</h1></div>' + quickLook('projects', ['project', 'country'], 'Type a project, developer, site or country') + filterBar({ c: true, d: true, j: true }) +
       '<section class="card"><h2>Where projects sit on the path to operation</h2><p class="sub">One dot per project, coloured by momentum.</p>' + pathChart(R) + '</section>' +
       '<section class="card"><div class="secthead"><div><h2>All projects</h2><p class="sub">Sorted by stage, then momentum. Select a row to open the project.</p></div>' + actionBar('Summarise these projects', true) + '</div>' +
       '<div class="fbar" style="margin-bottom:10px"><label class="fl" for="pq">Search<input type="search" id="pq" value="' + esc(UI.pq) + '" placeholder="Project, developer, site"></label>' + sel('ps', 'Stage', PROJ_STAGES, UI.ps) + sel('pm', 'Momentum', MOM, UI.pm) + sel('pe', 'Evidence', ['Sourced', 'Partly sourced', 'Unverified'], UI.pe) + '</div>' +
@@ -1013,7 +1046,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
         '</div>';
     };
     return '<div><div class="eyebrow">Order book</div><h1 style="margin-top:6px">Which designs have an order book, and how firm is it?</h1></div>' +
-      filterBar({ c: true, x: '<div class="fl">Signals<button type="button" class="btn obsw' + (UI.obSig ? ' on' : '') + '" id="obsig" aria-pressed="' + UI.obSig + '" title="Also show signals and demonstrators in the ladder and the order book table. The simulator always uses commercial commitments only." style="height:40px;box-sizing:border-box"><span class="sw"></span>Include signals and demonstrators</button></div>' }) +
+      filterBar({ c: true, d: true, x: '<div class="fl">Signals<button type="button" class="btn obsw' + (UI.obSig ? ' on' : '') + '" id="obsig" aria-pressed="' + UI.obSig + '" title="Also show signals and demonstrators in the ladder and the order book table. The simulator always uses commercial commitments only." style="height:40px;box-sizing:border-box"><span class="sw"></span>Include signals and demonstrators</button></div>' }) +
       '<section class="card"><div class="secthead"><div><h2>How far has each design got?</h2><p class="sub">A buyer\'s commitment to a design can sit at four levels, from design selected to firm order. Each design sits in the column of its firmest commitment, with its total units. Select a column heading to filter, or a design to see its buyers.</p></div></div>' + funnel() + '</section>' +
       '<section class="card" id="obev"><div class="secthead"><div><h2>Order book by design</h2><p class="sub">' + (UI.obT ? 'Showing designs with units at <strong>' + ORD_SHORT[UI.obT].toLowerCase() + '</strong>. ' : '') + 'How firm each design\'s strongest commitment is, and its units by buyer. Select a design to see who has committed and the evidence.</p></div>' + (UI.obT ? '<div class="actions"><button type="button" class="btn" id="obclear">Show all levels</button></div>' : actionBar('Summarise the order book', true)) + '</div>' + (rows.length ? orderChart(rows, true, bodyFn) : '<p class="empty">No design has buyers in this selection.</p>') + '</section>' +
       '<section class="card fleetsec"><h2>Fleet forming simulator</h2><p class="sub"><strong>Try it: is a fleet forming, and what would it take?</strong> Fleet learning needs many units of one design, from several buyers, on firm commitments. Each bubble is a design from the ladder above, placed by its units and buyers, each weighted by how firm the commitment is. Tick a design on the left, then move any project up or down the ladder or add a buyer, and watch the bubble move.</p>' + fHead() +
@@ -1180,7 +1213,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     else { var f = TABS[r.tab] || vOverview; html = f(); navTab = TABS[r.tab] ? r.tab : 'overview'; exp = f.exp; }
     main.innerHTML = html; if ($('drawer')) $('drawer').classList.remove('open'); fit3(main); setTimeout(function () { fit3(main); }, 250); setTimeout(function () { fit3(main); }, 900); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit3(main); });
     document.querySelectorAll('.nav a').forEach(function (a) { if (a.dataset.tab === navTab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    wireFilters(); wireActions(main, exp);
+    wireFilters(); wireQuick(); wireActions(main, exp);
     main.querySelectorAll('tr[data-href]').forEach(function (tr) { var go = function () { location.hash = tr.dataset.href; }; tr.addEventListener('click', function (e) { if (!e.target.closest('a')) go(); }); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
     var gc = $('gradeChips'); if (gc) gc.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { UI.grades[b.dataset.g] = !UI.grades[b.dataset.g]; render(); }); });
     var per = $('per'); if (per) per.addEventListener('change', function () { UI.period = this.value; render(); });
