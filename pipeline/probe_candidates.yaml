@@ -1,0 +1,21 @@
+wnn_regulation:
+  - https://www.world-nuclear-news.org/rss
+  - https://www.world-nuclear-news.org/Regulation-Safety?rss=feed
+nucnet:
+  - https://www.nucnet.org/feed
+  - https://www.nucnet.org/rss
+  - https://www.nucnet.org/news.rss
+  - https://www.nucnet.org/news
+nea_smr:
+  - https://www.oecd-nea.org/jcms/c_15015/small-modular-reactors
+  - https://www.oecd-nea.org/jcms/pl_22283/news
+rr_smr:
+  - https://www.rolls-royce-smr.com/press
+  - https://www.rolls-royce.com/media/press-releases.aspx
+fortum:
+  - https://www.fortum.com/about-us/media/media-room/news
+  - https://news.cision.com/fortum/ListItems?format=rss
+last_energy:
+  - https://www.lastenergy.com/news-press
+  - https://lastenergy.com/news-press
+  - https://www.lastenergy.com/news-press-categories/press-release
