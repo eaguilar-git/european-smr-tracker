@@ -49,7 +49,10 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   must(/Full policy backing/.test(await p.textContent('main') || await p.textContent('body')), 'countries page has policy indicators');
   await p.selectOption('#gc', 'Poland'); await p.waitForTimeout(500);
   const pbt = await p.textContent('body');
-  must(/Policy in Poland/.test(pbt) && /State aid approved/.test(pbt), 'policy indicators follow the country filter');
+  must(await p.$('.cpanel') && /State aid approved/.test(pbt) && /Projects and signals/i.test(pbt), 'country summary panel appears beside the map when a country is chosen');
+  await p.click('#cpall'); await p.waitForTimeout(400); must(!(await p.$('.cpanel')) && await p.$('.caprows'), 'All countries returns to the list');
+  await p.click('.caprow[data-cpick="Sweden"]'); await p.waitForTimeout(500); must(await p.$('.cpanel') && /Sweden/.test(await p.textContent('.cpanel')), 'list click opens the summary panel');
+  await p.click('#cpall'); await p.waitForTimeout(300);
   await p.selectOption('#gc', ''); await p.waitForTimeout(300);
   console.log('errors', errs); await b.close();
 })();
