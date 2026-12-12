@@ -62,7 +62,7 @@ def test_quote_must_appear_in_source(ap):
 
 
 def test_valid_update_is_written_with_source_and_change_log(ap):
-    res = {"relevant": True, "event_date": "2026-10-12", "source_organisation": "World Nuclear News", "changes": [
+    res = {"relevant": True, "event_date": "2026-03-02", "source_organisation": "World Nuclear News", "changes": [
         ch("add_update", "CZ-CEZ", "ČEZ submitted the EIA documentation for the Temelín SMR to the Ministry",
            linked_type="Project", grade="Formal step", update="Test update for the Temelín SMR")]}
     out = ap.apply_item(ITEM, res, TEXT)
@@ -128,3 +128,13 @@ def test_site_change_moves_pin_and_renames(ap, monkeypatch):
     assert out[0]["outcome"] == "written"
     (r, d), = ap.w.find("Projects", id="FR-NEWCLEO")
     assert (d["lat"], d["lon"], d["project"]) == (48.49, 3.5, "newcleo demonstrator, Nogent-sur-Seine")
+
+
+def test_same_event_from_a_second_outlet_is_held(ap):
+    # RO-DOIC already has the 9 Dec 2026 setback (Nuclearelectrica ends NuScale); WNN reports it again in other words.
+    text = "Nuclearelectrica has ended its partnership with NuScale for the Doicesti project."
+    res = {"relevant": True, "event_date": "2026-12", "changes": [
+        ch("add_update", "RO-DOIC", "Nuclearelectrica has ended its partnership with NuScale", linked_type="Project",
+           date="2026-12", grade="Setback", update="Nuclearelectrica ended its partnership with NuScale.")]}
+    out = ap.apply_item(ITEM, res, text)
+    assert out[0]["outcome"].startswith("held: Likely the same event"), out

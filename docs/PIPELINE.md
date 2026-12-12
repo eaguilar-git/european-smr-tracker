@@ -124,6 +124,7 @@ Changes go in without approval, so the checks run in code, not by eye. A change 
 - Values are allowed values: milestone keys, financing levels 0 to 4, grades, review statuses, design ids, country names.
 - The date is on or before the run date, and not earlier than the record's previous step where order is fixed (for example `permit_granted` after `lic_filed`).
 - Exact duplicates are refused: same record, field and value.
+- A second report of the same event is held: an update graded Binding, Formal step or Setback is held if the same record already has an update of that grade dated within 21 days.
 - A new record has no close match among existing names, developers or sites. A near match is held as a possible duplicate.
 - The build and all browser tests pass with the change in place.
 

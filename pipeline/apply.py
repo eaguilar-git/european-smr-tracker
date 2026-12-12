@@ -26,6 +26,31 @@ MAX_PER_RECORD, MAX_PER_RUN = 10, 40
 CHANGE_LOG = ["run_id", "changed_at", "sheet", "record_id", "field", "old_value", "new_value", "rule",
               "source_id", "supporting_quote", "flag"]
 # Approximate country centres for new records; flagged so the location is checked.
+def _span(d):
+    """A workbook date (YYYY, YYYY-MM or YYYY-MM-DD, or a date) as the first and last day it can mean."""
+    d = str(d or "")[:10]
+    try:
+        if len(d) == 10:
+            x = dt.date.fromisoformat(d)
+            return x, x
+        if len(d) == 7:
+            a = dt.date.fromisoformat(d + "-01")
+            return a, (a.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+        if len(d) == 4:
+            return dt.date(int(d), 1, 1), dt.date(int(d), 12, 31)
+    except ValueError:
+        pass
+    return None
+
+
+def _near(a, b, days):
+    """True when two dates (of any precision) can be within `days` of each other."""
+    sa, sb = _span(a), _span(b)
+    if not sa or not sb:
+        return False
+    return sa[0] - dt.timedelta(days=days) <= sb[1] and sb[0] - dt.timedelta(days=days) <= sa[1]
+
+
 def geocode(site, country):
     """Map location of a named site, from OpenStreetMap's Nominatim service (one request, no key needed).
     Returns (lat, lon) rounded to 2 decimals, or None when the place cannot be found."""
@@ -174,6 +199,12 @@ class Applier:
                 return "Empty update text"
             if self.w.find("Updates", id=rid, date=date, update=f["update"]):
                 return "Duplicate update"
+            # The same event is often reported by several outlets in different words: a tangible update (binding,
+            # formal step, setback) of the same grade on the same record within three weeks is held as a likely repeat.
+            if f["grade"] != "Intent":
+                for _, d in self.w.find("Updates", id=rid, grade=f["grade"]):
+                    if _near(d.get("date"), date, 21):
+                        return f"Likely the same event as the {f['grade'].lower()} already recorded for {d.get('date')}"
         if op == "add_design_milestone":
             try:
                 lvl = int(f.get("level", ""))

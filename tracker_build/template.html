@@ -38,6 +38,10 @@ button,input,select{font-family:inherit}
 .qf{position:relative;max-width:560px;margin-top:8px}
 .qf input{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #C6CCDD;border-radius:10px;padding:0 14px;font-size:14.5px;background:#fff}
 .qf input:focus{outline:2px solid #A3257F}
+.qfrow{display:flex;gap:10px;align-items:flex-start;max-width:660px}.qfrow .qf{flex:1;margin-top:0}.qfrow{margin-top:8px}.qfrow .btn{min-height:42px}
+.askw{flex:1;max-width:none;margin:0}.askw input{width:100%;box-sizing:border-box}
+.btn[disabled]{opacity:.45;cursor:default}
+.fclear{align-self:flex-end;min-height:40px}
 .tog{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:42px;padding:0 12px;cursor:pointer}
 .tog input{width:18px;height:18px;accent-color:#A3257F}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -227,9 +231,13 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
 .kgrid.sm{grid-template-columns:repeat(4,minmax(0,1fr))}.kgrid.sm.k3s{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:980px){.kgrid.sm,.kgrid.sm.k3s{grid-template-columns:repeat(2,minmax(0,1fr))}}.kgrid.sm .kc{padding:10px 14px 10px;border-radius:12px}.kgrid.sm .kc .v{font-size:24px;margin-top:0}.kgrid.sm .kc .k{font-size:13px;margin-top:2px}.kgrid.sm .kc .s{font-size:12px;margin-top:1px}
 .lede{margin:6px 0 0;font-size:17px;color:#3B414E;line-height:1.45}
 .clh{font-size:12.5px;font-weight:700;color:#4A5060;text-transform:none;margin-bottom:2px}.cgrp.sigonly{border-style:dashed;margin-top:6px}.cgrp.sigonly .cgh{font-weight:600;color:#3B414E}
+.draftbar{background:#FFF4D6;color:#4A3B00;border-bottom:1px solid #E8D28A;font-size:13.5px;line-height:1.4;padding:7px 24px;text-align:center}.draftbar b{font-weight:700}
+@media print{.draftbar{background:#fff}}
+.uctl{align-items:flex-end}.uctl .chips{margin-top:0}.uctl .chip{min-height:40px}.uact{align-items:flex-end}.uact .fl select{min-height:40px}
 </style>
 </head>
 <body>
+<div class="draftbar" role="note"><b>Working draft.</b> This is a working product, not an official Clean Air Task Force (CATF) site. It is a draft being prepared by consultant Edgar Aguilar.</div>
 <header class="band">
   <div class="stripe2" aria-hidden="true"></div>
   <div class="bandin">
@@ -468,8 +476,21 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
 
   // ---------------- briefs (preview of the AI summaries) ----------------
-  function latestTangible(recs, withDesigns) { return allUpdates(recs, withDesigns).filter(function (x) { return x.u.grade === 'Binding' || x.u.grade === 'Formal step'; })[0]; }
-  function bUp(x) { return x ? '<li><strong>Latest tangible step:</strong> ' + esc(fmtD(x.u.date)) + ', ' + (x.kind === 'd' ? esc(DMAP[x.id].name) : esc(PMAP[x.id].name)) + ': ' + esc(x.u.text) + ' <span class="src">' + srcLink(x.u.src) + '</span></li>' : '<li><strong>Latest tangible step:</strong> none dated.</li>'; }
+  // A tangible step is a binding or formal step forward, or a setback (a step backward counts as much as one forward).
+  var TANGIBLE = ['Binding', 'Formal step', 'Setback'];
+  function latestTangible(recs, withDesigns) { return tangibleOf(allUpdates(recs, withDesigns))[0]; }
+  function tangibleOf(xs) { return xs.filter(function (x) { return TANGIBLE.indexOf(x.u.grade) >= 0; }); }
+  function upLine(x) { return esc(fmtD(x.u.date)) + ', ' + (x.kind === 'd' ? esc(DMAP[x.id].name) : esc(PMAP[x.id].name)) + ': ' + (x.u.grade === 'Setback' ? gradePill('Setback') + ' ' : '') + esc(x.u.text) + ' <span class="src">' + srcLink(x.u.src) + '</span>'; }
+  function bUp(x) { return x ? '<li><strong>Latest tangible step:</strong> ' + upLine(x) + '</li>' : '<li><strong>Latest tangible step:</strong> none dated.</li>'; }
+  // Setbacks in the past year, other than the one already shown as the latest step; one per record, newest first.
+  function bSet(xs, latest, n) {
+    var seen = {}, out = xs.filter(function (x) { if (x.u.grade !== 'Setback' || x === latest || !within(x.u, 365) || seen[x.kind + x.id]) return false; seen[x.kind + x.id] = 1; return true; }).slice(0, n || 3);
+    return out.length ? '<li><strong>' + (out.length > 1 ? 'Other setbacks' : 'Another setback') + ' in the past year:</strong><ul>' + out.map(function (x) { return '<li>' + upLine(x) + '</li>'; }).join('') + '</ul></li>' : '';
+  }
+  function bHalt(d) {
+    var hs = (d.reviews || []).filter(function (r) { return r.status === 'Halted' || r.status === 'Suspended'; });
+    return hs.length ? '<li><strong>Regulator reviews stopped:</strong> ' + hs.map(function (r) { return esc(r.country) + ' (' + esc(r.reg || '') + ', ' + esc(r.status.toLowerCase()) + (r.date ? ' ' + esc(fmtD(r.date)) : '') + ')'; }).join('; ') + '.</li>' : '';
+  }
   function bWatch(recs, n) {
     var ps = recs.filter(function (p) { return isProj(p) && p.status !== 'Withdrawn' && p.watch && !/^Withdrawn/.test(p.watch); }).sort(function (a, b) { return sidx(b) - sidx(a) || nm(b) - nm(a); }).slice(0, n);
     return ps.length ? '<li><strong>What to watch:</strong><ul>' + ps.map(function (p) { return '<li><a href="' + link('project', p.id) + '">' + esc(p.name) + '</a>: ' + esc(p.watch) + '</li>'; }).join('') + '</ul></li>' : '';
@@ -481,7 +502,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       h = '<p>' + esc(p.name) + ' (' + esc(p.country) + ') is ' + (isProj(p) ? 'at <strong>' + stg(p) + '</strong>: ' + esc(M.stage_def[stg(p)]).replace(/\.$/, '') + '.' : 'a <strong>signal</strong>: an agreement with no developer at a specific site yet.') + '</p><ul>' +
         '<li><strong>Who and what:</strong> ' + esc(p.developer) + '; ' + (d && p.design_id !== 'none' ? esc(d.name) + ' (design maturity ' + d.level + '/5, ' + esc(d.level_label.toLowerCase()) + ')' : 'no design selected') + (p.units ? '; ' + plural(p.units, 'unit') + (p.mwe ? ', ' + fmtN(p.mwe) + ' MWe' : '') : '') + '.</li>' +
         '<li><strong>Progress:</strong> ' + nm(p) + ' of ' + M.milestones.length + ' milestones met; momentum ' + p.momentum.toLowerCase() + '; financing ' + esc(p.fin_label.toLowerCase()) + (ot(p) >= 2 ? '; order book: ' + esc(M.order_tiers[ot(p)].toLowerCase()) : '') + '.</li>' +
-        bUp(latestTangible([p], false)) + (p.watch ? '<li><strong>What to watch:</strong> ' + esc(p.watch) + '</li>' : '') + '</ul>' +
+        (function () { var xs = tangibleOf(allUpdates([p], false)); return bUp(xs[0]) + bSet(xs, xs[0], 1); })() + (p.watch ? '<li><strong>What to watch:</strong> ' + esc(p.watch) + '</li>' : '') + '</ul>' +
         (p.stage !== p.stage_s ? '<p class="note">Caution: counting sourced evidence only, this record is at ' + (p.stage_s === 'Interest' ? 'Signal' : p.stage_s) + '.</p>' : '');
     } else if (kind === 'design' && DMAP[id]) {
       var dd = DMAP[id], ps = ALL.filter(function (x) { return x.design_id === id; }), P = ps.filter(isProj), orr = orderRows(ps)[0];
@@ -490,7 +511,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       h = '<p>' + esc(dd.name) + ' (' + esc(dd.vendor) + ', ' + esc(dd.tech.toLowerCase()) + ') is at design maturity <strong>' + dd.level + '/5: ' + esc(dd.level_label.toLowerCase()) + '</strong>.</p><ul>' +
         '<li><strong>Where:</strong> ' + plural(uniq(ps.map(function (x) { return x.country; })).length, 'country', 'countries') + ' (' + esc(uniq(ps.map(function (x) { return x.country; })).join(', ')) + '); ' + plural(P.length, 'project') + ', ' + plural(ps.length - P.length, 'signal') + (top ? '; furthest is ' + esc(top.name) + ' at ' + stg(top) : '') + '.</li>' +
         (orr ? '<li><strong>Order book:</strong> ' + orderLine(orr) + (orr.buyers.length ? '. Buyers: ' + esc(orr.buyers.join('; ')) : '') + '.</li>' : '') +
-        bUp(allUpdates(ps, false).concat(dd.updates.filter(function (u) { return u.date; }).map(function (u) { return { kind: 'd', id: id, u: u }; })).filter(function (x) { return x.u.grade === 'Binding' || x.u.grade === 'Formal step'; }).sort(function (a, b) { return toDate(b.u.date) - toDate(a.u.date); })[0]) +
+        (function () { var xs = tangibleOf(allUpdates(ps, false).concat(dd.updates.filter(function (u) { return u.date; }).map(function (u) { return { kind: 'd', id: id, u: u }; }))).sort(function (a, b) { return toDate(b.u.date) - toDate(a.u.date); }); return bUp(xs[0]) + bSet(xs, xs[0], 3); })() + bHalt(dd) +
         bWatch(ps, 3) + '</ul>';
     } else if (kind === 'country' && ALL.some(function (x) { return x.country === id; })) {
       var rs = ALL.filter(function (x) { return x.country === id; }), Pc = rs.filter(isProj), ds = designsIn(rs);
@@ -500,7 +521,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       h = '<p>' + esc(id) + ' has <strong>' + plural(Pc.length, 'project') + '</strong> and ' + plural(rs.length - Pc.length, 'signal') + (topc ? '; the most advanced is ' + esc(topc.name) + ' at <strong>' + stg(topc) + '</strong>' : '') + '.</p><ul>' +
         '<li><strong>Designs:</strong> ' + (ds.length ? esc(ds.map(function (x) { return x.name; }).join(', ')) : 'none selected') + '.</li>' +
         (units ? '<li><strong>Order book:</strong> ' + plural(units, 'unit') + ' stated by projects that have selected a design.</li>' : '') +
-        bUp(latestTangible(rs, false)) + bWatch(rs, 3) + '</ul>';
+        (function () { var xs = tangibleOf(allUpdates(rs, false)); return bUp(xs[0]) + bSet(xs, xs[0], 3); })() + bWatch(rs, 3) + '</ul>';
     } else {
       var R = scoped(), PP = R.filter(isProj), byStage = PROJ_STAGES.map(function (st) { var n = PP.filter(function (x) { return stg(x) === st; }).length; return n ? n + ' ' + st.toLowerCase() : ''; }).filter(Boolean);
       var ob = orderRows(R), ou = { 5: 0, 4: 0, 3: 0, 2: 0 }; ob.forEach(function (r) { TIERS.forEach(function (t) { ou[t] += r.u[t]; }); });
@@ -508,7 +529,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       href = '#/overview';
       h = '<p><strong>' + plural(PP.length, 'project') + '</strong> and ' + plural(R.length - PP.length, 'signal') + ' in ' + plural(uniq(R.map(function (x) { return x.country; })).length, 'country', 'countries') + ': ' + byStage.join(', ') + '.</p><ul>' +
         '<li><strong>Order book:</strong> ' + (ou[5] ? ou[5] + ' units in firm orders, ' : 'no firm orders yet; ') + ou[4] + ' units under vendor contract before an investment decision, ' + ou[3] + ' under vendor agreement, ' + ou[2] + ' with the design selected' + (ob.length ? (function () { var bg = ob.slice().sort(function (a, b) { return b.total - a.total; })[0]; return '; most units: ' + esc(bg.d.name) + ' (' + orderLine(bg) + ')'; })() : '') + '.</li>' +
-        bUp(latestTangible(R, true)) + bWatch(R, 4) + '</ul>';
+        (function () { var xs = tangibleOf(allUpdates(R, true)); return bUp(xs[0]) + bSet(xs, xs[0], 3); })() + bWatch(R, 4) + '</ul>';
     }
     return { title: title, href: href, html: h };
   }
@@ -517,13 +538,13 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
   var BRIEF_NOTE = '<p class="bnote">Assembled from the tracker\'s own sourced data only, newest evidence first. No outside sources are used.</p>';
   function resolveQ(q) {
-    var t = ' ' + q.toLowerCase().replace(/[^\p{L}\p{N}\- ]+/gu, ' ') + ' ', hits = [];
+    var norm = function (x) { return fold(x).replace(/[^\p{L}\p{N}\- ]+/gu, ' ').replace(/\s+/g, ' '); }, t = ' ' + norm(q) + ' ', hits = [];
     var cand = [];
     uniq(ALL.map(function (p) { return p.country; })).forEach(function (c) { cand.push(['country:' + c, [c, c === 'United Kingdom' ? 'uk' : '', c === 'Czechia' ? 'czech' : ''], 3]); });
     DES.filter(function (d) { return d.id !== 'none'; }).forEach(function (d) { cand.push(['design:' + d.id, [d.name, d.name.replace(/[- ]/g, ''), d.vendor.split(/[ ,(]/)[0].length > 3 ? d.vendor.split(/[ ,(]/)[0] : ''], 2]); });
     ALL.forEach(function (p) { cand.push(['project:' + p.id, [p.name, p.site && p.site.split(/[,(]/)[0].length > 3 ? p.site.split(/[,(]/)[0] : ''], 1]); });
     cand.forEach(function (c) {
-      var best = 0; c[1].forEach(function (n) { n = (n || '').toLowerCase().trim(); if (n.length >= 2 && t.indexOf(' ' + n) >= 0 && n.length > best) best = n.length; });
+      var best = 0; c[1].forEach(function (n) { n = norm(n || '').trim(); if (n.length >= 2 && t.indexOf(' ' + n) >= 0 && n.length > best) best = n.length; });
       if (best) hits.push({ key: c[0], len: best, pri: c[2] });
     });
     hits.sort(function (a, b) { return b.len - a.len || a.pri - b.pri; });
@@ -733,10 +754,10 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   // Quick look: type a name, pick it, and a short summary from the tracker's own data opens in place.
   function quickLook(page, kinds, ph) {
     var cur = UI.qf[page];
-    return '<section class="card qfc"><label class="asklab" for="qf">Quick look</label><div class="qf"><input id="qf" data-page="' + page + '" data-kinds="' + kinds.join(',') + '" type="search" autocomplete="off" placeholder="' + esc(ph) + '"><div class="sugg" id="qfs"></div></div>' +
+    return '<section class="card qfc"><label class="asklab" for="qf">Quick look</label><div class="qfrow"><div class="qf"><input id="qf" data-page="' + page + '" data-kinds="' + kinds.join(',') + '" type="search" autocomplete="off" placeholder="' + esc(ph) + '"><div class="sugg" id="qfs"></div></div><button type="button" class="btn" id="qfclr"' + (cur ? '' : ' disabled') + '>Clear</button></div>' +
       '<div id="qfo">' + (cur ? qfOut(cur) : '') + '</div></section>';
   }
-  function qfOut(key) { return '<div style="margin-top:12px">' + briefCard(brief(key), true) + '<button type="button" class="btn" id="qfx" style="margin-top:8px">Close summary</button></div>'; }
+  function qfOut(key) { return '<div style="margin-top:12px">' + briefCard(brief(key), true) + '</div>'; }
   function qfCands(kinds) {
     var out = [];
     if (kinds.indexOf('design') >= 0) DES.filter(function (d) { return d.id !== 'none'; }).forEach(function (d) { out.push({ key: 'design:' + d.id, t: d.name, s: 'Design · ' + d.vendor, x: d.vendor + ' ' + d.tech }); });
@@ -744,14 +765,45 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     if (kinds.indexOf('country') >= 0) uniq(ALL.map(function (p) { return p.country; })).sort().forEach(function (c) { out.push({ key: 'country:' + c, t: c, s: 'Country', x: '' }); });
     return out;
   }
+  function fold(x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/ø/g, 'o').toLowerCase(); }
+  var QFORM = { country: function (n) { return 'Where does ' + n + ' stand?'; }, design: function (n) { return 'How mature is the ' + n + '?'; }, project: function (n) { return 'What is next for ' + n + '?'; } };
+  // Type-ahead: matches the last words typed against names; `label(c)` is what is offered, `pick(text, c)` runs on choice.
+  function suggest(inp, out, cands, label, pick) {
+    inp.addEventListener('input', function () {
+      var v = fold(inp.value).trim(), words = v.split(/\s+/), hits = [];
+      for (var n = Math.min(3, words.length); n >= 1 && !hits.length; n--) {
+        var q = words.slice(-n).join(' ').replace(/[?.,]/g, ''); if (q.length < 2) continue;
+        hits = cands.filter(function (c) { return fold(c.t + ' ' + c.x).indexOf(q) >= 0; });
+        hits.sort(function (a, b) { return (fold(a.t).indexOf(q) === 0 ? 0 : 1) - (fold(b.t).indexOf(q) === 0 ? 0 : 1) || a.t.length - b.t.length; });
+      }
+      hits = hits.slice(0, 8);
+      if (!v || !hits.length) { out.style.display = 'none'; return; }
+      out.innerHTML = hits.map(function (c, i) { return '<button type="button" data-i="' + i + '"><span>' + esc(label(c)) + '</span><small>' + esc(c.s) + '</small></button>'; }).join('');
+      out.style.display = 'block';
+      out.querySelectorAll('[data-i]').forEach(function (b) { b.addEventListener('click', function () { var c = hits[+b.dataset.i]; out.style.display = 'none'; inp.value = label(c); pick(label(c), c); }); });
+    });
+    inp.addEventListener('keydown', function (e) {
+      var bs = [].slice.call(out.querySelectorAll('[data-i]')), i = bs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && bs.length && out.style.display === 'block') { e.preventDefault(); bs[0].focus(); }
+      if (e.key === 'Escape') out.style.display = 'none';
+    });
+    out.addEventListener('keydown', function (e) {
+      var bs = [].slice.call(out.querySelectorAll('[data-i]')), i = bs.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && i < bs.length - 1) { e.preventDefault(); bs[i + 1].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); if (i > 0) bs[i - 1].focus(); else inp.focus(); }
+      if (e.key === 'Escape') { out.style.display = 'none'; inp.focus(); }
+    });
+    document.addEventListener('click', function (e) { if (!out.contains(e.target) && e.target !== inp) out.style.display = 'none'; });
+  }
   function wireQuick() {
     var inp = $('qf'); if (!inp) return;
     var out = $('qfs'), page = inp.dataset.page, cands = qfCands(inp.dataset.kinds.split(','));
-    var show = function (key) { UI.qf[page] = key; $('qfo').innerHTML = qfOut(key); wireBriefs($('qfo')); $('qfx').addEventListener('click', function () { UI.qf[page] = ''; $('qfo').innerHTML = ''; }); out.style.display = 'none'; inp.value = ''; };
-    if ($('qfx')) { wireBriefs($('qfo')); $('qfx').addEventListener('click', function () { UI.qf[page] = ''; $('qfo').innerHTML = ''; }); }
+    var show = function (key) { UI.qf[page] = key; $('qfo').innerHTML = qfOut(key); wireBriefs($('qfo')); out.style.display = 'none'; inp.value = ''; $('qfclr').disabled = false; };
+    wireBriefs($('qfo'));
+    $('qfclr').addEventListener('click', function () { UI.qf[page] = ''; $('qfo').innerHTML = ''; inp.value = ''; out.style.display = 'none'; $('qfclr').disabled = true; inp.focus(); });
     inp.addEventListener('input', function () {
-      var q = inp.value.trim().toLowerCase(); if (!q) { out.style.display = 'none'; return; }
-      var hits = cands.filter(function (c) { return (c.t + ' ' + c.x).toLowerCase().indexOf(q) >= 0; }).sort(function (a, b) { return (a.t.toLowerCase().indexOf(q) === 0 ? 0 : 1) - (b.t.toLowerCase().indexOf(q) === 0 ? 0 : 1); }).slice(0, 10);
+      var q = fold(inp.value).trim(); if (!q) { out.style.display = 'none'; return; }
+      var hits = cands.filter(function (c) { return fold(c.t + ' ' + c.x).indexOf(q) >= 0; }).sort(function (a, b) { return (fold(a.t).indexOf(q) === 0 ? 0 : 1) - (fold(b.t).indexOf(q) === 0 ? 0 : 1); }).slice(0, 10);
       out.innerHTML = hits.length ? hits.map(function (c) { return '<button type="button" data-k="' + esc(c.key) + '"><span>' + esc(c.t) + '</span><small>' + esc(c.s) + '</small></button>'; }).join('') : '<div class="muted" style="padding:12px 14px">No match</div>';
       out.style.display = 'block';
       out.querySelectorAll('[data-k]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.k); }); });
@@ -759,6 +811,8 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = out.querySelector('[data-k]'); if (b) b.click(); } if (e.key === 'Escape') out.style.display = 'none'; });
     document.addEventListener('click', function (e) { if (!e.target.closest('.qf')) out.style.display = 'none'; });
   }
+  var GDEF = { Binding: true, 'Formal step': true, Intent: false, Setback: true };
+  function pageFiltersOn() { return !!(UI.pq || UI.ps || UI.pm || UI.pe || UI.obT || UI.obD || UI.period !== '365' || Object.keys(GDEF).some(function (g) { return !!UI.grades[g] !== GDEF[g]; })); }
   function filterBar(which) {
     var base = ALL.filter(function (p) { return true; });
     var o = function (id, label, vals, cur) { return '<label class="fl" for="' + id + '">' + label + '<select id="' + id + '"><option value="">All</option>' + vals.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (v[0] === cur ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join('') + '</select></label>'; };
@@ -769,11 +823,11 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var parts = [G.c, G.t, G.d && DMAP[G.d] ? DMAP[G.d].name : '', G.j && PMAP[G.j] ? PMAP[G.j].name : '', G.p].filter(Boolean);
     return '<div class="fbar">' + (which.c ? o('gc', 'Country', cs, G.c) : '') + o('gt', 'Technology', ts, G.t) + (which.d ? o('gd', 'Design', ds, G.d) : '') + (which.j ? o('gj', 'Project', js, G.j) : '') +
       o('gp', 'Project type', [['Commercial', 'Commercial'], ['Demonstrator', 'Demonstrator']], G.p) + (which.x || '') +
-      (parts.length ? '<button type="button" class="btn" id="gclear">Clear filters</button><span class="muted" style="align-self:center">Showing ' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
+      '<button type="button" class="btn fclear" id="gclear"' + (parts.length || pageFiltersOn() ? '' : ' disabled') + '>Clear all filters</button>' + (parts.length ? '<span class="muted" style="align-self:center">Showing ' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
   }
   function wireFilters() {
     [['gc', 'c'], ['gt', 't'], ['gd', 'd'], ['gj', 'j'], ['gp', 'p']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('change', function () { G[x[1]] = this.value; render(); }); });
-    var cl = $('gclear'); if (cl) cl.addEventListener('click', function () { G.c = G.t = G.d = G.j = G.p = ''; render(); });
+    var cl = $('gclear'); if (cl) cl.addEventListener('click', function () { G.c = G.t = G.d = G.j = G.p = ''; UI.pq = UI.ps = UI.pm = UI.pe = ''; UI.obT = 0; UI.obD = ''; UI.period = '365'; UI.grades = Object.assign({}, GDEF); render(); });
   }
 
   function popList(title, groups) { return '<div class="pt">' + title + '</div>' + groups.map(function (g) { return '<div class="pg"><div class="ph">' + g[0] + '</div><ul>' + g[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; }).join(''); }
@@ -797,7 +851,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var changed = allUpdates(R, true).filter(function (x) { return within(x.u, 90) && x.u.grade !== 'Intent'; });
     var head = '<div><div class="eyebrow">Overview · data as of ' + esc(fmtD(M.as_of)) + '</div><h1 style="margin-top:6px">Where Europe\'s SMR pipeline stands</h1></div>';
     var ex = ['Where does Poland stand?', 'What is next for Wylfa?', 'How mature is the BWRX-300?', 'Summarise the pipeline'];
-    var askBox = '<section class="card askc"><label class="asklab" for="askq">Ask about any country, design or project</label><form class="askin" id="askf"><input id="askq" type="search" autocomplete="off" value="' + esc(UI.ask) + '" placeholder="For example: Where does Sweden stand? What is next for Dukovany?"><button type="submit" class="btn primary">Ask</button></form>' +
+    var askBox = '<section class="card askc"><label class="asklab" for="askq">Ask about any country, design or project</label><form class="askin" id="askf"><div class="qf askw"><input id="askq" type="search" autocomplete="off" value="' + esc(UI.ask) + '" placeholder="Start typing a country, design or project, e.g. Sweden, BWRX-300, Temelín"><div class="sugg" id="asks"></div></div><button type="submit" class="btn primary">Ask</button><button type="button" class="btn" id="askclr"' + (UI.ask ? '' : ' disabled') + '>Clear</button></form>' +
       '<div class="chips" style="margin-top:10px">' + ex.map(function (q) { return '<button type="button" class="chip" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div><div id="askout">' + (UI.ask ? answer(UI.ask) : '') + '</div></section>';
     return head + askBox + filterBar({ c: true, d: true, x: '<div class="fl">Signals<button type="button" class="btn obsw' + (SG ? ' on' : '') + '" id="ovsig" aria-pressed="' + SG + '" title="Also count countries and designs that so far only appear in signals: MoUs, studies and agreements with no developer at a site yet" style="height:40px;box-sizing:border-box"><span class="sw"></span>Include signals</button></div>' }) +
       '<div class="kgrid sm' + (SG ? '' : ' k3s') + '">' + kc(P.length, 'Projects', 'named developer at a specific site', { href: '#/projects', cls: 'dark', pop: POP.p }) +
@@ -897,7 +951,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     return '<div><div class="eyebrow">Projects</div><h1 style="margin-top:6px">' + plural(P.length, 'project') + ' and ' + plural(S.length, 'signal') + '; the furthest stage reached is ' + (P.length ? M.stages[Math.max.apply(null, P.map(sidx))] : 'none') + '</h1></div>' + quickLook('projects', ['project', 'country'], 'Type a project, developer, site or country') + filterBar({ c: true, d: true, j: true }) +
       '<section class="card"><h2>Where projects sit on the path to operation</h2><p class="sub">One dot per project, coloured by momentum.</p>' + pathChart(R) + '</section>' +
       '<section class="card"><div class="secthead"><div><h2>All projects</h2><p class="sub">Sorted by stage, then momentum. Select a row to open the project.</p></div>' + actionBar('Summarise these projects', true) + '</div>' +
-      '<div class="fbar" style="margin-bottom:10px"><label class="fl" for="pq">Search<input type="search" id="pq" value="' + esc(UI.pq) + '" placeholder="Project, developer, site"></label>' + sel('ps', 'Stage', PROJ_STAGES, UI.ps) + sel('pm', 'Momentum', MOM, UI.pm) + sel('pe', 'Evidence', ['Sourced', 'Partly sourced', 'Unverified'], UI.pe) + '</div>' +
+      '<div class="fbar" style="margin-bottom:10px"><label class="fl" for="pq">Search<input type="search" id="pq" list="pql" value="' + esc(UI.pq) + '" placeholder="Project, developer, site"></label><datalist id="pql">' + uniq(P.map(function (p) { return p.name; }).concat(P.map(function (p) { return p.developer; }), P.map(function (p) { return p.design; }))).filter(Boolean).sort().map(function (v) { return '<option value="' + esc(v) + '">'; }).join('') + '</datalist>' + sel('ps', 'Stage', PROJ_STAGES, UI.ps) + sel('pm', 'Momentum', MOM, UI.pm) + sel('pe', 'Evidence', ['Sourced', 'Partly sourced', 'Unverified'], UI.pe) + '<button type="button" class="btn fclear" id="ptclr"' + (UI.pq || UI.ps || UI.pm || UI.pe ? '' : ' disabled') + '>Clear table filters</button></div>' +
       '<div class="muted" style="margin-bottom:6px">' + rows.length + ' of ' + plural(P.length, 'project') + '</div>' +
       '<div class="tblwrap scroll3 s10"><table class="t" style="min-width:1220px"><thead><tr><th>Project</th><th>Country</th><th>Design</th><th>Stage</th><th>Licensing</th><th>Milestones</th><th>Financing</th><th>Momentum</th><th>Evidence</th><th style="min-width:230px">Next milestone</th></tr></thead><tbody>' +
       (rows.map(function (p) { var d = DMAP[p.design_id]; return '<tr class="click" tabindex="0" data-href="' + link('project', p.id) + '"><td><strong>' + esc(p.name) + '</strong><div class="muted">' + esc(p.developer) + '</div>' + (p.ptype === 'Demonstrator' ? '<div class="muted" style="color:#78256D">Demonstrator</div>' : '') + '</td><td>' + esc(p.country) + '</td><td>' + esc(p.design) + (d && d.level ? '<div style="margin-top:4px">' + matBar(d.level, d.level_label, 'tiny') + '</div>' : '') + '</td><td>' + stagePill(stg(p)) + '</td><td style="min-width:130px;font-size:13px">' + PLIC_SHORT[plic(p)] + '</td><td>' + checks(p) + '</td><td>' + finBar(p) + '</td><td>' + momPill(p.momentum) + '</td><td>' + eviPill(p.evidence) + '</td><td>' + esc(p.watch) + '</td></tr>'; }).join('') || '<tr><td colspan="9" class="empty">No projects match.</td></tr>') +
@@ -1059,8 +1113,8 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var items = allUpdates(R, true).filter(function (x) { return UI.grades[x.u.grade] && within(x.u, UI.period); });
     vUpdates.exp = function () { exportCSV('smr_updates', ['Date', 'Grade', 'Record', 'Country or design', 'Update', 'Source'], items.map(function (x) { var s = M.sources[x.u.src]; return [x.u.date, x.u.grade, x.kind === 'd' ? DMAP[x.id].name : PMAP[x.id].name, x.where, x.u.text, s ? s.org + (s.url ? ' ' + s.url : '') : x.u.src]; })); };
     return '<div><div class="eyebrow">Updates</div><h1 style="margin-top:6px">Every dated update on projects, signals and designs, with its grade and source</h1></div>' + filterBar({ c: true, d: true }) +
-      '<section class="card"><div class="secthead"><div><div class="chips" id="gradeChips">' + M.grades.map(function (g) { return '<button type="button" class="chip" data-g="' + g + '" aria-pressed="' + UI.grades[g] + '"><i class="dot" style="background:' + GRADE_COL[g] + '"></i>' + g + '</button>'; }).join('') + '</div></div>' +
-      '<div class="actions"><label class="fl" for="per">Period<select id="per">' + [['90', 'Last 90 days'], ['365', 'Last 12 months'], ['all', 'All']].map(function (x) { return '<option value="' + x[0] + '"' + (UI.period === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' + actionBar('Summarise the pipeline', true).replace('<div class="actions">', '').replace(/<\/div>$/, '') + '</div></div>' +
+      '<section class="card"><div class="secthead uctl"><div class="fl">Grades shown<div class="chips" id="gradeChips">' + M.grades.map(function (g) { return '<button type="button" class="chip" data-g="' + g + '" aria-pressed="' + UI.grades[g] + '"><i class="dot" style="background:' + GRADE_COL[g] + '"></i>' + g + '</button>'; }).join('') + '</div></div>' +
+      '<div class="actions uact"><label class="fl" for="per">Period<select id="per">' + [['90', 'Last 90 days'], ['365', 'Last 12 months'], ['all', 'All']].map(function (x) { return '<option value="' + x[0] + '"' + (UI.period === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' + actionBar('Summarise the pipeline', true).replace('<div class="actions">', '').replace(/<\/div>$/, '') + '</div></div>' +
       '<p class="muted" style="margin:0 0 6px">' + plural(items.length, 'update') + '. Intent (MoUs, letters, announcements) is hidden by default.</p>' + updList(items, true, true) + '</section>';
   }
 
@@ -1217,11 +1271,14 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var gc = $('gradeChips'); if (gc) gc.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { UI.grades[b.dataset.g] = !UI.grades[b.dataset.g]; render(); }); });
     var per = $('per'); if (per) per.addEventListener('change', function () { UI.period = this.value; render(); });
     [['ps', 'ps'], ['pm', 'pm'], ['pe', 'pe']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('change', function () { UI[x[1]] = this.value; render(); }); });
+    var ptc = $('ptclr'); if (ptc) ptc.addEventListener('click', function () { UI.pq = UI.ps = UI.pm = UI.pe = ''; render(); });
     var pq = $('pq'); if (pq) { pq.addEventListener('input', function () { UI.pq = this.value; var pos = this.selectionStart; render(); var n = $('pq'); n.focus(); n.setSelectionRange(pos, pos); }); }
     var af = $('askf'); if (af) {
       var ask = function (q) { UI.ask = q; $('askq').value = q; $('askout').innerHTML = q ? answer(q) : ''; wireBriefs($('askout')); };
-      af.addEventListener('submit', function (e) { e.preventDefault(); ask($('askq').value.trim()); });
-      main.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () { ask(b.dataset.q); }); });
+      af.addEventListener('submit', function (e) { e.preventDefault(); $('asks').style.display = 'none'; ask($('askq').value.trim()); $('askclr').disabled = !UI.ask; });
+      $('askclr').addEventListener('click', function () { ask(''); $('askclr').disabled = true; $('askq').focus(); });
+      suggest($('askq'), $('asks'), qfCands(['country', 'design', 'project']), function (c) { return QFORM[c.key.split(':')[0]](c.t); }, function (q) { ask(q); $('askclr').disabled = false; });
+      main.querySelectorAll('[data-q]').forEach(function (b) { b.addEventListener('click', function () { ask(b.dataset.q); $('askclr').disabled = false; }); });
       wireBriefs($('askout'));
     }
     main.querySelectorAll('[data-obt]').forEach(function (b) { b.addEventListener('click', function () { var t = +b.dataset.obt; UI.obT = UI.obT === t ? 0 : t; render(); $('obev').scrollIntoView({ behavior: 'smooth' }); }); });
