@@ -95,3 +95,26 @@ def test_reference_code_guards_replies():
 def test_reply_text_stops_at_quote():
     msg = email.message_from_string("Subject: Re: x\nContent-Type: text/plain\n\nok 1\n\nOn Mon, 14 Dec 2026, SMR tracker wrote:\n> wrong 2\n")
     assert replies.reply_text(msg).strip() == "ok 1"
+
+
+def test_policy_change_is_written_checked_and_undone(ap):
+    text = "On 1 December 2026 the Testland parliament passed a law lifting the ban on new nuclear power plants."
+    res = {"relevant": True, "event_date": "2026-12-01", "changes": [
+        ch("set_policy", "Belgium", "the Testland parliament passed a law lifting the ban on new nuclear power plants",
+           topic="State support for new build", status="Support law passed", strength="2", detail="Test detail.")]}
+    (before,) = [d for _, d in ap.w.find("Policy", country="Belgium", topic="State support for new build")]
+    out = ap.apply_item(ITEM, res, text)
+    assert out[0]["outcome"] == "written" and out[0]["check_no"]
+    (now,) = [d for _, d in ap.w.find("Policy", country="Belgium", topic="State support for new build")]
+    assert now["status"] == "Support law passed"
+    replies.apply_reply(ap.w, f"wrong {out[0]['check_no']}", TODAY)
+    (back,) = [d for _, d in ap.w.find("Policy", country="Belgium", topic="State support for new build")]
+    assert back["status"] == before["status"]
+
+
+def test_policy_story_passes_screen_without_smr_term():
+    from screen import Screener
+    from vocab import load_vocab
+    sc = Screener(load_vocab())
+    r = sc.screen({"title": "Italian parliament approves nuclear law", "summary": "The Senate passed the enabling legislation for nuclear power in Italy."})
+    assert r["decision"] == "pass" and r["reason"].startswith("Nuclear policy")

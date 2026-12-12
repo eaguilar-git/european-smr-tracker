@@ -18,7 +18,7 @@ MODEL = "claude-opus-5-5"
 ARTICLE_CHARS = 14000
 
 OPS = ["add_milestone", "remove_milestone", "set_project_field", "add_update", "add_design_milestone",
-       "add_design_review", "set_design_review", "new_project", "new_design"]
+       "add_design_review", "set_design_review", "new_project", "new_design", "set_policy"]
 
 # Fields the model may set. Everything else in the workbook is computed by the build or kept by hand.
 PROJECT_FIELDS = ["site", "design_id", "design_as_reported", "units", "total_mwe", "units_note", "end_use",
@@ -95,6 +95,7 @@ Operations and their fields (field names must match exactly)
 - add_design_review: record_id = design id; fields: country, regulator, step_no, status (Approved, Completed, Under way, Requested, Halted or Suspended), date, note.
 - set_design_review: as add_design_review, for a review already listed for that design and country.
 - new_project: record_id = a new id in the style COUNTRYCODE-SHORTNAME (for example SE-AVRO); fields: country, project, developer_or_owner, design_id (an existing design id or none), design_as_reported, project_type (Commercial or Demonstrator), site (or None), end_use, notes. Then add its dev, site and design milestones with add_milestone in the same answer.
+- set_policy: record_id = the country name as listed in policy_in_these_countries; fields: topic (Nuclear law and stance, State support for new build, or SMR plan), status (two to five words, for example "State aid approved"), strength (2 = in place, 1 = partial or in progress, 0 = none or against), detail (one plain sentence), date. Use it only when a national law, decision, support scheme or SMR strategy is adopted, changed or dropped; it replaces that country's row for the topic.
 - new_design: record_id = a new lower-case id; fields: design, vendor, technology, application, mwe_per_unit (or empty), note. Then add its design milestones.
 
 Notes are one plain sentence in British spelling with no em dashes."""
@@ -130,6 +131,8 @@ def record_context(wb_rows, matches, countries):
             {"id": p["id"], "project": p.get("project"), "developer": p.get("developer_or_owner"), "design_id": p.get("design_id")}
             for p in wb_rows["Projects"] if p.get("country") in countries and p["id"] not in pids],
         "all_design_ids": [d["design_id"] for d in wb_rows["Designs"]],
+        "policy_in_these_countries": [{k: r.get(k) for k in ("country", "topic", "status", "strength", "detail", "date")}
+                                      for r in wb_rows.get("Policy", []) if r.get("country") in countries],
     }
     return json.dumps(ctx, ensure_ascii=False, default=str)
 
@@ -138,7 +141,9 @@ def load_rows(xlsx=XLSX):
     from openpyxl import load_workbook
     wb = load_workbook(xlsx, read_only=True, data_only=True)
     out = {}
-    for name in ["Projects", "Milestones", "Designs", "Design milestones", "Design reviews", "Sources"]:
+    for name in ["Projects", "Milestones", "Designs", "Design milestones", "Design reviews", "Sources", "Policy"]:
+        if name not in wb.sheetnames:
+            continue
         it = wb[name].iter_rows(values_only=True)
         hdr = list(next(it))
         out[name] = [dict(zip(hdr, r)) for r in it if r and r[0] not in (None, "")]

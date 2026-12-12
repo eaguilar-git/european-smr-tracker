@@ -41,5 +41,10 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   must((await p.$eval('#gradeChips [data-g="Intent"]', e => e.getAttribute('aria-pressed'))) === 'false', 'clear resets grades');
   const bt = await p.$$eval('#gradeChips .chip, #per, .uact .btn', xs => xs.map(e => Math.round(e.getBoundingClientRect().bottom)));
   must(Math.max(...bt) - Math.min(...bt) <= 1, 'updates controls share one baseline');
+  await p.goto(U + '#/country/Sweden'); await p.waitForTimeout(700);
+  must((await p.$$('.polgrid .polc')).length === 3, 'country profile shows three policy items');
+  must((await p.$$('.polgrid .polc a')).length >= 3, 'each policy item links its source');
+  await p.goto(U + '#/countries'); await p.waitForTimeout(700);
+  must((await p.$$('.poldots')).length > 10, 'countries table shows policy');
   console.log('errors', errs); await b.close();
 })();

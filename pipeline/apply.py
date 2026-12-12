@@ -24,6 +24,8 @@ LEVEL_LABEL = {1: "R&D", 2: "Pre-licensing", 3: "Design approved", 4: "Reference
 ORDERED = ["lic_filed", "permit_granted", "fid", "concrete", "operation"]
 LICENSED_PLUS = {"permit_granted", "fid", "concrete", "operation"}
 MAX_PER_RECORD, MAX_PER_RUN = 10, 40
+POLICY_TOPICS = ["Nuclear law and stance", "State support for new build", "SMR plan"]
+POLICY_COLS = ["country", "topic", "status", "strength", "detail", "date", "source_id", "checked_on"]
 CHANGE_LOG = ["run_id", "changed_at", "sheet", "record_id", "field", "old_value", "new_value", "rule",
               "source_id", "supporting_quote", "flag"]
 # Approximate country centres for new records; flagged so the location is checked.
@@ -245,6 +247,21 @@ class Applier:
                             and (f.get("design_id") or "none") == (d.get("design_id") or "none")
                             and like(f.get("site"), d.get("site"))):
                     return f"Possible duplicate of {d['id']}"
+        if op == "set_policy":
+            if rid not in EUROPE:
+                return f"Country {rid} is not in scope"
+            if f.get("topic") not in POLICY_TOPICS:
+                return "topic must be Nuclear law and stance, State support for new build, or SMR plan"
+            if f.get("strength") not in {"0", "1", "2"}:
+                return "strength must be 0, 1 or 2"
+            if not f.get("status") or not f.get("detail"):
+                return "status and detail are needed"
+            if "Policy" in self.w.wb.sheetnames:
+                for _, d in self.w.find("Policy", country=rid, topic=f["topic"]):
+                    if str(d.get("status")) == f["status"] and str(d.get("strength")) == f["strength"]:
+                        return "No change: that policy status is already held"
+                    if d.get("date") and date and str(d["date"]) > date:
+                        return f"Older than the policy item already held ({d['date']})"
         if op == "new_design":
             if not re.fullmatch(r"[a-z0-9-]{3,30}", rid) or rid in designs:
                 return f"New design id {rid} is not valid or already exists"
@@ -270,6 +287,8 @@ class Applier:
                 out.append("new country")
         if op == "new_design":
             out.append("new design")
+        if op == "set_policy":
+            out.append("changes a country's policy")
         return "; ".join(out)
 
     # ---------- writes ----------
@@ -349,6 +368,21 @@ class Applier:
                      seen_in=item["source_name"], primary_source_id=sid, decision="Added", tracker_record=rid,
                      notes="Added by the daily pipeline", checked_on=self.today.isoformat())
             self.log("Projects", rid, "new record", "", f.get("project"), ch, sid, flag)
+        elif op == "set_policy":
+            if "Policy" not in w.wb.sheetnames:
+                w.wb.create_sheet("Policy").append(POLICY_COLS)
+            vals = dict(country=rid, topic=f["topic"], status=f["status"], strength=int(f["strength"]), detail=f["detail"],
+                        date=f.get("date") or None, source_id=sid, checked_on=self.today.isoformat())
+            old = w.find("Policy", country=rid, topic=f["topic"])
+            if old:
+                (r, d), = old[:1]
+                h = w.hdr("Policy")
+                for k, v in vals.items():
+                    r[h.index(k)].value = v
+                self.log("Policy", rid, f["topic"], d.get("status"), f["status"], ch, sid, flag)
+            else:
+                w.append("Policy", **vals)
+                self.log("Policy", rid, f["topic"], "", f["status"], ch, sid, flag)
         elif op == "new_design":
             w.append("Designs", design_id=rid, design=f.get("design"), vendor=f.get("vendor"),
                      technology=f.get("technology"), application=f.get("application"),

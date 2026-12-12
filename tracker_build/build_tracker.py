@@ -106,6 +106,11 @@ def main():
             a["steps"].append({"n": n, "t": s(r["step"]), "m": s(r["what_it_means"]), "ok": s(r["approves_design"]) == "Yes", "src": s(r["source_id"])})
     for a in approval.values():
         a["steps"].sort(key=lambda x: x["n"])
+    _, pol = table(wb["Policy"]) if "Policy" in wb.sheetnames else (None, [])
+    policy = {}
+    for r in pol:
+        policy.setdefault(s(r["country"]), []).append({"topic": s(r["topic"]), "status": s(r["status"]), "lv": int(num(r["strength"]) or 0),
+                                                       "detail": s(r["detail"]), "date": s(r["date"]), "src": s(r["source_id"])})
 
     mil_by = {}
     for m in mils:
@@ -192,7 +197,7 @@ def main():
 
     sources = {s(r["source_id"]): {"org": s(r["organisation"]), "title": s(r["title"]), "url": s(r["url"]), "date": s(r["document_date"])} for r in srcs if r["source_id"]}
     meta = {"as_of": as_of, "stages": STAGES, "stage_def": STAGE_DEF, "milestones": MILESTONES, "fin_levels": FIN_LEVELS,
-            "grades": GRADES, "order_tiers": ORDER_TIERS, "maturity": MATURITY, "approval": approval, "unverified": sorted(UNVERIFIED), "sources": sources}
+            "grades": GRADES, "order_tiers": ORDER_TIERS, "maturity": MATURITY, "approval": approval, "policy": policy, "unverified": sorted(UNVERIFIED), "sources": sources}
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
     atlas = open(os.path.join(HERE, "countries-50m.json"), encoding="utf-8").read()
     data = json.dumps({"meta": meta, "projects": out, "designs": designs}, ensure_ascii=False).replace("</", "<\\/")

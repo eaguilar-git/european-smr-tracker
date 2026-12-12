@@ -17,7 +17,7 @@ NUCLEAR_HINT = ["nuclear", "reactor", "reactors", "atomic", "SMR", "SMRs", "uran
 SECOND_LOOK_CAP = 40  # most article fetches per run for the second look
 SECOND_LOOK_SKIP = ("Out of scope topic",)
 
-from vocab import LARGE_ONLY, OUT_TERMS, SMR_TERMS, STEP_TERMS
+from vocab import LARGE_ONLY, OUT_TERMS, POLICY_TERMS, SMR_TERMS, STEP_TERMS
 
 
 def _rx(words):
@@ -38,6 +38,8 @@ class Screener:
         self.large_rx = _rx(LARGE_ONLY)
         self.step_rx = _rx(STEP_TERMS)
         self.out_rx = _rx(OUT_TERMS)
+        self.pol_rx = _rx(POLICY_TERMS)
+        self.nuc_rx = _rx(["nuclear"])
 
     @staticmethod
     def _hits(rxs, text):
@@ -60,6 +62,9 @@ class Screener:
         if out and not (smr or designs):
             return dict(res, decision="out", reason="Out of scope topic: " + ", ".join(out))
         tech = bool(smr or designs or projects)  # a tracked project is in scope even before it picks a design
+        policy = self._hits(self.pol_rx, text) if countries and self._hits(self.nuc_rx, text) else []
+        if not tech and policy:  # national nuclear policy in a European country: feeds the Policy sheet
+            return dict(res, decision="pass", reason="Nuclear policy, " + ", ".join(countries[:3]) + ": " + ", ".join(policy[:3]))
         if not tech:
             if large:
                 return dict(res, decision="out", reason="Large reactor only: " + ", ".join(large))

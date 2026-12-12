@@ -68,6 +68,7 @@ An item passes only if it meets all three tests: the right place, the right tech
 - A country with only a government working group and no developer or design (Croatia, Serbia) is not added. It goes in the Coverage check as "Out of scope" and is re-checked when a developer appears.
 - Marine propulsion counts when a named European developer runs a funded study (the VARD signal in Norway).
 - A company that leaves a project is a setback, not out of scope. Nuclearelectrica ending its NuScale contract in Dec 2026 is the model case.
+- National nuclear policy is the one exception to the technology and concrete-step tests: a law passed, a ban lifted, a support scheme approved or a national SMR strategy adopted in a European country updates the Policy sheet (see National policy below), even when it concerns large reactors.
 
 ## Capture rules
 
@@ -101,6 +102,14 @@ Each relevant item becomes one or more workbook changes under exactly one rule f
 | Step in a country's design route | Design reviews `step_no`, `status` | Status at that step: Approved, Completed, Under way, Requested, Halted, Suspended |
 | Target date or unit count stated | Projects `target_operation_stated`, `units`, `total_mwe` | Only as stated by the developer, with its own source |
 | Any other dated development | Updates row | Grade Binding, Formal step, Intent or Setback. Only Binding and Formal steps can move a stage, and only through a milestone |
+
+### National policy
+
+The **Policy** sheet holds, for each country, one row per topic: *Nuclear law and stance*, *State support for new build* and *SMR plan*. Each row has a short status, a strength (2 = in place, 1 = partial or in progress, 0 = none yet or against), one plain sentence, a date and a source.
+
+- Change a row (`set_policy`) only when a national law, government decision, support scheme or SMR strategy is adopted, changed, struck down or dropped. Proposals, debates and opinions are not changes; a bill counts once it is passed.
+- Support schemes for large reactors count (they set the terms SMRs will be judged against). Company plans do not belong here; they are projects or signals.
+- The new row replaces the old one for that country and topic; the Change log keeps the old status. Every policy change is a check in the manager email.
 
 ### Setbacks and corrections
 
@@ -147,6 +156,8 @@ Every change can be traced to an article and undone in one step. Three records m
 - **Git history.** Each run is one commit with the workbook, the built HTML and the run log. Reverting a run means reverting its commit.
 
 **Daily digest.** A short note after each run, in plain language: what changed (grouped by country), what was held and why, and what was flagged for extra care. Each day's digest is saved as a file in the repository.
+
+**Policy stories.** A story about national nuclear policy in a European country (a nuclear law, ban or phase-out, state aid, a contract for difference, an energy or nuclear strategy) passes the screen even without an SMR term, so the Policy sheet stays current.
 
 **Two weekly emails.** The *manager* email (to `DIGEST_TO`) has everything: the numbers, model cost, open checks, what changed, what was held back and any source still failing. The *user* email (Bcc to the addresses in `DIGEST_USERS`) has only what changed on the dashboard. Both carry the draft notice and the AI caveat.
 

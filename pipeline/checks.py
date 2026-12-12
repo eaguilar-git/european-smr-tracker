@@ -51,6 +51,11 @@ def undo_spec(wbk, op, rid, f):
     if op == "set_design_review":
         rows = wbk.find("Design reviews", design_id=rid, country=f.get("country"))
         return {"restore": [["Design reviews", {"design_id": rid, "country": f.get("country")}, d] for _, d in rows]}
+    if op == "set_policy":
+        rows = wbk.find("Policy", country=rid, topic=f.get("topic")) if "Policy" in wbk.wb.sheetnames else []
+        if rows:
+            return {"restore": [["Policy", {"country": rid, "topic": f.get("topic")}, rows[0][1]]]}
+        return {"delete": [["Policy", {"country": rid, "topic": f.get("topic")}]]}
     if op == "new_project":
         return {"delete": [[s, {"id": rid}] for s in ("Projects", "Milestones", "Updates")]
                 + [["Coverage check", {"tracker_record": rid}]]}

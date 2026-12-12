@@ -76,6 +76,8 @@ def say(c):
         return f"New record: {f.get('project')}, {f.get('developer_or_owner')}, site {f.get('site') or 'not named'}"
     if op == "new_design":
         return f"New design: {f.get('design')} ({f.get('vendor')})"
+    if op == "set_policy":
+        return f"Policy, {str(f.get('topic', '')).lower()}: {f.get('status')}. {f.get('detail') or ''}".strip()
     return op
 
 
@@ -132,7 +134,7 @@ def build(today=None, days=7, nm=None, audience="manager", checks_rows=None):
     W = [c for c in D["written"] if (c["record_id"], c["op"], say(c)) not in undone]
     open_ = sorted((c for c in C if c.get("status") == "Open"), key=lambda c: int(c["check_no"]))
     records = {c["record_id"] for c in W}
-    nm_of = lambda rid: nm.get(rid, (rid, "Other"))  # noqa: E731
+    nm_of = lambda rid: nm.get(rid) or ((f"{rid}: national policy", rid) if rid[:1].isupper() and "-" not in rid else (rid, "Other"))  # noqa: E731
     by_place = {}
     for c in W:
         by_place.setdefault(nm_of(c["record_id"])[1], {}).setdefault(c["record_id"], []).append(c)

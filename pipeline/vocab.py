@@ -51,6 +51,16 @@ STEP_TERMS = [
     "review", "ended", "terminated", "withdrew", "cancelled", "suspended", "halted", "paused",
 ]
 
+# National policy words. A European nuclear story with one of these passes as a policy story even
+# without an SMR term (large-reactor support schemes and nuclear laws shape the SMR market too).
+POLICY_TERMS = [
+    "nuclear law", "nuclear act", "atomic act", "atomic law", "nuclear bill", "enabling law", "legislation",
+    "parliament", "phase-out", "phase out", "moratorium", "ban on nuclear", "nuclear ban", "referendum",
+    "state aid", "contract for difference", "CfD", "regulated asset base", "RAB", "state loan",
+    "energy strategy", "energy policy", "nuclear strategy", "nuclear programme", "roadmap", "national plan",
+    "coalition agreement", "government decided", "cabinet approved",
+]
+
 # Out of scope even when the words above appear (see the relevance filter table).
 OUT_TERMS = ["fusion", "tokamak", "stellarator", "uranium mining", "uranium price", "decommissioning only"]
 
