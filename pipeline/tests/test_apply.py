@@ -86,29 +86,29 @@ def test_future_date_and_bad_values_are_held(ap):
 
 
 def test_new_project_and_its_milestones_in_one_answer(ap):
-    text = "The city of Łódź signed a letter of intent with Orlen Synthos Green Energy to consider BWRX-300 units at the EC4 heat plant site."
+    text = "The city of Testowo signed a letter of intent with Orlen Synthos Green Energy to consider BWRX-300 units at the EC4 heat plant site."
     res = {"relevant": True, "event_date": "2026-12-01", "source_organisation": "World Nuclear News", "changes": [
-        ch("new_project", "PL-TESTLD", "The city of Łódź signed a letter of intent with Orlen Synthos Green Energy",
-           country="Poland", project="Łódź BWRX-300 study", developer_or_owner="City of Łódź",
+        ch("new_project", "PL-TESTLD", "The city of Testowo signed a letter of intent with Orlen Synthos Green Energy",
+           country="Poland", project="Testowo BWRX-300 study", developer_or_owner="City of Testowo",
            design_id="bwrx-300", project_type="Commercial", site="EC4 heat plant site"),
-        ch("add_milestone", "PL-TESTLD", "The city of Łódź signed a letter of intent with Orlen Synthos Green Energy",
-           key="dev", note="City of Łódź"),
+        ch("add_milestone", "PL-TESTLD", "The city of Testowo signed a letter of intent with Orlen Synthos Green Energy",
+           key="dev", note="City of Testowo"),
     ]}
     out = ap.apply_item(ITEM, res, text)
     assert [o["outcome"] for o in out] == ["written", "written"], out
     assert ap.w.find("Coverage check", tracker_record="PL-TESTLD")
 
 
-LODZ = "Orlen Synthos Green Energy signed a letter of intent with the City of Łódź to assess deploying BWRX-300 units."
+LODZ = "Orlen Synthos Green Energy signed a letter of intent with the City of Testowo to assess deploying BWRX-300 units."
 
 
 def test_same_developer_at_a_new_site_is_not_a_duplicate(ap, monkeypatch):
     import apply
     monkeypatch.setattr(apply, "geocode", lambda site, country: (51.76, 19.46))
     res = {"relevant": True, "event_date": "2026-11", "changes": [
-        ch("new_project", "PL-TESTLD", "signed a letter of intent with the City of Łódź", country="Poland",
-           project="Łódź BWRX-300", developer_or_owner="Orlen Synthos Green Energy", design_id="bwrx-300",
-           project_type="Commercial", site="Łódź")]}
+        ch("new_project", "PL-TESTLD", "signed a letter of intent with the City of Testowo", country="Poland",
+           project="Testowo BWRX-300", developer_or_owner="Orlen Synthos Green Energy", design_id="bwrx-300",
+           project_type="Commercial", site="Testowo")]}
     out = ap.apply_item(ITEM, res, LODZ)
     assert out[0]["outcome"] == "written"
     (r, d), = ap.w.find("Projects", id="PL-TESTLD")
