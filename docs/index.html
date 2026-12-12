@@ -483,12 +483,17 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   var TANGIBLE = ['Binding', 'Formal step', 'Setback'];
   function latestTangible(recs, withDesigns) { return tangibleOf(allUpdates(recs, withDesigns))[0]; }
   function tangibleOf(xs) { return xs.filter(function (x) { return TANGIBLE.indexOf(x.u.grade) >= 0; }); }
-  function upLine(x) { return esc(fmtD(x.u.date)) + ', ' + (x.kind === 'd' ? esc(DMAP[x.id].name) : esc(PMAP[x.id].name)) + ': ' + (x.u.grade === 'Setback' ? gradePill('Setback') + ' ' : '') + esc(x.u.text) + ' <span class="src">' + srcLink(x.u.src) + '</span>'; }
+  function upLine(x) { return esc(fmtD(x.u.date)) + ', ' + (x.kind === 'd' ? esc(DMAP[x.id].name) : esc(PMAP[x.id].name)) + ': ' + esc(x.u.text) + ' <span class="src">' + srcLink(x.u.src) + '</span>'; }
   function bUp(x) { return x ? '<li><strong>Latest tangible step:</strong> ' + upLine(x) + '</li>' : '<li><strong>Latest tangible step:</strong> none dated.</li>'; }
   // Setbacks in the past year, other than the one already shown as the latest step; one per record, newest first.
   function bSet(xs, latest, n) {
-    var seen = {}, out = xs.filter(function (x) { if (x.u.grade !== 'Setback' || x === latest || !within(x.u, 365) || seen[x.kind + x.id]) return false; seen[x.kind + x.id] = 1; return true; }).slice(0, n || 3);
-    return out.length ? '<li><strong>' + (out.length > 1 ? 'Other setbacks' : 'Another setback') + ' in the past year:</strong><ul>' + out.map(function (x) { return '<li>' + upLine(x) + '</li>'; }).join('') + '</ul></li>' : '';
+    var seen = {}, days = {}, out = xs.filter(function (x) {
+      if (x.u.grade !== 'Setback' || x === latest || !within(x.u, 365) || seen[x.kind + x.id]) return false;
+      if (days[x.u.date] || (latest && latest.u.grade === 'Setback' && latest.u.date === x.u.date)) return false; // same event seen from the project and the design
+      seen[x.kind + x.id] = 1; days[x.u.date] = 1; return true;
+    }).slice(0, n || 3);
+    var lab = latest && latest.u.grade === 'Setback' ? 'Other setbacks in the past year' : 'Setbacks in the past year';
+    return out.length ? '<li><strong>' + lab + ':</strong> ' + out.map(function (x) { return (x.kind === 'd' ? esc(DMAP[x.id].name) : esc(PMAP[x.id].name)) + ', ' + esc(fmtD(x.u.date)) + ' (' + esc(x.u.text.replace(/[.;]\s.*$/, '').replace(/\.$/, '')) + ') <span class="src">' + srcLink(x.u.src) + '</span>'; }).join('; ') + '</li>' : '';
   }
   function bHalt(d) {
     var hs = (d.reviews || []).filter(function (r) { return r.status === 'Halted' || r.status === 'Suspended'; });
