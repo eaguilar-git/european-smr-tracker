@@ -46,5 +46,10 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   must((await p.$$('.polgrid .polc a')).length >= 3, 'each policy item links its source');
   await p.goto(U + '#/countries'); await p.waitForTimeout(700);
   must((await p.$$('.poldots')).length > 10, 'countries table shows policy');
+  must(/Full policy backing/.test(await p.textContent('main') || await p.textContent('body')), 'countries page has policy indicators');
+  await p.selectOption('#gc', 'Poland'); await p.waitForTimeout(500);
+  const pbt = await p.textContent('body');
+  must(/Policy in Poland/.test(pbt) && /State aid approved/.test(pbt), 'policy indicators follow the country filter');
+  await p.selectOption('#gc', ''); await p.waitForTimeout(300);
   console.log('errors', errs); await b.close();
 })();
