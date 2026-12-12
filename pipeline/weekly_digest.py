@@ -23,6 +23,8 @@ from build_keys import MILESTONE_LABEL  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASHBOARD = "https://eaguilar-git.github.io/european-smr-tracker/"
+AI_CAVEAT = ("News is found and filtered with AI (Claude). Every change passes coded checks and cites a quoted source, "
+             "but mistakes are possible, so check the linked source before relying on a figure.")
 LEVEL = {1: "R&D", 2: "Pre-licensing", 3: "Design approved", 4: "Reference plant committed or building", 5: "Operating"}
 FIELD = {"site": "Site", "design_id": "Design", "units": "Units", "total_mwe": "Total capacity (MWe)",
          "units_note": "Units note", "target_operation_stated": "Stated target for operation",
@@ -120,7 +122,7 @@ def build(today=None, days=7, nm=None):
     flag_text = lambda c: "; ".join(x for x in (c.get("flag") or "").split("; ") if x != ROUTINE_FLAG)  # noqa: E731
 
     # ---- plain text ----
-    T = [subject, "", f"{D['runs']} daily runs. {D['items']} news items collected, {D['passed']} read by Claude. "
+    T = [subject, "", f"{D['runs']} runs. {D['items']} news items collected, {D['passed']} read by Claude. "
          f"{len(W)} changes to {len(records)} records, {len(D['held'])} held back. Model cost about ${D['cost']:.2f}.", ""]
     if check:
         T.append("NEEDS A CHECK")
@@ -138,56 +140,68 @@ def build(today=None, days=7, nm=None):
         T.append("")
     if D["fails"]:
         T += ["SOURCES THAT FAILED: " + ", ".join(D["fails"]), ""]
+    T += ["ABOUT THIS UPDATE: " + AI_CAVEAT, ""]
     T += [f"Dashboard: {DASHBOARD}", f"Every change with its quote: Change log sheet, {repo}/blob/main/SMR_Pipeline_Tracker_data.xlsx",
           f"Daily logs: {repo}/tree/main/runs"]
     text = "\n".join(T)
 
-    # ---- HTML (inline styles: email clients ignore style sheets) ----
+    # ---- HTML (inline styles and tables: email clients ignore style sheets). Styled like the dashboard. ----
     e = html.escape
-    a = lambda url, label="source": f'<a href="{e(url)}" style="color:{NAVY}">{e(label)}</a>'  # noqa: E731
-    kpi = lambda n, label: (f'<td style="padding:14px 16px;border:1px solid {LINE};border-radius:8px;width:33%">'  # noqa: E731
-                            f'<div style="font-size:26px;font-weight:700;color:{NAVY}">{n}</div>'
-                            f'<div style="font-size:13px;color:{MUTED}">{label}</div></td>')
-    h2 = lambda t: f'<h2 style="font-size:16px;color:{NAVY};margin:28px 0 8px">{t}</h2>'  # noqa: E731
-    H = [f'<div style="font-family:Arial,Helvetica,sans-serif;color:{INK};max-width:640px;margin:0 auto;font-size:14px;line-height:1.5">',
-         f'<div style="background:{NAVY};color:#fff;padding:20px 24px;border-radius:8px 8px 0 0">'
-         f'<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8">European SMR Pipeline Tracker</div>'
-         f'<div style="font-size:20px;font-weight:700;margin-top:4px">Week to {today:%d %B %Y}</div></div>',
-         '<div style="padding:20px 24px;border:1px solid #E3E6EE;border-top:0;border-radius:0 0 8px 8px">',
-         f'<table role="presentation" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 -8px"><tr>'
-         f'{kpi(len(records), "records changed")}{kpi(len(check), "need a check")}{kpi(len(D["held"]), "held back")}</tr></table>',
-         f'<p style="color:{MUTED};font-size:13px;margin:12px 0 0">{D["runs"]} daily runs read {D["items"]} news items; '
+    BAND, MAGENTA, PAGE, CARD_LINE, FONT = "#0E0C55", "#A3257F", "#F4F6FB", "#E3E8F5", "'DM Sans',Arial,Helvetica,sans-serif"
+    a = lambda url, label="source": f'<a href="{e(url)}" style="color:#6A7080;font-size:12px">{e(label)}</a>'  # noqa: E731
+    def kpi(n, label, dark=False):  # noqa: E306
+        bg, fg, sub = (BAND, "#fff", "#C9CBE8") if dark else ("#fff", BAND, MUTED)
+        return (f'<td width="33%" style="padding:0 4px"><div style="background:{bg};border:1px solid {BAND if dark else CARD_LINE};'
+                f'border-radius:12px;padding:12px 14px"><div style="font-size:28px;font-weight:700;color:{fg};line-height:1.1">{n}</div>'
+                f'<div style="font-size:13px;color:{sub};margin-top:2px">{label}</div></div></td>')
+    def card(title, body, note=""):
+        return (f'<div style="background:#fff;border:1px solid {CARD_LINE};border-radius:14px;padding:18px 20px;margin:14px 0 0">'
+                f'<div style="font-size:17px;font-weight:700;color:{BAND}">{title}</div>'
+                + (f'<div style="color:{MUTED};font-size:13px;margin:2px 0 8px">{note}</div>' if note else '<div style="height:8px"></div>')
+                + body + '</div>')
+    H = [f'<div style="background:{PAGE};padding:0 0 24px;font-family:{FONT};color:{INK};font-size:14px;line-height:1.5">',
+         '<div style="background:#FFF4D6;color:#4A3B00;border-bottom:1px solid #E8D28A;font-size:12.5px;text-align:center;padding:7px 16px">'
+         '<b>Working draft.</b> Not an official Clean Air Task Force (CATF) product. A draft being prepared by consultant Edgar Aguilar.</div>',
+         f'<div style="background:{BAND};background-image:linear-gradient(120deg,#0E0C55 0%,#21105C 55%,#371466 100%)">'
+         f'<div style="height:5px;background:{MAGENTA};background-image:linear-gradient(90deg,#78256D,#A3257F)"></div>'
+         '<table role="presentation" width="100%" style="max-width:680px;margin:0 auto"><tr>'
+         f'<td style="padding:18px 20px 20px;width:90px;vertical-align:middle"><img src="{DASHBOARD}catf-logo.png" alt="Clean Air Task Force" height="36" style="display:block;height:36px;width:auto;border:0"></td>'
+         '<td style="padding:18px 20px 20px 4px;vertical-align:middle;color:#fff">'
+         '<div style="font-size:18px;font-weight:700">European SMR Pipeline Tracker</div>'
+         f'<div style="font-size:13px;color:#D6D4F0">Weekly update · week to {today:%d %B %Y}</div></td></tr></table></div>',
+         '<div style="max-width:680px;margin:0 auto;padding:0 16px">',
+         '<div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A3257F;margin:20px 4px 10px">This week</div>',
+         f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr>'
+         f'{kpi(len(records), "records changed", True)}{kpi(len(check), "need a check")}{kpi(len(D["held"]), "held back")}</tr></table>',
+         f'<p style="color:{MUTED};font-size:13px;margin:10px 4px 0">{D["runs"]} pipeline runs read {D["items"]} news items; '
          f'{D["passed"]} passed the relevance filter and were read by Claude. Model cost about ${D["cost"]:.2f}.</p>']
     if check:
-        H.append(h2("Needs a check"))
-        H.append(f'<p style="margin:0 0 8px;color:{MUTED};font-size:13px">Already written to the dashboard. These move a design '
-                 'or project a long way, or add a record, so a second look is worth it.</p>')
-        for c in check:
-            H.append(f'<div style="border-left:3px solid {AMBER};padding:6px 12px;margin:8px 0;background:#FFF8EC">'
-                     f'<strong>{e(nm_of(c["record_id"])[0])}</strong> · {e(say(c))} '
-                     f'<span style="color:{MUTED};font-size:12px">({e(flag_text(c))})</span> {a(c["item"])}</div>')
+        body = "".join(f'<div style="border-left:3px solid {AMBER};background:#FFF8EC;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0">'
+                       f'<strong>{e(nm_of(c["record_id"])[0])}</strong> · {e(say(c))} '
+                       f'<span style="color:{MUTED};font-size:12px">({e(flag_text(c))})</span> {a(c["item"])}</div>' for c in check)
+        H.append(card("Needs a check", body, "Already on the dashboard. These move a design or project a long way, or add a record, so a second look is worth it."))
     if W:
-        H.append(h2("What changed"))
+        body = []
         for place in sorted(by_place, key=lambda p: (p == "Designs", p)):
-            H.append(f'<div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:{MUTED};'
-                     f'margin:18px 0 4px;border-bottom:1px solid {LINE};padding-bottom:4px">{e(place)}</div>')
+            body.append(f'<div style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5060;'
+                        f'margin:14px 0 4px;border-bottom:1px solid {CARD_LINE};padding-bottom:4px">{e(place)}</div>')
             for rid, cs in by_place[place].items():
-                H.append(f'<div style="margin:8px 0 2px;font-weight:700">{e(nm_of(rid)[0])}</div><ul style="margin:0;padding-left:18px">')
-                H += [f'<li style="margin:2px 0">{e(say(c))} {a(c["item"])}</li>' for c in cs]
-                H.append('</ul>')
+                body.append(f'<div style="margin:8px 0 2px;font-weight:700;color:{BAND}">{e(nm_of(rid)[0])}</div><ul style="margin:0;padding-left:18px">')
+                body += [f'<li style="margin:3px 0">{e(say(c))} {a(c["item"])}</li>' for c in cs]
+                body.append('</ul>')
+        H.append(card("What changed", "".join(body)))
     else:
-        H.append(f'<p style="margin-top:20px">No changes this week.</p>')
+        H.append(card("What changed", "<p style='margin:0'>No changes this week.</p>"))
     if D["held"]:
-        H.append(h2("Held back"))
-        H.append(f'<p style="margin:0 0 8px;color:{MUTED};font-size:13px">Proposed by Claude but stopped by a check, so not on the dashboard.</p><ul style="margin:0;padding-left:18px">')
-        H += [f'<li>{e(nm_of(c["record_id"])[0])}: {e(c["outcome"][6:])} {a(c["item"])}</li>' for c in D["held"]]
-        H.append('</ul>')
+        body = '<ul style="margin:0;padding-left:18px">' + "".join(f'<li style="margin:3px 0">{e(nm_of(c["record_id"])[0])}: {e(c["outcome"][6:])} {a(c["item"])}</li>' for c in D["held"]) + '</ul>'
+        H.append(card("Held back", body, "Proposed by Claude but stopped by a check, so not on the dashboard."))
     if D["fails"]:
-        H.append(h2("Sources that failed"))
-        H.append('<ul style="margin:0;padding-left:18px">' + "".join(f'<li>{e(k)}: {e(v)}</li>' for k, v in D["fails"].items()) + '</ul>')
-    H.append(f'<p style="margin:28px 0 0"><a href="{DASHBOARD}" style="display:inline-block;background:{NAVY};color:#fff;'
-             f'padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:700">Open the dashboard</a></p>'
-             f'<p style="color:{MUTED};font-size:12px;margin-top:16px">Every change, with the quote it rests on, is in the '
+        H.append(card("Sources that failed", '<ul style="margin:0;padding-left:18px">' + "".join(f'<li>{e(k)}: {e(v)}</li>' for k, v in D["fails"].items()) + '</ul>', "Still failing in the latest run."))
+    H.append(f'<div style="text-align:center;margin:22px 0 0"><a href="{DASHBOARD}" style="display:inline-block;background:{BAND};color:#fff;'
+             f'padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700">Open the dashboard</a></div>'
+             f'<div style="border:1px solid {CARD_LINE};background:#fff;border-radius:10px;padding:10px 14px;margin:20px 0 0;font-size:12.5px;color:#3B414E">'
+             f'<b>About this update.</b> {AI_CAVEAT}</div>'
+             f'<p style="color:{MUTED};font-size:12px;margin:12px 4px 0">Every change, with the quote it rests on, is in the '
              f'{a(repo + "/blob/main/SMR_Pipeline_Tracker_data.xlsx", "Change log sheet")}. Daily logs: {a(repo + "/tree/main/runs", "runs folder")}.</p>'
              '</div></div>')
     return subject, text, "".join(H)
