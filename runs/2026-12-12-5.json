@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-12",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "52 entries, 1 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 0,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment",
+   "title": "Polish city of Łódź to consider SMR deployment",
+   "summary": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "published": "2026-11-30",
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:BG-BLUE",
+     "project:HU-SGE",
+     "project:LT-SGE",
+     "project:PL-OSGE",
+     "project:PL-SAMSUNG",
+     "project:SK-SE"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "letter of intent",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: letter of intent, signed"
+   },
+   "model": {
+    "relevant": true,
+    "reason": "Orlen Synthos Green Energy and the City of Łódź signed a letter of intent to assess deploying up to four BWRX-300s in Łódź. This is a named developer at a named municipality with a tracked design. Łódź is not one of the sites already held under PL-OSGE, so it needs a new project record.",
+    "event_date": "2026-11",
+    "error": null
+   },
+   "changes": [
+    {
+     "op": "new_project",
+     "record_id": "PL-LODZ",
+     "fields": {
+      "country": "Poland",
+      "project": "Łódź BWRX-300 study",
+      "developer_or_owner": "Orlen Synthos Green Energy",
+      "design_id": "bwrx-300",
+      "design_as_reported": "BWRX-300",
+      "project_type": "Commercial",
+      "site": "Łódź",
+      "end_use": "Electricity and district heating",
+      "notes": "The City of Łódź and Orlen Synthos Green Energy signed a letter of intent to assess the deployment of up to four BWRX-300 units in the city."
+     },
+     "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+     "outcome": "written",
+     "source_id": "WNN_20261212_5",
+     "flag": "rests on trade press only; new record"
+    },
+    {
+     "op": "add_milestone",
+     "record_id": "PL-LODZ",
+     "fields": {
+      "key": "dev",
+      "date": "2026-11",
+      "note": "Orlen Synthos Green Energy with the City of Łódź"
+     },
+     "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+     "outcome": "written",
+     "source_id": "WNN_20261212_5",
+     "flag": "rests on trade press only"
+    },
+    {
+     "op": "add_milestone",
+     "record_id": "PL-LODZ",
+     "fields": {
+      "key": "site",
+      "date": "2026-11",
+      "note": "Letter of intent to assess BWRX-300 deployment in the city of Łódź"
+     },
+     "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+     "outcome": "written",
+     "source_id": "WNN_20261212_5",
+     "flag": "rests on trade press only"
+    },
+    {
+     "op": "add_milestone",
+     "record_id": "PL-LODZ",
+     "fields": {
+      "key": "design",
+      "date": "2026-11",
+      "note": "Letter of intent names the BWRX-300 for up to four units in Łódź"
+     },
+     "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+     "outcome": "written",
+     "source_id": "WNN_20261212_5",
+     "flag": "rests on trade press only"
+    },
+    {
+     "op": "set_project_field",
+     "record_id": "PL-LODZ",
+     "fields": {
+      "units_note": "Analyses will cover two to four BWRX-300 units."
+     },
+     "quote": "The analyses will, however, cover a larger number of units, from two to four.",
+     "outcome": "written",
+     "source_id": "WNN_20261212_5",
+     "flag": "rests on trade press only"
+    }
+   ]
+  }
+ ],
+ "written": [
+  {
+   "op": "new_project",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "country": "Poland",
+    "project": "Łódź BWRX-300 study",
+    "developer_or_owner": "Orlen Synthos Green Energy",
+    "design_id": "bwrx-300",
+    "design_as_reported": "BWRX-300",
+    "project_type": "Commercial",
+    "site": "Łódź",
+    "end_use": "Electricity and district heating",
+    "notes": "The City of Łódź and Orlen Synthos Green Energy signed a letter of intent to assess the deployment of up to four BWRX-300 units in the city."
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only; new record",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "dev",
+    "date": "2026-11",
+    "note": "Orlen Synthos Green Energy with the City of Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "site",
+    "date": "2026-11",
+    "note": "Letter of intent to assess BWRX-300 deployment in the city of Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "design",
+    "date": "2026-11",
+    "note": "Letter of intent names the BWRX-300 for up to four units in Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "set_project_field",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "units_note": "Analyses will cover two to four BWRX-300 units."
+   },
+   "quote": "The analyses will, however, cover a larger number of units, from two to four.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  }
+ ],
+ "held": [],
+ "flagged": [
+  {
+   "op": "new_project",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "country": "Poland",
+    "project": "Łódź BWRX-300 study",
+    "developer_or_owner": "Orlen Synthos Green Energy",
+    "design_id": "bwrx-300",
+    "design_as_reported": "BWRX-300",
+    "project_type": "Commercial",
+    "site": "Łódź",
+    "end_use": "Electricity and district heating",
+    "notes": "The City of Łódź and Orlen Synthos Green Energy signed a letter of intent to assess the deployment of up to four BWRX-300 units in the city."
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only; new record",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "dev",
+    "date": "2026-11",
+    "note": "Orlen Synthos Green Energy with the City of Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "site",
+    "date": "2026-11",
+    "note": "Letter of intent to assess BWRX-300 deployment in the city of Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "add_milestone",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "key": "design",
+    "date": "2026-11",
+    "note": "Letter of intent names the BWRX-300 for up to four units in Łódź"
+   },
+   "quote": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  },
+  {
+   "op": "set_project_field",
+   "record_id": "PL-LODZ",
+   "fields": {
+    "units_note": "Analyses will cover two to four BWRX-300 units."
+   },
+   "quote": "The analyses will, however, cover a larger number of units, from two to four.",
+   "outcome": "written",
+   "source_id": "WNN_20261212_5",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment"
+  }
+ ],
+ "usage": {
+  "input": 4669,
+  "output": 2027,
+  "cache_read": 4544
+ }
+}
