@@ -17,7 +17,7 @@ sources:
     url: https://www.world-nuclear-news.org/rss
     every: daily
   - id: wnn_regulation
-    enabled: false   # feed empty; the main WNN feed covers it (first run, 12 Dec 2026)
+    enabled: false   # this address returns a page, not a feed; the main WNN feed already carries every WNN article
     name: World Nuclear News, Regulation and Safety
     tier: 3
     kind: rss
@@ -30,11 +30,10 @@ sources:
     url: https://www.neimagazine.com/feed/
     every: daily
   - id: nucnet
-    enabled: false   # feed address not found (404); find the right one (first run, 12 Dec 2026)
     name: NucNet
     tier: 3
     kind: rss
-    url: https://www.nucnet.org/news/rss   # verify
+    url: https://www.nucnet.org/feed   # checked from GitHub 12 Dec 2026: 15 entries
     every: daily
   - id: ans
     name: ANS Nuclear Newswire
@@ -81,7 +80,7 @@ sources:
     url: https://www.ensreg.eu/   # verify: point at the SMR dashboard page
     every: weekly
   - id: nea_smr
-    enabled: false   # site blocks automated reads (403) (first run, 12 Dec 2026)
+    enabled: false   # site shows a browser check to automated readers (403); no feed. Checked weekly by hand instead
     name: OECD NEA, SMR dashboard
     tier: 1
     kind: page
@@ -90,11 +89,10 @@ sources:
 
   # ---- Tier 2: developers, vendors and utilities ----
   - id: rr_smr
-    enabled: false   # site blocks automated reads (403); WNN and NEI cover its news (first run, 12 Dec 2026)
-    name: Rolls-Royce SMR, press
+    name: Rolls-Royce, press releases (Rolls-Royce SMR's own site blocks automated readers)
     tier: 2
     kind: page
-    url: https://www.rolls-royce-smr.com/press
+    url: https://www.rolls-royce.com/media/press-releases.aspx   # checked from GitHub 12 Dec 2026
     every: daily
   - id: gevh
     name: GE Vernova, press releases
@@ -103,11 +101,10 @@ sources:
     url: https://www.gevernova.com/news/press-releases
     every: daily
   - id: fortum
-    enabled: false   # page address not found (404); find the right one (first run, 12 Dec 2026)
-    name: Fortum, media
+    name: Fortum, press releases (Cision feed)
     tier: 2
-    kind: page
-    url: https://www.fortum.com/media
+    kind: rss
+    url: https://news.cision.com/fortum/ListItems?format=rss   # checked from GitHub 12 Dec 2026: 24 entries
     every: daily
   - id: cez
     name: ČEZ, news
@@ -116,11 +113,10 @@ sources:
     url: https://www.cez.cz/en/media/press-releases   # verify
     every: daily
   - id: last_energy
-    enabled: false   # page address not found (404); find the right one (first run, 12 Dec 2026)
-    name: Last Energy, news
+    name: Last Energy, press releases
     tier: 2
     kind: page
-    url: https://www.lastenergy.com/news-press
+    url: https://www.lastenergy.com/news-press-categories/press-release   # checked from GitHub 12 Dec 2026
     every: daily
   - id: steady
     name: Steady Energy, news
