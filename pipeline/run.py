@@ -16,7 +16,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collect import collect  # noqa: E402
-from screen import Screener  # noqa: E402
+from collect import fetch_article  # noqa: E402
+from screen import Screener, second_look  # noqa: E402
 from vocab import load_vocab  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,10 @@ def model_pass(items, day):
     ex = Extractor()
     usage = {"input": 0, "output": 0, "cache_read": 0}
     for it in [i for i in items if i["screen"]["decision"] == "pass"]:
-        text = fetch_article(it["url"]) if not it.get("page_change") else it.get("summary", "")
+        if it.get("page_change"):
+            text = it.get("summary", "")  # only the lines that are new on the page
+        else:
+            text = it.pop("_article", None) or fetch_article(it["url"])
         source_text = " ".join([it.get("title") or "", it.get("summary") or "", text])
         try:
             res = ex.extract(it, text, record_context(load_rows(), it["screen"]["matches"], it["screen"]["countries"]))
@@ -52,13 +56,15 @@ def model_pass(items, day):
 
 def digest_md(day, items, health, result=None, mode="log-only"):
     result = result or {}
+    second = [i for i in items if i["screen"]["decision"] == "pass" and i["screen"]["reason"].startswith("Full text")]
     passed = [i for i in items if i["screen"]["decision"] == "pass"]
     out = [i for i in items if i["screen"]["decision"] == "out"]
     bad = [h for h in health if not h["ok"]]
     L = [f"# Daily run {day}", "", f"**{len(items)} new items collected, {len(passed)} passed the relevance filter, "
          f"{len(out)} out of scope.** Mode: {mode}" + (" (the workbook was not changed)." if mode == "log-only" else
          f": {len(result.get('written', []))} changes written, {len(result.get('held', []))} held, "
-         f"{len(result.get('flagged', []))} flagged."), ""]
+         f"{len(result.get('flagged', []))} flagged."),
+         f"{len(second)} of the items that passed were caught only on a second look at the full article text.", ""]
     for title, key in (("Written", "written"), ("Flagged for extra care", "flagged"), ("Held (not written)", "held")):
         rows = result.get(key) or []
         if rows:
@@ -99,6 +105,7 @@ def main(argv=None):
     sc = Screener(load_vocab())
     for it in items:
         it["screen"] = sc.screen(it)
+    looked = second_look(items, sc, fetch_article)
     result = {}
     if a.mode == "write":
         result = model_pass(items, day)
@@ -107,12 +114,14 @@ def main(argv=None):
     while os.path.exists(os.path.join(RUNS, name + ".json")):  # a second run on the same day keeps the first log
         name, n = f"{day}-{n}", n + 1
     with open(os.path.join(RUNS, name + ".json"), "w", encoding="utf-8") as f:
-        json.dump({"date": day.isoformat(), "mode": a.mode, "health": health, "items": items, **result}, f,
+        logged = [{k: v for k, v in i.items() if not k.startswith("_")} for i in items]  # article text is not kept
+        json.dump({"date": day.isoformat(), "mode": a.mode, "health": health, "second_look_fetches": looked,
+                   "items": logged, **result}, f,
                   ensure_ascii=False, indent=1)
     with open(os.path.join(RUNS, name + ".md"), "w", encoding="utf-8") as f:
         f.write(digest_md(day, items, health, result, a.mode))
     n = sum(1 for i in items if i["screen"]["decision"] == "pass")
-    print(f"{day}: {len(items)} items, {n} passed, {sum(1 for h in health if not h['ok'])} sources failed")
+    print(f"{day}: {len(items)} items, {n} passed ({looked} articles read for a second look), {sum(1 for h in health if not h['ok'])} sources failed")
 
 
 if __name__ == "__main__":

@@ -21,9 +21,9 @@ Six principles carry over from the Phase 1 clean-up (Dec 2026):
 
 One run a day, at 06:00 UK time (01:00 New York), takes ten steps. Each step writes to the run log, so a reader can trace any dashboard figure back to the article that changed it.
 
-1. **Collect.** Pull new items from every Tier 1 to 3 source since the last run, using RSS feeds where they exist and page checks where they don't (regulator project pages, reference lists).
+1. **Collect.** Pull new items from every Tier 1 to 3 source since the last run, using RSS feeds where they exist and page checks where they don't (regulator project pages, reference lists). A page check keeps the last copy of the page as lines of text; when the page changes, only the lines that are new are sent on, so the model reads what changed and not the whole page. A change that only removes lines raises no item.
 2. **Deduplicate.** Drop items already seen (same URL), and group stories about the same event from different outlets. Keep the highest-tier source as the citation.
-3. **Screen for relevance.** A keyword pass, then a model pass, apply the relevance filter. Items that fail are logged as "Out of scope" with the reason.
+3. **Screen for relevance.** A keyword pass, then a model pass, apply the relevance filter. Items that fail are logged as "Out of scope" with the reason. A feed summary can leave out the key words, so an item that fails on headline and summary but looks like nuclear news gets a second look: the article is fetched and screened again on its body text (paragraph-length lines only, so menus and "related stories" boxes don't count). At most 40 articles a run get a second look; items failed for an out-of-scope topic (fusion, uranium mining) never do. Items caught this way are marked "Full text" in the run log.
 4. **Match.** Link each item to existing records (project id, design id, country) using names, aliases, developers and sites already in the workbook. An item that matches nothing becomes a candidate new record.
 5. **Classify.** Decide which capture rule applies: new record, project milestone, financing step, vendor commitment, design milestone, design review, update, setback or correction.
 6. **Extract.** Fill the exact fields the rule needs (date, value, note, source details). Each field must be stated in the source text. Nothing is inferred.

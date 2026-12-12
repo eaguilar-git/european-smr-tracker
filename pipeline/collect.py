@@ -1,8 +1,10 @@
 """Collect and deduplicate (docs/PIPELINE.md, "Daily flow", steps 1 and 2).
 
 rss sources: every item not seen before.
-page sources: the page is fingerprinted; when the fingerprint changes, the page itself is collected as one item.
-State lives in pipeline/state/ (seen.json, pages.json) and is committed after each run.
+page sources: the page is read as lines of text (one per paragraph, heading, list item or table row). The last
+  copy is kept in pipeline/state/pages/<id>.txt. When the page changes, only the lines that are new since the last
+  copy are collected, as one item; a change that only removes lines raises no item.
+State lives in pipeline/state/ (seen.json, pages.json, pages/) and is committed after each run.
 """
 import datetime as dt
 import hashlib
@@ -35,6 +37,20 @@ def _save(name, data):
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
+def _page_text(sid):
+    p = os.path.join(STATE, "pages", sid + ".txt")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return f.read().split("\n")
+
+
+def _save_page_text(sid, lines):
+    os.makedirs(os.path.join(STATE, "pages"), exist_ok=True)
+    with open(os.path.join(STATE, "pages", sid + ".txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
 def load_sources():
     with open(os.path.join(HERE, "sources.yaml"), encoding="utf-8") as f:
         return yaml.safe_load(f)["sources"]
@@ -52,6 +68,50 @@ def strip_html(s):
     s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s or "", flags=re.S | re.I)
     s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+BLOCK_END = re.compile(r"</(?:p|div|li|h[1-6]|tr|td|th|section|article|dd|dt|blockquote)>|<br\s*/?>", re.I)
+PAGE_CHARS = 4000  # cap on the new text sent on from one page change
+
+
+def page_lines(body):
+    """A page as a list of text lines, one per block, without repeats or empty lines."""
+    body = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<footer.*?</footer>", " ", body or "",
+                  flags=re.S | re.I)
+    out, seen = [], set()
+    for chunk in BLOCK_END.split(body):
+        t = strip_html(chunk)
+        if len(t) > 2 and t not in seen:
+            seen.add(t)
+            out.append(t)
+    return out
+
+
+def new_lines(old, new):
+    """Lines on the new page that were not on the old one, in page order (moved lines are not news)."""
+    before = set(old)
+    return [x for x in new if x not in before]
+
+
+PARA_MIN = 80  # a line this long reads as body text; shorter lines are mostly menus, links and captions
+
+
+def article_text(body):
+    """The body text of an article page: its paragraph-length lines. Menus, link lists and 'related stories'
+    boxes are mostly short lines, so they drop out. Falls back to the whole page text if nothing is that long."""
+    paras = [x for x in page_lines(body) if len(x) >= PARA_MIN]
+    return "\n".join(paras) if paras else strip_html(body)
+
+
+def fetch_article(url, fetch=None):
+    """Downloads an article inside the run (GitHub Actions, in memory) and returns its body text. Nothing is saved."""
+    try:
+        status, body = (fetch or _fetch)(url)
+        if status == 200:
+            return article_text(body)
+    except Exception:  # noqa: BLE001  a failed fetch falls back to the feed summary
+        pass
+    return ""
 
 
 def _date(entry):
@@ -99,17 +159,25 @@ def collect(today=None, weekly=None, fetch=None):
             health.append({"source": s["id"], "ok": bool(feed.entries), "detail": f"{len(feed.entries)} entries, {n} new"
                            if feed.entries else "feed parsed but empty: check the address"})
         else:
-            text = strip_html(body)
-            fp = hashlib.sha256(text.encode("utf-8")).hexdigest()
-            changed = pages.get(s["id"]) not in (None, fp)
-            first = s["id"] not in pages
+            lines = page_lines(body)
+            fp = hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+            prev = _page_text(s["id"])
+            if prev is None:  # first visit, or first visit since copies were kept: store a baseline only
+                detail, added = "baseline copy stored", []
+            elif pages.get(s["id"]) == fp:
+                detail, added = "unchanged", []
+            else:
+                added = new_lines(prev, lines)
+                detail = (f"changed: {len(added)} new line" + ("s" if len(added) != 1 else "")) if added else "changed: lines removed only, nothing new"
             pages[s["id"]] = fp
-            if changed:
+            _save_page_text(s["id"], lines)
+            if added:
+                text = "\n".join(added)
                 items.append({"source": s["id"], "source_name": s["name"], "tier": s["tier"], "url": s["url"],
-                              "title": f"{s['name']} changed", "summary": text[:4000], "published": today.isoformat(),
-                              "page_change": True})
-            health.append({"source": s["id"], "ok": True,
-                           "detail": "first fingerprint stored" if first else ("changed" if changed else "unchanged")})
+                              "title": f"{s['name']}: new text on the page",
+                              "summary": text[:PAGE_CHARS] + (" [cut]" if len(text) > PAGE_CHARS else ""),
+                              "published": today.isoformat(), "page_change": True, "new_lines": len(added)})
+            health.append({"source": s["id"], "ok": True, "detail": detail})
     _save("seen.json", seen)
     _save("pages.json", pages)
     return dedupe(items), health

@@ -9,9 +9,8 @@ import os
 import re
 
 import anthropic
-import requests
 
-from collect import UA, strip_html
+from collect import fetch_article  # noqa: F401  (kept here for older imports)
 from vocab import XLSX
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -104,16 +103,6 @@ Notes are one plain sentence in British spelling with no em dashes."""
 def system_prompt():
     from build_keys import MILESTONE_KEYS
     return SYSTEM_TEMPLATE.format(rules=load_rules(), keys=", ".join(MILESTONE_KEYS), pfields=", ".join(PROJECT_FIELDS))
-
-
-def fetch_article(url):
-    try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=30)
-        if r.status_code == 200:
-            return strip_html(r.text)
-    except requests.RequestException:
-        pass
-    return ""
 
 
 def record_context(wb_rows, matches, countries):
