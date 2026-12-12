@@ -1,0 +1,7 @@
+{
+  "name": "european-smr-tracker",
+  "private": true,
+  "description": "Browser checks for the European SMR Pipeline Tracker dashboard",
+  "scripts": { "test": "./tests/run_all.sh" },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

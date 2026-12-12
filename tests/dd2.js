@@ -1,0 +1,20 @@
+const { chromium } = require(process.env.PW_PATH || 'playwright');
+const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirname, '../SMR_Pipeline_Tracker.html'));
+(async () => {
+  const b = await chromium.launch(Object.assign(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), { args: ['--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(U + '#/designs'); await p.waitForTimeout(1000);
+  await p.click('#dr-rr-smr'); await p.waitForTimeout(400);
+  console.log('hash', await p.evaluate(() => location.hash), 'open', await p.$eval('#drawer', e => e.classList.contains('open')), await p.$eval('#drawer h1', e => e.textContent));
+  await p.screenshot({ path: '/tmp/shots/dd2.png' });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300); await p.click('[data-dgo="nuward"]'); await p.waitForTimeout(400);
+  console.log('chip ->', await p.$eval('#drawer h1', e => e.textContent), await p.evaluate(() => location.hash));
+  await p.mouse.click(200, 60); await p.waitForTimeout(400);
+  console.log('outside closes', !(await p.$eval('#drawer', e => e.classList.contains('open'))));
+  await p.click('#dr-bwrx-300'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  console.log('esc closes', !(await p.$eval('#drawer', e => e.classList.contains('open'))));
+  await p.click('#dr-bwrx-300'); await p.waitForTimeout(300); await p.click('#drawer .dfx .lnk'); await p.waitForTimeout(600);
+  console.log('profile', await p.$eval('h1', e => e.textContent), 'drawer closed', !(await p.$eval('#drawer', e => e.classList.contains('open'))));
+  console.log('errors', errs); await b.close();
+})();

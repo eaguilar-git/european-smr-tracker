@@ -1,0 +1,15 @@
+const { chromium } = require(process.env.PW_PATH || 'playwright');
+const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirname, '../SMR_Pipeline_Tracker.html'));
+(async () => { const b = await chromium.launch(Object.assign(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), { args: ['--no-sandbox'] }); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(U + '#/orderbook'); await p.waitForTimeout(1500);
+  const sec = () => p.locator('section.card').filter({ hasText: 'Fleet forming simulator' });
+  const hl = async (n) => console.log(n, '|', (await p.locator('.fhl').innerText()).replace(/\n/g,' / '));
+  await hl('today');
+  await p.click('[data-fsdt="bwrx-300"]'); await p.waitForTimeout(300); await p.click('[data-fsdt="rr-smr"]'); await p.waitForTimeout(300); await hl('up bwrx+rr');
+  await p.locator('.fper[data-id="rr-smr"] .fspt').first().selectOption('5'); await p.waitForTimeout(300);
+  await p.locator('.fper[data-id="bwrx-300"] .fsab').check(); await p.waitForTimeout(300);
+  await p.locator('.fper[data-id="bwrx-300"] .fsal').selectOption('5'); await p.waitForTimeout(300); await hl('per-design');
+  await sec().screenshot({ path: '/tmp/shots/ws2.png' });
+  await p.click('#fsreset'); await p.waitForTimeout(300); await hl('reset');
+  console.log('errors', errs); await b.close(); })();
