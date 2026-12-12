@@ -608,11 +608,12 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   function closeDrawer() { var dr = $('drawer'); if (dr) dr.classList.remove('open'); document.querySelectorAll('tr.dtr.sel').forEach(function (x) { x.classList.remove('sel'); }); }
   function openCountry(c) { openProfile('country', c); }
   function openDesign(id) { openProfile('design', id); }
+  function openProject(id) { openProfile('project', id); }
   function openProfile(kind, id) {
-    var d = kind === 'design' ? DMAP[id] : { name: id }; if (!d) return;
+    var d = kind === 'design' ? DMAP[id] : kind === 'project' ? PMAP[id] : { name: id }; if (!d) return;
     var dr = $('drawer'); if (!dr) { dr = document.createElement('aside'); dr.id = 'drawer'; dr.setAttribute('role', 'dialog'); document.body.appendChild(dr); }
     dr.setAttribute('aria-label', d.name);
-    dr.innerHTML = '<div class="dfx"><button type="button" class="btn" id="drclose" style="margin-right:auto">← Back to all ' + (kind === 'design' ? 'designs' : 'countries') + '</button><a class="lnk" href="' + link(kind, id) + '">Open as a page</a></div><div class="dfbody">' + (kind === 'design' ? pDesign(id) : pCountry(id)) + '</div>';
+    dr.innerHTML = '<div class="dfx"><button type="button" class="btn" id="drclose" style="margin-right:auto">' + (kind === 'project' ? '← Close' : '← Back to all ' + (kind === 'design' ? 'designs' : 'countries')) + '</button><a class="lnk" href="' + link(kind, id) + '">Open as a page</a></div><div class="dfbody">' + (kind === 'design' ? pDesign(id) : kind === 'project' ? pProject(id) : pCountry(id)) + '</div>';
     dr.querySelectorAll('.crumb, .actions').forEach(function (x) { x.remove(); });
     dr.querySelectorAll('tr[data-href]').forEach(function (tr) { tr.addEventListener('click', function (e) { if (!e.target.closest('a')) location.hash = tr.dataset.href; }); });
     dr.scrollTop = 0; dr.classList.add('open', 'dside'); fit3(dr);
@@ -630,7 +631,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
   document.addEventListener('click', detToggle, true);
   document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.ladl li.lx,[data-det]')) detToggle(e); }, true);
-  document.addEventListener('click', function (e) { var dr = $('drawer'); if (dr && dr.classList.contains('open') && dr.classList.contains('dside') && !dr.contains(e.target) && !e.target.closest('[data-dside],[data-dgo],[data-cside]')) closeDrawer(); });
+  document.addEventListener('click', function (e) { var dr = $('drawer'); if (dr && dr.classList.contains('open') && dr.classList.contains('dside') && !dr.contains(e.target) && !e.target.closest('[data-dside],[data-dgo],[data-cside],[data-pside],.pin')) closeDrawer(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('drawer')) closeDrawer(); });
 
   // ---------------- charts ----------------
@@ -729,16 +730,16 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
       .attr('transform', function (n) { return 'rotate(45 ' + n.x + ' ' + n.y + ')'; })
       .attr('fill', '#fff').attr('stroke', '#5B6A99').attr('stroke-width', 1.4)
       .attr('tabindex', 0).attr('role', 'link').attr('aria-label', function (n) { return n.p.name + ', signal'; })
-      .on('click', function (e, n) { location.hash = link('project', n.p.id); })
-      .on('keydown', function (e, n) { if (e.key === 'Enter') location.hash = link('project', n.p.id); })
+      .on('click', function (e, n) { tip(false); openProject(n.p.id); })
+      .on('keydown', function (e, n) { if (e.key === 'Enter') openProject(n.p.id); })
       .on('mousemove', function (e, n) { tip(true, '<strong>' + esc(n.p.name) + '</strong> · signal<br>' + esc(n.p.country) + (n.p.design ? ' · ' + esc(n.p.design) : '') + '<br><span style="opacity:.8">Agreement or study with no developer at a site yet. Location is approximate.</span>', e); })
       .on('mouseleave', function () { tip(false); });
     root.append('g').selectAll('circle').data(nodes).join('circle').attr('class', 'pin')
       .attr('cx', function (n) { return n.x; }).attr('cy', function (n) { return n.y; })
       .attr('r', function (n) { return n.r; }).attr('fill', function (n) { return sidx(n.p) >= 2 ? '#00226A' : '#00B4E1'; })
       .attr('tabindex', 0).attr('role', 'link').attr('aria-label', function (n) { return n.p.name + ', ' + stg(n.p); })
-      .on('click', function (e, n) { location.hash = link('project', n.p.id); })
-      .on('keydown', function (e, n) { if (e.key === 'Enter') location.hash = link('project', n.p.id); })
+      .on('click', function (e, n) { tip(false); openProject(n.p.id); })
+      .on('keydown', function (e, n) { if (e.key === 'Enter') openProject(n.p.id); })
       .on('mousemove', function (e, n) { tip(true, pinCard(n.p), e, true); })
       .on('mouseleave', function () { tip(false); });
   }
@@ -780,7 +781,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     MAPZ.root.transition().duration(550).attr('transform', 'translate(' + tx + ',' + ty + ') scale(' + k + ')').on('end', function () {
       var el = MAPZ.root.selectAll('.pin').filter(function (x) { return x === n; }).node(); if (!el) return;
       var rr = el.getBoundingClientRect(), t = $('tip');
-      tip(true, '<button type="button" class="tclose" aria-label="Close">×</button>' + (n.sg ? '<div class="pc-h">' + esc(n.p.name) + '</div><div class="pc-m">Signal · ' + esc(n.p.country) + (n.p.design ? ' · ' + esc(n.p.design) : '') + '</div><div class="pc-w">Agreement or study with no developer at a site yet. Location is approximate.</div>' : pinCard(n.p).replace(' · click to open profile', '')) + '<a class="pc-open" href="' + link('project', n.p.id) + '">Open full profile ›</a>', { clientX: rr.left + rr.width / 2, clientY: rr.top + rr.height / 2 }, true);
+      tip(true, '<button type="button" class="tclose" aria-label="Close">×</button>' + (n.sg ? '<div class="pc-h">' + esc(n.p.name) + '</div><div class="pc-m">Signal · ' + esc(n.p.country) + (n.p.design ? ' · ' + esc(n.p.design) : '') + '</div><div class="pc-w">Agreement or study with no developer at a site yet. Location is approximate.</div>' : pinCard(n.p).replace(' · click for details', '')) + '<a class="pc-open" href="' + link('project', n.p.id) + '">Open full profile ›</a>', { clientX: rr.left + rr.width / 2, clientY: rr.top + rr.height / 2 }, true);
       t.classList.add('pinned');
       var c = t.querySelector('.tclose'); if (c) c.addEventListener('click', mapReset);
     });
@@ -1008,7 +1009,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   function ctyPanel(r, R) {
     var c = r.c, rs = R.filter(function (p) { return p.country === c; }).sort(function (a, b) { return sidx(b) - sidx(a) || (b.units || 0) - (a.units || 0); });
     var xs = polOf(c), pol = xs.some(Boolean) ? '<div class="cpp">' + xs.map(function (x, i) { return '<div class="cpr"><span class="cpk">' + esc(POL_TOPICS[i]) + '</span>' + (x ? polPill(x) + '<div class="cpd">' + esc(x.detail) + ' <span class="muted">' + srcLink(x.src) + '</span></div>' : '<span class="muted">Not mapped yet</span>') + '</div>'; }).join('') + '</div>' : '<p class="muted">Not mapped yet.</p>';
-    var recs = rs.map(function (p) { var d = DMAP[p.design_id]; return '<a class="cprec" href="' + link('project', p.id) + '"><span class="cpn">' + esc(p.name) + '</span>' + stagePill(stg(p)) + '<span class="muted">' + esc([d && p.design_id !== 'none' ? d.name : 'Design not chosen', p.units ? plural(p.units, 'unit') : '', p.mwe ? fmtN(p.mwe) + ' MWe' : ''].filter(Boolean).join(' · ')) + '</span></a>'; }).join('');
+    var recs = rs.map(function (p) { var d = DMAP[p.design_id]; return '<a class="cprec" href="' + link('project', p.id) + '" data-pside="' + esc(p.id) + '"><span class="cpn">' + esc(p.name) + '</span>' + stagePill(stg(p)) + '<span class="muted">' + esc([d && p.design_id !== 'none' ? d.name : 'Design not chosen', p.units ? plural(p.units, 'unit') : '', p.mwe ? fmtN(p.mwe) + ' MWe' : ''].filter(Boolean).join(' · ')) + '</span></a>'; }).join('');
     var ds = r.ds.map(function (d) { return '<a class="cprec" href="' + link('design', d.id) + '" data-dgo="' + esc(d.id) + '"><span class="cpn">' + esc(d.name) + '</span>' + matBar(d.level, d.level_label, 'tiny').replace(/<div class="muted"[^>]*>Maturity \d\/5<\/div>/, '') + '<span class="muted">' + esc(d.level_label || 'Not assessed') + ' (furthest anywhere)</span></a>'; }).join('');
     var t = r.tang;
     return '<div class="cpanel"><div class="cph"><div><div class="cpt">' + esc(c) + '</div><div class="muted">' + (r.top ? 'Furthest project: ' + esc(stg(r.top)) : 'Signals only') + (r.mw ? ' · ' + fmtN(r.mw) + ' MWe stated' : '') + '</div></div><div class="cpb"><button type="button" class="btn" data-cside="' + esc(c) + '">Full profile</button><button type="button" class="btn" id="cpall">All countries</button></div></div>' +
@@ -1383,6 +1384,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     if (main.querySelector('.caprows,.cpanel')) { fitCap(); setTimeout(fitCap, 300); setTimeout(fitCap, 900); }
     main.querySelectorAll('.caprow').forEach(function (b) { var hl = function (on) { document.querySelectorAll('#map path[data-cside]').forEach(function (x) { if (x.getAttribute('data-cside') === b.dataset.cpick) x.classList.toggle('hl', on); }); }; b.addEventListener('mouseenter', function () { hl(true); }); b.addEventListener('mouseleave', function () { hl(false); }); b.addEventListener('focus', function () { hl(true); }); b.addEventListener('blur', function () { hl(false); }); });
     main.querySelectorAll('[data-cside]').forEach(function (tr) { var go = function () { openCountry(tr.dataset.cside); }; tr.addEventListener('click', function (e) { if (!e.target.closest('a')) go(); }); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+    main.querySelectorAll('[data-pside]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openProject(a.dataset.pside); }); });
     main.querySelectorAll('[data-dgo]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openDesign(a.dataset.dgo); }); });
     var oc = $('obclear'); if (oc) oc.addEventListener('click', function () { UI.obT = 0; UI.obD = ''; render(); });
     var os = $('obsig'); if (os) os.addEventListener('click', function () { UI.obSig = !UI.obSig; render(); });
