@@ -234,6 +234,8 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
 .draftbar{background:#FFF4D6;color:#4A3B00;border-bottom:1px solid #E8D28A;font-size:13.5px;line-height:1.4;padding:7px 24px;text-align:center}.draftbar b{font-weight:700}
 @media print{.draftbar{background:#fff}}
 .uctl{align-items:flex-end}.uctl .chips{margin-top:0}.uctl .chip{min-height:40px}.uact{align-items:flex-end}.uact .fl select{min-height:40px}
+.closebar{display:flex;justify-content:flex-end;margin:0 0 8px}
+@media (min-width:981px){.fbar{flex-wrap:wrap}.fbar > .fl{flex:1 1 0;min-width:0}.fbar > .fl:not(:has(select)){flex:none}.fbar > .fl select{width:100%;min-width:0;text-overflow:ellipsis}.fbar > .btn,.fbar > .switch,.fbar > label:not(.fl){flex:none}.fbar .fshow{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -537,6 +539,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   function briefCard(b, showOpen) {
     return '<div class="brief"><div class="bh"><h3>' + esc(b.title) + '</h3><div class="actions">' + (showOpen ? '<a class="btn" href="' + b.href + '">Open profile</a>' : '') + '<button type="button" class="btn" data-copybrief>Copy text</button></div></div>' + b.html + '</div>';
   }
+  var CLOSEBAR = '<div class="closebar"><button type="button" class="btn" data-closesum>Close summary <span aria-hidden="true">\u2715</span></button></div>';
   var BRIEF_NOTE = '<p class="bnote">Assembled from the tracker\'s own sourced data only, newest evidence first. No outside sources are used.</p>';
   function resolveQ(q) {
     var norm = function (x) { return fold(x).replace(/[^\p{L}\p{N}\- ]+/gu, ' ').replace(/\s+/g, ' '); }, t = ' ' + norm(q) + ' ', hits = [];
@@ -554,10 +557,11 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
   }
   function answer(q) {
     var keys = resolveQ(q);
-    if (!keys.length) return (/pipeline|overall|europe|everything|summar/i.test(q) ? '' : '<p class="muted" style="margin:0 0 10px">No country, design or project named in the question, so here is the summary for the current selection.</p>') + briefCard(brief('scope:'), false) + BRIEF_NOTE;
-    return keys.map(function (k) { return briefCard(brief(k), true); }).join('') + BRIEF_NOTE;
+    if (!keys.length) return CLOSEBAR + (/pipeline|overall|europe|everything|summar/i.test(q) ? '' : '<p class="muted" style="margin:0 0 10px">No country, design or project named in the question, so here is the summary for the current selection.</p>') + briefCard(brief('scope:'), false) + BRIEF_NOTE;
+    return CLOSEBAR + keys.map(function (k) { return briefCard(brief(k), true); }).join('') + BRIEF_NOTE;
   }
   function wireBriefs(root) {
+    root.querySelectorAll('[data-closesum]').forEach(function (b) { b.addEventListener('click', function () { var c = root.id === 'askout' ? $('askclr') : root.id === 'qfo' ? $('qfclr') : null; if (c) { c.disabled = false; c.click(); } else { root.innerHTML = ''; } }); });
     root.querySelectorAll('[data-copybrief]').forEach(function (b) { b.addEventListener('click', function () { var txt = b.closest('.brief').innerText.replace(/Open profile\s*Copy text\s*/, ''); try { navigator.clipboard.writeText(txt).then(function () { toast('Summary copied'); }, function () { toast('Copy is not available here'); }); } catch (e) { toast('Copy is not available here'); } }); });
   }
   function openDrawer(key) {
@@ -758,7 +762,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     return '<section class="card qfc"><label class="asklab" for="qf">Quick look</label><div class="qfrow"><div class="qf"><input id="qf" data-page="' + page + '" data-kinds="' + kinds.join(',') + '" type="search" autocomplete="off" placeholder="' + esc(ph) + '"><div class="sugg" id="qfs"></div></div><button type="button" class="btn" id="qfclr"' + (cur ? '' : ' disabled') + '>Clear</button></div>' +
       '<div id="qfo">' + (cur ? qfOut(cur) : '') + '</div></section>';
   }
-  function qfOut(key) { return '<div style="margin-top:12px">' + briefCard(brief(key), true) + '</div>'; }
+  function qfOut(key) { return '<div style="margin-top:12px">' + CLOSEBAR + briefCard(brief(key), true) + '</div>'; }
   function qfCands(kinds) {
     var out = [];
     if (kinds.indexOf('design') >= 0) DES.filter(function (d) { return d.id !== 'none'; }).forEach(function (d) { out.push({ key: 'design:' + d.id, t: d.name, s: 'Design · ' + d.vendor, x: d.vendor + ' ' + d.tech }); });
@@ -824,7 +828,7 @@ b.dcnk{background:#00226A;color:#fff;border-radius:999px;padding:0 6px;font-size
     var parts = [G.c, G.t, G.d && DMAP[G.d] ? DMAP[G.d].name : '', G.j && PMAP[G.j] ? PMAP[G.j].name : '', G.p].filter(Boolean);
     return '<div class="fbar">' + (which.c ? o('gc', 'Country', cs, G.c) : '') + o('gt', 'Technology', ts, G.t) + (which.d ? o('gd', 'Design', ds, G.d) : '') + (which.j ? o('gj', 'Project', js, G.j) : '') +
       o('gp', 'Project type', [['Commercial', 'Commercial'], ['Demonstrator', 'Demonstrator']], G.p) + (which.x || '') +
-      '<button type="button" class="btn fclear" id="gclear"' + (parts.length || pageFiltersOn() ? '' : ' disabled') + '>Clear all filters</button>' + (parts.length ? '<span class="muted" style="align-self:center">Showing ' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
+      '<button type="button" class="btn fclear" id="gclear"' + (parts.length || pageFiltersOn() ? '' : ' disabled') + '>Clear all filters</button>' + (parts.length ? '<span class="muted fshow">Showing ' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
   }
   function wireFilters() {
     [['gc', 'c'], ['gt', 't'], ['gd', 'd'], ['gj', 'j'], ['gp', 'p']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('change', function () { G[x[1]] = this.value; render(); }); });

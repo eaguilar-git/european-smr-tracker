@@ -29,8 +29,9 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   must((await p.$$('#asks [data-i]')).length > 0, 'ask box offers suggestions (accents ignored)');
   await p.click('#asks [data-i]'); await p.waitForTimeout(300);
   must((await p.$eval('#askout h3', e => e.textContent)).indexOf('Temel') >= 0, 'picked suggestion answers that project');
-  await p.click('#askclr'); await p.waitForTimeout(200);
-  must((await p.$eval('#askout', e => e.innerHTML)) === '', 'ask Clear empties the answer');
+  must(await p.$('#askout [data-closesum]'), 'close summary button above the answer');
+  await p.click('#askout [data-closesum]'); await p.waitForTimeout(200);
+  must((await p.$eval('#askout', e => e.innerHTML)) === '', 'Close summary empties the answer');
   must(await p.$('.draftbar'), 'draft notice shown');
   await p.goto(U + '#/updates'); await p.waitForTimeout(700);
   must(await p.$eval('#gclear', e => e.disabled), 'clear disabled at defaults');
