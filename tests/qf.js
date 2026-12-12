@@ -53,6 +53,9 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   await p.click('#cpall'); await p.waitForTimeout(400); must(!(await p.$('.cpanel')) && await p.$('.caprows'), 'All countries returns to the list');
   await p.click('.caprow[data-cpick="Sweden"]'); await p.waitForTimeout(500); must(await p.$('.cpanel') && /Sweden/.test(await p.textContent('.cpanel')), 'list click opens the summary panel');
   await p.click('#cpall'); await p.waitForTimeout(300);
+  await p.click('#gc_q'); await p.keyboard.type('rom'); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+  must(/Romania/.test(await p.textContent('h1')), 'typing in a filter finds the country');
+  await p.click('#gclear'); await p.waitForTimeout(300);
   await p.selectOption('#gc', ''); await p.waitForTimeout(300);
   console.log('errors', errs); await b.close();
 })();
