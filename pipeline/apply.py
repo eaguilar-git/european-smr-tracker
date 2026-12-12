@@ -10,6 +10,7 @@ import difflib
 import re
 import unicodedata
 
+import requests
 from openpyxl import load_workbook
 
 from build_keys import MILESTONE_KEYS, MILESTONE_LABEL
@@ -25,6 +26,20 @@ MAX_PER_RECORD, MAX_PER_RUN = 10, 40
 CHANGE_LOG = ["run_id", "changed_at", "sheet", "record_id", "field", "old_value", "new_value", "rule",
               "source_id", "supporting_quote", "flag"]
 # Approximate country centres for new records; flagged so the location is checked.
+def geocode(site, country):
+    """Map location of a named site, from OpenStreetMap's Nominatim service (one request, no key needed).
+    Returns (lat, lon) rounded to 2 decimals, or None when the place cannot be found."""
+    try:
+        r = requests.get("https://nominatim.openstreetmap.org/search",
+                         params={"q": f"{site}, {country}", "format": "json", "limit": 1},
+                         headers={"User-Agent": "european-smr-tracker/1.0 (+https://github.com/eaguilar-git/european-smr-tracker)"},
+                         timeout=20)
+        hit = r.json()[0] if r.status_code == 200 and r.json() else None
+        return (round(float(hit["lat"]), 2), round(float(hit["lon"]), 2)) if hit else None
+    except Exception:  # noqa: BLE001  no location found: the caller falls back and flags it
+        return None
+
+
 CENTRE = {"Austria": (47.6, 14.1), "Belgium": (50.6, 4.6), "Bulgaria": (42.7, 25.3), "Croatia": (45.1, 15.6),
           "Czechia": (49.8, 15.5), "Denmark": (56.0, 9.5), "Estonia": (58.7, 25.5), "Finland": (62.5, 26.0),
           "France": (46.6, 2.4), "Germany": (51.1, 10.4), "Greece": (39.1, 22.0), "Hungary": (47.2, 19.4),
@@ -183,11 +198,19 @@ class Applier:
                 return f"Country {f.get('country')} is not in scope"
             if f.get("design_id", "none") not in designs:
                 return f"Unknown design id {f.get('design_id')}"
+            # Capture rule: a record is a duplicate only when it matches an existing one on developer, site and
+            # design (one developer can run several projects), or when the project names are near-identical.
+            def like(a, b):
+                a, b = norm(a or ""), norm(b or "")
+                return bool(a and b) and (a in b or b in a or difflib.SequenceMatcher(None, a, b).ratio() >= 0.85)
             for d in projects.values():
-                for a, b in ((f.get("project"), d.get("project")), (f.get("developer_or_owner"), d.get("developer_or_owner"))):
-                    if a and b and d.get("country") == f.get("country") and \
-                            difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.85:
-                        return f"Possible duplicate of {d['id']}"
+                if d.get("country") != f.get("country"):
+                    continue
+                if difflib.SequenceMatcher(None, norm(f.get("project") or ""), norm(d.get("project") or "")).ratio() >= 0.85 \
+                        or (like(f.get("developer_or_owner"), d.get("developer_or_owner"))
+                            and (f.get("design_id") or "none") == (d.get("design_id") or "none")
+                            and like(f.get("site"), d.get("site"))):
+                    return f"Possible duplicate of {d['id']}"
         if op == "new_design":
             if not re.fullmatch(r"[a-z0-9-]{3,30}", rid) or rid in designs:
                 return f"New design id {rid} is not valid or already exists"
@@ -208,7 +231,7 @@ class Applier:
             out.append("rests on trade press only")
         if op == "new_project":
             countries = {d.get("country") for _, d in self.w.rows("Projects")}
-            out.append("new record; location set to country centre")
+            out.append("new record")
             if f.get("country") not in countries:
                 out.append("new country")
         if op == "new_design":
@@ -235,6 +258,21 @@ class Applier:
         elif op == "set_project_field":
             (r, d), = w.find("Projects", id=rid)
             h = w.hdr("Projects")
+            if f.get("site") and f["site"] != d.get("site"):  # the map pin and the project name follow the site
+                ll = geocode(f["site"], d.get("country"))
+                if ll:
+                    for k, v in zip(("lat", "lon"), ll):
+                        self.log("Projects", rid, k, d.get(k), v, ch, sid, flag)
+                        r[h.index(k)].value = v
+                else:
+                    self.flags.append(dict(record_id=rid, op=op, fields={"site": f["site"]}, item=item["url"],
+                                           flag="site changed but its map location could not be found; pin not moved"))
+                old_site = (d.get("site") or "").split(",")[0].split(";")[0].strip()
+                name = d.get("project") or ""
+                if old_site and len(old_site) > 3 and old_site in name:
+                    new = name.replace(old_site, f["site"])
+                    r[h.index("project")].value = new
+                    self.log("Projects", rid, "project", name, new, ch, sid, flag)
             for k, v in f.items():
                 val = int(v) if k in ("financing_level", "units") and v.isdigit() else (float(v) if k == "total_mwe" and v else v)
                 r[h.index(k)].value = val
@@ -266,7 +304,8 @@ class Applier:
                 w.append("Design reviews", **vals)
             self.log("Design reviews", rid, f.get("country"), old, f"{vals['step_no']} {vals['status']}", ch, sid, flag)
         elif op == "new_project":
-            lat, lon = CENTRE.get(f["country"], (50.0, 10.0))
+            ll = geocode(f.get("site"), f["country"]) if f.get("site") else None
+            lat, lon = ll or CENTRE.get(f["country"], (50.0, 10.0))
             w.append("Projects", id=rid, country=f["country"], project=f.get("project"),
                      developer_or_owner=f.get("developer_or_owner"), design_id=f.get("design_id") or "none",
                      design_as_reported=f.get("design_as_reported"), project_type=f.get("project_type") or "Commercial",

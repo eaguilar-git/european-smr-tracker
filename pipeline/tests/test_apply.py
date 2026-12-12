@@ -97,3 +97,34 @@ def test_new_project_and_its_milestones_in_one_answer(ap):
     out = ap.apply_item(ITEM, res, text)
     assert [o["outcome"] for o in out] == ["written", "written"], out
     assert ap.w.find("Coverage check", tracker_record="PL-LODZ")
+
+
+LODZ = "Orlen Synthos Green Energy signed a letter of intent with the City of Łódź to assess deploying BWRX-300 units."
+
+
+def test_same_developer_at_a_new_site_is_not_a_duplicate(ap, monkeypatch):
+    import apply
+    monkeypatch.setattr(apply, "geocode", lambda site, country: (51.76, 19.46))
+    res = {"relevant": True, "event_date": "2026-11", "changes": [
+        ch("new_project", "PL-LODZ", "signed a letter of intent with the City of Łódź", country="Poland",
+           project="Łódź BWRX-300", developer_or_owner="Orlen Synthos Green Energy", design_id="bwrx-300",
+           project_type="Commercial", site="Łódź")]}
+    out = ap.apply_item(ITEM, res, LODZ)
+    assert out[0]["outcome"] == "written"
+    (r, d), = ap.w.find("Projects", id="PL-LODZ")
+    assert (d["lat"], d["lon"]) == (51.76, 19.46)
+
+
+def test_site_change_moves_pin_and_renames(ap, monkeypatch):
+    import apply
+    monkeypatch.setattr(apply, "geocode", lambda site, country: (48.49, 3.5))
+    text = "Newcleo will build its demonstration reactor at Nogent-sur-Seine."
+    (r, d), = ap.w.find("Projects", id="FR-NEWCLEO")
+    h = ap.w.hdr("Projects")
+    r[h.index("site")].value, r[h.index("project")].value = "Savigny-en-Véron", "newcleo demonstrator, Savigny-en-Véron"
+    res = {"relevant": True, "event_date": "2026-12", "changes": [
+        ch("set_project_field", "FR-NEWCLEO", "build its demonstration reactor at Nogent-sur-Seine", site="Nogent-sur-Seine")]}
+    out = ap.apply_item(ITEM, res, text)
+    assert out[0]["outcome"] == "written"
+    (r, d), = ap.w.find("Projects", id="FR-NEWCLEO")
+    assert (d["lat"], d["lon"], d["project"]) == (48.49, 3.5, "newcleo demonstrator, Nogent-sur-Seine")
