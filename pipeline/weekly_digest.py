@@ -25,8 +25,8 @@ from build_keys import MILESTONE_LABEL  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASHBOARD = "https://eaguilar-git.github.io/european-smr-tracker/"
-AI_CAVEAT = ("News is found and filtered with AI (Claude). Every change passes coded checks and cites a quoted source, "
-             "but mistakes are possible, so check the linked source before relying on a figure.")
+AI_CAVEAT = ("News is collected from a fixed list of trusted sources and screened by keyword in code; AI (Claude) then reads the relevant stories and decides what to update. "
+             "Every change passes coded checks and cites a quoted source, but mistakes are possible, so check the linked source before relying on a figure.")
 LEVEL = {1: "R&D", 2: "Pre-licensing", 3: "Design approved", 4: "Reference plant committed or building", 5: "Operating"}
 FIELD = {"site": "Site", "design_id": "Design", "units": "Units", "total_mwe": "Total capacity (MWe)",
          "units_note": "Units note", "target_operation_stated": "Stated target for operation",
