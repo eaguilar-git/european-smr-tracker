@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-12",
+ "mode": "log-only",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "52 entries, 7 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 2 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 4 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 2 new"
+  },
+  {
+   "source": "uk_anp",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "ensreg",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "baseline copy stored"
+  }
+ ],
+ "second_look_fetches": 0,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/polish-city-of-lodz-to-consider-smr-deployment",
+   "title": "Polish city of Łódź to consider SMR deployment",
+   "summary": "The City of Łódź has signed a letter of intent with Orlen Synthos Green Energy to assess the potential deployment of up to four BWRX-300 small modular reactors in the city in central Poland.",
+   "published": "2026-11-30",
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:BG-BLUE",
+     "project:HU-SGE",
+     "project:LT-SGE",
+     "project:PL-OSGE",
+     "project:PL-SAMSUNG",
+     "project:SK-SE"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "letter of intent",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: letter of intent, signed"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/khnp-aims-to-cut-smr-construction-time-with-composite-structure",
+   "title": "KHNP aims to cut SMR construction time with composite structure",
+   "summary": "Korea Hydro & Nuclear Power has completed construction of a full-scale steel-plate composite structure mock-up. It says the composite could reduce the construction period of small modular reactors by 40%.",
+   "published": "2026-12-02",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:NO-AURE",
+     "vendor:i-smr"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "construction"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: construction"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/copenhagen-atomics-iaea-agree-molten-salt-reactor-cooperation",
+   "title": "Copenhagen Atomics, IAEA agree molten salt reactor cooperation",
+   "summary": "The International Atomic Energy Agency and Copenhagen Atomics have signed an agreement to strengthen cooperation on molten salt reactor technology.",
+   "published": "2026-12-03",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:copenhagen-atomics"
+    ],
+    "smr_terms": [
+     "molten salt"
+    ],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "SMR term; step: agreement, signed"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/uk-endorses-x-energy-centrica-12-unit-htgr-project",
+   "title": "UK endorses X-energy/Centrica 12-unit HTGR project",
+   "summary": "A project proposed by utility Centrica and reactor developer X-energy for up to 12 Xe-100 high-temperature gas-cooled reactors at a site in Hartlepool has become the first to be accepted into the UK government's Advanced Nuclear Pipeline scheme.",
+   "published": "2026-12-03",
+   "screen": {
+    "countries": [
+     "United Kingdom"
+    ],
+    "matches": [
+     "design:xe-100",
+     "project:UK-HART",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "HTGR"
+    ],
+    "steps": [
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: site"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/romania-set-to-restart-technology-search-for-smr-project",
+   "title": "Romania set to restart technology search for SMR project",
+   "summary": "Nuclearelectrica says that it will continue with Romania's small modular reactor project and plans to select another US partner after saying it had ended its partnership with NuScale.",
+   "published": "2026-12-09",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "project:RO-DOIC",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMR"
+    ],
+    "steps": [
+     "ended"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: ended"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
+   "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+   "summary": "Following a public consultation, Newcleo now plans to build its demonstration LFR-AS-30 lead-cooled fast reactor at Nogent-sur-Seine, alongside its planned mixed-oxide fuel fabrication plant. The site, it said, could also house an LFR-AS-200 commercial reactor at a later stage.",
+   "published": "2026-12-10",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "vendor:newcleo"
+    ],
+    "smr_terms": [
+     "lead-cooled"
+    ],
+    "steps": [
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: site"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/ontario-agreements-support-european-smr-roll-outs",
+   "title": "Ontario agreements support European SMR roll-outs",
+   "summary": "The Government of Ontario has formally announced the launch of Ontario Power Generation's new Origin Nuclear subsidiary - and its selection as the operator for a proposed fleet of 14 BWRX-300 small modular reactors at three sites in the UK, as well as supporting construction of up to 24 SMRs in Poland.",
+   "published": "2026-12-03",
+   "screen": {
+    "countries": [
+     "Poland",
+     "United Kingdom",
+     "Europe"
+    ],
+    "matches": [
+     "design:bwrx-300"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "construction"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; European country: Poland, United Kingdom, Europe; step: construction"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/sizewell-b-extension-talks-advance/",
+   "title": "Sizewell B extension deal nears",
+   "summary": "EDF and Centrica are reported to be close to a draft agreement with the UK government to extend Sizewell B’s operating life to 2055. The post Sizewell B extension deal nears appeared first on Nuclear Engineering International .",
+   "published": "2026-06-16",
+   "screen": {
+    "countries": [
+     "United Kingdom"
+    ],
+    "matches": [
+     "project:UK-HART",
+     "vendor:nuward"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "agreement"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: agreement"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/studsvik-seeks-state-aid-for-smrs/",
+   "title": "Studsvik seeks state aid for SMRs",
+   "summary": "Studsvik has applied for Swedish state support to develop up to 1,400 MWe of new SMR capacity under the country’s financing framework. The post Studsvik seeks state aid for SMRs appeared first on Nuclear Engineering International .",
+   "published": "2026-06-16",
+   "screen": {
+    "countries": [
+     "Sweden"
+    ],
+    "matches": [
+     "project:SE-STUDS"
+    ],
+    "smr_terms": [
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "state aid",
+     "applied"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: state aid, applied"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-11/article-8658/nuclearelectrica-cuts-ties-with-nuscale-for-romanian-reactor-project/",
+   "title": "Nuclearelectrica cuts ties with NuScale for Romanian reactor project",
+   "summary": "Romanian nuclear plant operator SN Nuclearelectrica S.A. (SNN) said its small modular reactor project at the site of a former coal-fired plant in Doicești will continue with American technology and American partners. However, it won’t proceed with original partner NuScale after the state-owned utility said NuScale failed to meet “essential conditions agreed upon for the project’s implementation.” The planned construction of a VOYGR-6 power plant at Doicești comprising six 77-MWe NuScale Power Modules (NPMs) generating a total of 462 MWe received conditional approval in early 2026 through an implementation strategy and a final investment decision (FID). On December 9, SNN issued an update saying the partnership with NuScale needed to be reassessed in the wake of “obstacles and difficulties” encountered as the project moved along.",
+   "published": "2026-12-11",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "project:RO-DOIC",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor"
+    ],
+    "steps": [
+     "investment decision",
+     "construction",
+     "approval",
+     "site",
+     "FID"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: investment decision, construction, approval"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-08/article-8645/missouri-st-nuscale-explore-microreactor-development-partnership/",
+   "title": "Missouri S&T, NuScale explore microreactor development partnership",
+   "summary": "The Missouri University of Science and Technology and NuScale Power are exploring the feasibility of jointly developing a 2-MWt demonstration microreactor and fuel handling facility at Missouri S&T.",
+   "published": "2026-12-08",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "microreactor"
+    ],
+    "steps": [
+     "feasibility"
+    ],
+    "decision": "pass",
+    "reason": "SMR term; step: feasibility"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-08/article-8643/hartlepool-project-accepted-into-uk-advanced-nuclear-pipeline/",
+   "title": "Hartlepool project accepted into U.K. Advanced Nuclear Pipeline",
+   "summary": "The United Kingdom’s Advanced Nuclear Pipeline has accepted its first project for consideration. A 12-unit power plant proposed for construction in Hartlepool, England, is the flagship project of U.K.-based Centrica and Maryland-based X-energy. The proposed Hartlepool plant—which would generate 960 MWe and feature X-energy’s Xe-100, a high-temperature gas-cooled reactor—can now undergo the United Kingdom’s generic design assessment (GDA) for safety, security, safeguards, and environmental considerations. The GDA assessment is administered by the U.K. Office for Nuclear Regulation, the Environment Agency, and Natural Resources Wales. It is expected to take about three years and is considered a major step toward commercial licensing in the United Kingdom.",
+   "published": "2026-12-08",
+   "screen": {
+    "countries": [
+     "United Kingdom"
+    ],
+    "matches": [
+     "design:xe-100",
+     "project:UK-HART",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "generic design assessment",
+     "construction",
+     "GDA"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: generic design assessment, construction, GDA"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-11-30/article-8622/nrg-pallas-details-plans-for-new-medical-isotope-processing-facility/",
+   "title": "NRG Pallas details plans for new medical isotope processing facility",
+   "summary": "The Dutch nuclear technology company NRG Pallas has selected engineering group Royal Kuijpers to construct a new medical radioisotope processing facility at the Energy & Health Campus in Petten, the Netherlands. Construction of the facility, to be called the Nuclear Health Centre 1 (NHC-1), is to begin in early 2027, with first production in 2030.",
+   "published": "2026-11-30",
+   "screen": {
+    "countries": [
+     "Netherlands"
+    ],
+    "matches": [
+     "project:NL-PETTEN"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "selected"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: construction, selected"
+   }
+  },
+  {
+   "source": "onr_news",
+   "source_name": "Office for Nuclear Regulation, news",
+   "tier": 1,
+   "url": "https://www.gov.uk/government/news/holtecs-smr-300-completes-generic-design-assessment",
+   "title": "Holtec’s SMR-300 completes Generic Design Assessment",
+   "summary": "GDA process enables regulators to assess new nuclear power station designs at an early stage of the regulatory process",
+   "published": "2026-03-31",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:holtec",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:holtec"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "generic design assessment",
+     "GDA"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: generic design assessment, GDA"
+   }
+  },
+  {
+   "source": "onr_news",
+   "source_name": "Office for Nuclear Regulation, news",
+   "tier": 1,
+   "url": "https://www.gov.uk/government/news/small-modular-reactor-design-completes-first-step-of-assessment",
+   "title": "Small Modular Reactor design completes first step of assessment",
+   "summary": "Rolls-Royce SMR Ltd’s 470 MW Small Modular Reactor design completes Step 1 of Generic Design Assessment.",
+   "published": "2023-04-03",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:rr-smr",
+     "vendor:rr-smr"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMR"
+    ],
+    "steps": [
+     "generic design assessment"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; step: generic design assessment"
+   }
+  }
+ ]
+}
