@@ -25,4 +25,6 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-        run: python pipeline/weekly_digest.py
+        run: |
+          pip install -r requirements.txt
+          python pipeline/weekly_digest.py
