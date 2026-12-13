@@ -1,0 +1,1198 @@
+{
+ "date": "2026-12-13",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "52 entries, 0 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 15 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 24 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "baseline copy stored"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 15,
+ "items": [
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/edf-board-backs-investment-in-france-s-first-six-epr2-reactors-12-5-2026",
+   "title": "EDF Board Backs Investment In France’s First Six EPR2 Reactors",
+   "summary": "EDF’s board has unanimously authorised the final investment decision for France’s first six EPR2 reactors, based on an estimated cost of €72.8bn ($78.9bn) in 2020 prices and subject to European Commission approval of state support. An EDF statement said that the decision covers two new reactor units at each of the Penly, Gravelines and Bugey nuclear sites.",
+   "published": "2026-12-11",
+   "screen": {
+    "countries": [
+     "France",
+     "Hungary",
+     "Romania",
+     "Slovakia",
+     "Europe"
+    ],
+    "matches": [
+     "project:FR-NEWCLEO",
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:nuward",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "investment decision",
+     "construction",
+     "agreement",
+     "contract",
+     "approval",
+     "selected",
+     "funding",
+     "loan",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; SMR term; step: investment decision, construction, agreement",
+    "first_look": "Large reactor only: EPR2"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns EDF's investment decision and site choices for large EPR2 reactors, which are out of scope on technology. The national policy exception does not apply because the state support package is still awaiting European Commission approval and the 2027 Finance Act. The Policy sheet already records the loan and contract for difference as proposed with EU agreement in principle, and the eight further units in a second phase.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/china-announces-milestones-for-hualong-one-nuclear-plant-projects-12-4-2026",
+   "title": "China Announces Milestones For Hualong One Nuclear Plant Projects",
+   "summary": "Construction of two domestic Hualong One reactor units in China has advanced with completion of the outer dome at Changjiang-4 and installation of the inner dome and all three steam generators at Zhangzhou-4, according to project updates. At the Changjiang site in the southern province of Hainan, the outer dome was completed on 1 December, marking completion of the unit’s main nuclear island structures, local sources said. The milestone provides a basis for subsequent cold and hot functional testing.",
+   "published": "2026-12-10",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, site",
+    "first_look": "Large reactor only: Hualong"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The article reports construction milestones for 1,000 MW Hualong One large reactors in China. It fails the place test, since the units are outside Europe, and the technology test, since these are large reactors and not a tracked SMR design. The related headlines listed at the foot of the page are not covered by this article's text.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/site-preparation-begins-for-first-large-scale-nuclear-station-in-russia-s-far-east-12-3-2026",
+   "title": "Site Preparation Begins For First Large-Scale Nuclear Station In Russia’s Far East",
+   "summary": "Site preparation has begun for the construction of the Primorskaya nuclear power station – the first large-scale nuclear facility in the country’s Far East, state nuclear corporation Rosatom said. Rosatom said all the necessary permits have been issued to carry out work. Specialists have begun clearing the area, removing trees, building access for vehicles and installing power pylons for the site. Rosatom said the “active phase” of preparatory work is scheduled for 2027. This will include the construction of administrative and production buildings, warehouses, workshops, concrete and mortar facilities.",
+   "published": "2026-12-09",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "agreement",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, agreement, site",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers site preparation for the Primorskaya plant, which uses large VVER-1000 reactors in Russia. Russia is outside Europe as defined by the tracker, and the technology is out of scope. The RITM-200S shipment for a floating unit in Russia's Far East is also outside Europe and does not involve a tracked design. The related headlines are only links and carry no dated fact for the tracker.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/oklo-signs-first-major-isotope-supply-contracts-with-zeno-power-to-fuel-space-nuclear-batteries-12-2-2026",
+   "title": "Oklo Signs First Major Isotope Supply Contracts With Zeno Power To Fuel Space Nuclear Batteries",
+   "summary": "US advanced nuclear company Oklo has signed agreements to supply Zeno Power with americium-241 (Am-241) to fuel Zeno’s space nuclear batteries, also known as radioisotope power systems (RPSs). The multi-million-dollar project represents Oklo Isotopes’ first set of major commercial isotope offtake agreements. Am-241 is a radioisotope with a half-life of over 400 years, producing steady heat for decades that can be harnessed for space power systems.",
+   "published": "2026-12-08",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "signed",
+     "review",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, signed, review",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item is a US isotope supply deal between Oklo and Zeno Power for space radioisotope batteries. It is outside Europe, is not about an SMR design, and the related headlines (NuScale in Romania, Macron, Seadrift) are only link teasers with no article text.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/us-microreactor-company-secures-uranium-supply-for-ambitious-deployment-programme-12-5-2026",
+   "title": "US Microreactor Company Secures Uranium Supply For Ambitious Deployment Programme",
+   "summary": "US-based compact nuclear fission microreactors maker Antares has secured enough natural uranium supply to fuel more than 20 reactors and uranium hexafluoride conversion services, having signed an agreement with uranium hexafluoride supplier ConverDyn. The company deal marks a major step in its efforts to secure material and specialised production services needed to fuel its fleets of reactors. “This natural uranium investment secures a limited US-origin resource that clears the path for commercial and defence deployments of Antares microreactors well before the end of the decade,” said Antares chief executive officer Jordan Bramble.",
+   "published": "2026-12-04",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "advanced reactor",
+     "microreactor",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "authorisation",
+     "construction",
+     "agreement",
+     "approval",
+     "selected",
+     "approved",
+     "funding",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: authorisation, construction, agreement",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers a US microreactor developer's uranium and fuel supply agreements in the United States. It fails the place test, since the deal is outside Europe, and the technology test, since fuel and supply-chain deals are out of scope. Antares is not a tracked design, so the non-European exception does not apply. The other headlines on the page are links, not article content.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/duke-energy-seeks-second-lifetime-extension-for-brunswick-nuclear-reactors-12-4-2026",
+   "title": "Duke Energy Seeks Second Lifetime Extension For Brunswick Nuclear Reactors",
+   "summary": "US utility Duke Energy has applied to extend the operating licences of both reactors at its Brunswick nuclear power station in North Carolina by a further 20 years, a statement said. According to the company, the licence renewal application submitted to the Nuclear Regulatory Commission for the two-unit station near Southport will allow operation for up to 80 years.",
+   "published": "2026-12-03",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "submitted",
+     "approval",
+     "licence",
+     "applied",
+     "permit",
+     "review",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, application, submitted",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns a US licence renewal for two large operating boiling water reactors at Brunswick, so it is outside Europe and outside the technology scope. It does not move the maturity of any tracked design. The related headlines appear only as links, with no article text to support a change.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/bluecore-advances-testing-and-demonstration-plans-for-floating-reactor-with-idaho-national-laboratory-12-3-2026",
+   "title": "Bluecore Advances Testing And Demonstration Plans For Floating Reactor With Idaho National Laboratory",
+   "summary": "US maritime reactor developer Bluecore Energy is advancing its testing and demonstration pathway at the Idaho National Laboratory (INL) as it progresses on work to deploy its floating nuclear systems designed to deliver electricity to ports, industrial facilities and coastal communities. The Long Beach, California-based company said it intends to test its reactor technology at the INL and refine its engineering models before looking at fuel testing and a criticality demonstration. The company also announced concept-level approval in principle from the American Bureau of Shipping, formal pre-application engagement with the US Nuclear Regulatory Commission (NRC), coordination with the US Coast Guard, and the public availability of its regulatory engagement plan and quality assurance program description in the NRC’s document database.",
+   "published": "2026-12-02",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "approval",
+     "review",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, approval, review",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Bluecore Energy is a US maritime reactor developer working with Idaho National Laboratory, the NRC and the US Coast Guard on a design not in the Designs sheet. There is no European project or signal. The steps are testing plans, NRC pre-application engagement and an ABS concept approval, none of which is a licence, design approval, investment decision or start-up for a tracked design.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/steam-generator-set-delivered-for-russia-s-leningrad-2-3-nuclear-plant-12-3-2026",
+   "title": "Steam Generator Set Delivered For Russia’s Leningrad 2-3 Nuclear Plant",
+   "summary": "A complete set of four steam generators has been delivered for the Leningrad 2-3 nuclear reactor unit under construction near Sosnovy Bor in northwest Russia, with installation of the equipment planned for 2027, state nuclear corporation Rosatom said. Rosatom said in a statement that each steam generator is approximately 13 metres long, has an internal diameter of 4.2 metres, and weighs 420 tonnes. The steam generators form part of the VVER-1200 pressurised water reactor reactor’s primary cooling system, transferring heat from the reactor coolant to the secondary circuit to produce steam for electricity generation.",
+   "published": "2026-12-02",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, site",
+    "first_look": "Large reactor only: VVER-1200"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers steam generator delivery for Leningrad 2-3, a VVER-1200 large reactor in Russia. Russia is outside the tracker's European scope and large reactors are out of scope, so no change is needed.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/holtec-completes-fuel-loading-as-work-gathers-pace-on-palisades-restart-12-2-2026",
+   "title": "Holtec Completes Fuel Loading As Work Gathers Pace On Palisades Restart",
+   "summary": "Holtec International has completed nuclear fuel loading and reassembled the reactor head at the Palisades nuclear plant in Michigan, achievements the company said are a significant advancement towards restoring the facility to operation. Upon its return to service, Palisades will become the US’s 95th operating commercial nuclear reactor and the first to be revived and refurbished, reversing its May 2022 shutdown and subsequent limited decommissioning. Once it returns to operation the plant will have a minimum additional service life of 30 years",
+   "published": "2026-12-01",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "funding",
+     "applied",
+     "loan",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; SMR term; step: construction, funding, applied",
+    "first_look": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The Palisades restart is a large US pressurised water reactor (805 MW) outside Europe. It is not an SMR, and the fuel loading does not move the maturity of any tracked design. Related headlines appear only as links, with no article text.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/india-s-rajasthan-8-achieves-first-criticality-with-commercial-operation-in-coming-months-12-2-2026",
+   "title": "India’s Rajasthan-8 Achieves First Criticality With Commercial Operation In Coming Months",
+   "summary": "The Rajasthan-8 pressurised heavy water reactor (PHWR) in the northern Indian state of Rajasthan has reached first criticality, state company Nuclear Power Company of India Ltd (NPCIL) announced. NPCIL said the 700-MW plant successfully achieved first criticality on at 03:35 local time on 30 November, following clearance from the Atomic Energy Regulatory Board . NPCIL said Rajasthan-8 is expected to begin commercial operation in this financial year, which ends on 31 March 2027.",
+   "published": "2026-12-01",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, site",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Rajasthan-8 is a 700 MW PHWR in India, a large reactor outside Europe that is not a tracked design. The mention of Indian SMR plans is a forecast with no concrete step. The linked headlines are not article content.",
+    "event_date": "2026-11-30",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/india-s-kaiga-1-nuclear-plant-returns-to-grid-after-major-refurbishment-12-2-2026",
+   "title": "India’s Kaiga-1 Nuclear Plant Returns To Grid After Major Refurbishment",
+   "summary": "Nuclear Power Corporation of India (NPCIL) announced that it has reconnected Unit 1 of the Kaiga nuclear power station to the electricity grid following a major refurbishment that lasted 607 days. NPCIL said the 220-MW pressurised heavy water reactor (PHWR), in the southwestern state of Karnataka, was synchronised with the grid at 13:58 local time on 29 November. The reactor unit was shut down on 1 April 2025 for the replacement of coolant channels and feeder pipes and other modernisation and ageing management work intended to extend its operating lifetime.",
+   "published": "2026-12-01",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, site",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item reports the return to service of Kaiga-1, a 220 MW pressurised heavy water reactor in India, after refurbishment. It is outside Europe and is not a tracked SMR design. It is refurbishment and plant operation news, not a step that moves a tracked design's maturity. The related headlines listed under the article are only links, with no article text to source a change from.",
+    "event_date": "2026-11-29",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/taiwan-reopens-door-to-nuclear-with-vote-to-end-nuclear-free-homeland-11-1-2026",
+   "title": "Taiwan Reopens Door To Nuclear With Vote To End ‘Nuclear-Free Homeland’",
+   "summary": "A majority of residents in Taiwan voted in a referendum on Saturday (28 November) to abandon a policy that phased out the island’s commercial nuclear power plants. The referendum, initiated by the main opposition party, the Kuomintang (KMT), asked voters if they wanted to scrap a policy called “nuclear-free homeland”, which required the country to phase out nuclear energy. Preliminary results show that the proposal passed with about 62% of valid votes in favour and 38% against. A total of 20,003,835 people were eligible to vote in the referendum, according to the Central Election Commission.",
+   "published": "2026-11-30",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMRs",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "feasibility",
+     "approved",
+     "licence",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, feasibility, approved",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item fails the place test. A Taiwan referendum on its nuclear-free homeland policy and possible restarts of large reactors are outside Europe, and they do not move the maturity of any tracked design. The European policy exception does not apply because Taiwan is not a European country.",
+    "event_date": "2026-11-28",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/iter-completes-most-challenging-lift-yet-with-1-400-tonne-tokamak-module-11-1-2026",
+   "title": "Iter Completes Most Challenging Lift Yet With 1,400-Tonne Tokamak Module",
+   "summary": "The seventh of nine tokamak modules has been installed at the €22bn ($23.9bn) International Thermonuclear Experimental Reactor (Iter) nuclear fusion project in France, leaving only two of the segments of the machine’s torus-shaped core still to be installed. In a first for Iter, assembly teams manoeuvred a five-storey-tall module into position between two previously installed modules. The operation involved a suspended load of nearly 1,400 tonnes, including the lifting rig, with clearances of approximately 5cms on either side.",
+   "published": "2026-11-30",
+   "screen": {
+    "countries": [
+     "France"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "suspended"
+    ],
+    "decision": "out",
+    "reason": "Out of scope topic: tokamak, fusion"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/nucleoelectrica-argentina-signs-landmark-agreement-with-canada-s-candu-energy-11-5-2026",
+   "title": "Nucleoeléctrica Argentina Signs ‘Landmark’ Agreement With Canada’s Candu Energy",
+   "summary": "Nucleoeléctrica Argentina has signed what it called a landmark agreement with Candu Energy to deliver specialised engineering services and technical assistance to the Canadian company on life-extension projects, scheduled outages and the construction of new nuclear facilities, both in Canada and around the world. Nucleoeléctrica, Argentina’s state nuclear company, said the agreement opens up new business opportunities in the global nuclear services market. Under the agreement, Nucleoeléctrica will provide support to Candu Energy on Candu reactor projects.",
+   "published": "2026-11-27",
+   "screen": {
+    "countries": [
+     "Romania",
+     "Turkey"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "feasibility",
+     "agreement",
+     "signed",
+     "site",
+     "MoU"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania, Turkey; SMR term; step: construction, feasibility, agreement",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The agreement is between Nucleoeléctrica Argentina and Candu Energy for engineering services on Candu reactor projects in Canada and worldwide. It is outside Europe, and Candu PHWR is a large reactor technology not tracked in the Designs sheet. It also moves no tracked design's maturity, so it fails the place and technology tests.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/framatome-inaugurates-major-components-facility-as-france-prepares-for-reactor-rollout-11-3-2026",
+   "title": "Framatome Inaugurates Major Components Facility As France Prepares For Reactor Rollout",
+   "summary": "Framatome, the nuclear engineering subsidiary of French state-owned utility EDF, has inaugurated a new €100m ($109m) nuclear component manufacturing facility as France prepares to advance its next generation of nuclear power projects. The facility at Le Creusot in eastern France is dedicated to the manufacturing and assembly of nuclear reactor pressure vessel internals. Framatome said the project entailed the acquisition and complete transformation of roughly 15,000 m2 of industrial spaces, with the integration of large-scale machining, welding and assembly equipment.",
+   "published": "2026-11-25",
+   "screen": {
+    "countries": [
+     "France",
+     "Hungary",
+     "Romania",
+     "Slovakia"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:nuward",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "authorisation",
+     "construction",
+     "application",
+     "submitted",
+     "funding",
+     "chosen",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: France, Hungary, Romania; SMR term; step: authorisation, construction, application",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers a Framatome component factory for large EPR2 reactors, which is a supply-chain and large-reactor story. It also mentions EPR2 project steps, but large reactors are out of scope and there is no national policy change. Nothing in it is about an SMR project, signal or design.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-achieves-top-climate-rating-from-carbon-disclosure-project--cdp--again,c4431053",
+   "title": "Fortum achieves top climate rating from Carbon Disclosure Project (CDP) again",
+   "summary": "FORTUM CORPORATION PRESS RELEASE 3.12.2026 Fortum scored A for its climate efforts in the 2026 Carbon Disclosure Project (CDP) report again. With an A score, Fortum ranks among the top 6% of companies assessed by CDP in 2026, placing it among the global leaders in climate transparency and action. Of the 16 categories, Fortum received the highest score A/A- in 11 (69%). To earn an A/A- score from CDP, organizations must show environmental leadership, disclosing action on climate change. \"I am proud to see Fortum’s climate leadership recognized by CDP. Customers expect growth and",
+   "published": "2026-12-03",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation-inside-information--fortum-renews-its-business-structure-and-leadership-team-to-a,c4429566",
+   "title": "Fortum Corporation inside information: Fortum renews its business structure and leadership team to accelerate execution of its customer-led growth strategy",
+   "summary": "FORTUM CORPORATION INSIDE INFORMATION 26 NOVEMBER 2026 AT 9:00 EET Fortum has sharpened its strategy to accelerate customer-led growth and will renew its business structure and leadership team to enable more effective strategy execution. The renewal of Fortum’s operating model will align the organisation and resources more closely with customer needs. Simpler governance will help Fortum turn attractive opportunities into results faster, while maintaining financial discipline, risk management and operational control. New business structure and leadership team The heads of the",
+   "published": "2026-11-26",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-announces-the-delisting-of-elmera-from-euronext-oslo-bors,c4421233",
+   "title": "Fortum announces the delisting of Elmera from Euronext Oslo Børs",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 6 NOVEMBER 2026 AT 17:30 EET Fortum has completed the acquisition of Elmera Group ASA, and Elmera has today been delisted from Euronext Oslo Børs. The acquisition supports Fortum's strategy to grow its Consumer Solutions business and strengthen its position in the Nordic consumer and SME electricity market. Elmera brings a diversified customer base, a strong position in Norway, and complementary capabilities in customer operations, digital solutions and retail energy services. The combination strengthens Fortum's Nordic consumer platform and",
+   "published": "2026-11-06",
+   "screen": {
+    "countries": [
+     "Norway"
+    ],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-carried-out-a-compulsory-acquisition-of-the-remaining-shares-in-elmera-group-asa-and-owns-100,c4417880",
+   "title": "Fortum carried out a compulsory acquisition of the remaining shares in Elmera Group ASA and owns 100% of the company",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 18:20 EET Fortum has resolved to carry out, effective after the close of trading on Euronext Oslo Børs today, on 30 October 2026, a compulsory acquisition of all remaining shares in Elmera Group ASA not already owned by Fortum or Elmera. Consequently, Fortum owns 100% of Elmera. The aggregate consideration for all shares in Elmera is approximately EUR 482 million. The redemption price in the compulsory acquisition is NOK 47 per share, equal to the price offered in the voluntary cash tender offer. The redemption price will be",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---karin-svenske-nyberg,c4417727",
+   "title": "Fortum Corporation: Managers' transactions – Karin Svenske Nyberg",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Svenske Nyberg, Karin Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_439 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 104 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 104 Volume weighted",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---markus-rauramo,c4417732",
+   "title": "Fortum Corporation: Managers' transactions – Markus Rauramo",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Markus Rauramo Position: Chief Executive Officer Issuer: Fortum Oyj LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_437 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 106 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 106 Volume weighted average price:",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---tiina-tuomela,c4417712",
+   "title": "Fortum Corporation: Managers' transactions – Tiina Tuomela",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Tuomela, Tiina Position: Chief Financial Officer Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_435 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 106 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 106 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---mikael-ronnblad,c4417722",
+   "title": "Fortum Corporation: Managers' transactions – Mikael Rönnblad",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Rönnblad, Mikael Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083018_442 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 25 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 25 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---peter-strannegard,c4417730",
+   "title": "Fortum Corporation: Managers' transactions – Peter Strannegård",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Strannegård, Peter Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_438 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 104 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 104 Volume weighted",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---kati-levoranta,c4417735",
+   "title": "Fortum Corporation: Managers' transactions – Kati Levoranta",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Levoranta, Kati Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083017_441 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 30 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 30 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---simon-erik-ollus,c4417739",
+   "title": "Fortum Corporation: Managers' transactions – Simon-Erik Ollus",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Ollus, Simon-Erik Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_436 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 106 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 106 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---mikael-lemstrom,c4417743",
+   "title": "Fortum Corporation: Managers' transactions – Mikael Lemström",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Lemström, Mikael Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083019_443 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 13 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 13 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---nebahat-albayrak-edgar,c4417747",
+   "title": "Fortum Corporation: Managers' transactions – Nebahat Albayrak-Edgar",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Albayrak-Edgar, Nebahat Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083015_440 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 63 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 63 Volume weighted",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-corporation--managers--transactions---petra-lundstrom,c4417753",
+   "title": "Fortum Corporation: Managers' transactions – Petra Lundström",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 30 OCTOBER 2026 AT 17:00 EET Person subject to the notification requirement Name: Lundström, Petra Position: Other senior manager Issuer: Fortum Corporation LEI: 635400IUIZZIUJSAMF76 Notification type: INITIAL NOTIFICATION Reference number: 635400IUIZZIUJSAMF76_20261030083014_434 Transaction date: 2026-10-29 Venue: XHEL Instrument type: SHARE ISIN: FI0009007132 Nature of the transaction: ACQUISITION Transaction details (1): Volume: 106 Unit price: 23.4485 EUR Aggregated transactions (1): Volume: 106 Volume weighted average",
+   "published": "2026-10-30",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-january-september-2026-interim-report-fortum-signed-its-largest-ever-ppa---comparable-operati,c4416325",
+   "title": "Fortum January–September 2026 Interim Report: Fortum signed its largest-ever PPA – comparable operating profit increased in the third quarter",
+   "summary": "FORTUM CORPORATION INTERIM REPORT 28 OCTOBER 2026 AT 9:00 EET This release is a summary of Fortum’s January–September 2026 Interim Report. The complete report is attached to this release as a PDF file. It is also available on the company's website at fortum.com/investors (https://www.fortum.com/investors). Fortum signed its largest-ever PPA – comparable operating profit increased in the third quarter July–September 2026 · Comparable EBITDA was EUR 182 (175) million. · Comparable operating profit was EUR 102 (97) million, supported by higher nuclear volumes. · Operating",
+   "published": "2026-10-28",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The Loviisa PPA with Google concerns the lifetime extension of an existing large plant, not an SMR. The accompanying MoU only covers potential future cooperation, including nuclear newbuild, with no reactor technology, site, design or concrete project step named, so it fails the technology and concrete-step tests.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/loviisa-nuclear-power-plant-s-annual-outages-for-2026-have-been-completed,c4415002",
+   "title": "Loviisa nuclear power plant’s annual outages for 2026 have been completed",
+   "summary": "FORTUM CORPORATION PRESS RELEASE 27.10.2026 The 2026 annual outages at the Loviisa nuclear power plant have been completed, and both units have resumed electricity generation. During the annual outages, about a quarter of the fuel in both units was replaced, and extensive maintenance, inspection, and modernization work was carried out. Unit 2 underwent the extended inspection outage carried out every eight years. The annual outage included, among other things, reactor inspections and a pressure test, numerous maintenance and servicing tasks, and refuelling. In addition, several",
+   "published": "2026-10-27",
+   "screen": {
+    "countries": [
+     "Finland",
+     "France",
+     "Europe"
+    ],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:FI-HELEN",
+     "project:SE-AVRO",
+     "vendor:ap300"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; step: agreement, signed",
+    "first_look": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers operating outages, lifetime extension and fuel supply at the existing Loviisa large reactors. That is operations and fuel or supply chain news, with no SMR project, design or national policy step.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-becomes-the-majority-owner-of-elmera-group-asa,c4414323",
+   "title": "Fortum becomes the majority owner of Elmera Group ASA",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 23 OCTOBER 2026 AT 09:00 EEST NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, INTO OR WITHIN AUSTRALIA, CANADA, HONG KONG, JAPAN, NEW ZEALAND, SOUTH AFRICA AND SOUTH KOREA, OR ANY JURISDICTION IN WHICH THE RELEASE, PUBLICATION OR DISTRIBUTION WOULD BE UNLAWFUL. Fortum has today settled the voluntary cash tender offer for all issued and outstanding shares in Elmera Group ASA, except for shares owned by Elmera, for NOK 47 per share corresponding to a total consideration of approximately EUR 463 million (",
+   "published": "2026-10-23",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-will-publish-its-january-september-2026-interim-report-on-28-october-2026,c4408765",
+   "title": "Fortum will publish its January–September 2026 Interim Report on 28 October 2026",
+   "summary": "FORTUM CORPORATION INVESTOR NEWS 14 OCTOBER 2026 AT 14:30 EEST Fortum's January–September 2026 Interim Report will be published on 28 October 2026 at approximately 9:00 EET. A combined live webcast/teleconference for investors, analysts and media will be arranged online on the same day at 11:00 EET. For the webcast, use the link at fortum.com/investors (https://www.fortum.com/investors). To ask questions, please join the teleconference by registering using this link (https://events.inderes.com/fortum/q3-2026/dial-in). After the registration you will be provided with phone numbers",
+   "published": "2026-10-14",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-announces-settlement-and-results-of-its-recommended-voluntary-cash-tender-offer-for-elmera-gr,c4404065",
+   "title": "Fortum announces settlement and results of its recommended voluntary cash tender offer for Elmera Group ASA",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 2 OCTOBER 2026 AT 20:00 EEST NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, INTO OR WITHIN AUSTRALIA, CANADA, HONG KONG, JAPAN, NEW ZEALAND, SOUTH AFRICA AND SOUTH KOREA, OR ANY JURISDICTION IN WHICH THE RELEASE, PUBLICATION OR DISTRIBUTION WOULD BE UNLAWFUL. Reference is made to the recommended voluntary cash offer by Fortum Consumer Solutions AS (the \"Offeror\"), a company wholly owned by Fortum Oyj (“Fortum”), to acquire all issued and outstanding shares in Elmera Group ASA (“Elmera”), except for",
+   "published": "2026-10-02",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/90--minimum-acceptance-condition-satisfied-for-fortum-s-recommended-voluntary-cash-tender-offer-for-,c4400820",
+   "title": "90% Minimum Acceptance condition satisfied for Fortum’s recommended voluntary cash tender offer for Elmera Group ASA",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 25 SEPTEMBER 2026 AT 13:20 EEST NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, INTO OR WITHIN AUSTRALIA, CANADA, HONG KONG, JAPAN, NEW ZEALAND, SOUTH AFRICA AND SOUTH KOREA, OR ANY JURISDICTION IN WHICH THE RELEASE, PUBLICATION OR DISTRIBUTION WOULD BE UNLAWFUL. Reference is made to the recommended voluntary cash offer by Fortum Consumer Solutions AS (the \"Offeror\"), a company wholly owned by Fortum Oyj (“Fortum”), to acquire all issued and outstanding shares in Elmera Group ASA (“Elmera”), except",
+   "published": "2026-09-25",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/update-on-acceptances-of-fortum-s-recommended-voluntary-cash-tender-offer-for-elmera-group-asa,c4398487",
+   "title": "Update on acceptances of Fortum’s recommended voluntary cash tender offer for Elmera Group ASA",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 21 SEPTEMBER 2026 AT 09:00 EEST NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, INTO OR WITHIN AUSTRALIA, CANADA, HONG KONG, JAPAN, NEW ZEALAND, SOUTH AFRICA AND SOUTH KOREA, OR ANY JURISDICTION IN WHICH THE RELEASE, PUBLICATION OR DISTRIBUTION WOULD BE UNLAWFUL. Reference is made to the recommended voluntary cash offer by Fortum Consumer Solutions AS (the \"Offeror\"), a company wholly owned by Fortum Oyj (“Fortum”), to acquire all issued and outstanding shares in Elmera Group ASA (“Elmera”), except",
+   "published": "2026-09-21",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-extends-offer-period-for-recommended-voluntary-cash-tender-offer-for-elmera-group-asa,c4398032",
+   "title": "Fortum extends offer period for recommended voluntary cash tender offer for Elmera Group ASA",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 18 SEPTEMBER 2026 AT 17:00 EEST NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, IN WHOLE OR IN PART, DIRECTLY OR INDIRECTLY, INTO OR WITHIN AUSTRALIA, CANADA, HONG KONG, JAPAN, NEW ZEALAND, SOUTH AFRICA AND SOUTH KOREA, OR ANY JURISDICTION IN WHICH THE RELEASE, PUBLICATION OR DISTRIBUTION WOULD BE UNLAWFUL. Reference is made to the recommended voluntary cash offer by Fortum Consumer Solutions AS (the \"Offeror\"), a company wholly owned by Fortum Oyj (“Fortum”), to acquire all issued and outstanding shares in Elmera Group ASA (“Elmera”), except",
+   "published": "2026-09-18",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-to-launch-the-savings-period-for-2027-under-its-employee-share-savings-programme,c4397367",
+   "title": "Fortum to launch the savings period for 2027 under its employee share savings programme",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 17 SEPTEMBER 2026 AT 13:15 EEST Fortum’s Board of Directors has decided to launch the savings period for the year 2027 under its Employee Share Savings (ESS) programme. The ESS programme was established in 2019, and the Board of Directors decides annually on the launch of each individual savings period. The objective of the ESS programme is to motivate Fortum employees to invest in Fortum shares and retain share ownership in the company and to align the employees’ interests with those of its shareholders. The participants of the ESS programme",
+   "published": "2026-09-17",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/fortum-s-financial-calendar-in-2027,c4397360",
+   "title": "Fortum's financial calendar in 2027",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 17 SEPTEMBER 2026 AT 13:00 EEST Fortum Corporation’s Financial Statements Bulletin for the year 2026 will be published on 2 February 2027 at approximately 9:00 EET. Fortum’s Financial Statements and Operating and Financial Review for 2026 will be published during week 6, starting on 8 February 2027, at the latest. Fortum will publish three interim reports in 2027: · January−March on 28 April 2027 at approximately 9:00 EEST · January−June on 20 July 2027 at approximately 9:00 EEST · January−September on 27 October 2027 at",
+   "published": "2026-09-17",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "review"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: review"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item is a financial calendar announcement with no SMR project, design or policy step, so it fails the concrete-step test.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 56717,
+  "output": 2846,
+  "cache_read": 81264
+ }
+}
