@@ -1,0 +1,435 @@
+{
+ "date": "2026-12-15",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "51 entries, 4 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 4 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 1 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "changed: 7 new lines"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 9,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/fleet-nuclear-eyes-2032-deployment-of-demonstration-unit",
+   "title": "Fleet Nuclear eyes 2032 deployment of demonstration unit",
+   "summary": "Fleet Nuclear, which plans to build complete grid-scale floating nuclear power plants in shipyards, has signed a strategic framework agreement with South Korean shipbuilder Hanwha Ocean to build the USA-based company's first demonstration plant.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/second-reactor-at-chinas-sanao-connected-to-grid",
+   "title": "Second reactor at China's San'ao plant connected to grid",
+   "summary": "Unit 2 of the San'ao nuclear power plant has begun supplying electricity to the grid for the first time, China General Nuclear announced. The landmark moment came less than five years after first concrete was poured.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "first concrete"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: Hualong"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/texas-announces-recipients-of-usd345-million-nuclear-funding",
+   "title": "Texas announces recipients of USD345 million nuclear funding",
+   "summary": "Blue Energy's gas-to-nuclear project, Dow Chemical's Long Mott Generating Station and Fermi America's Project Matador Advanced Energy and Intelligence Campus have been allocated up to USD276 million of some USD345 million of grants in the first round of awards from the Texas Advanced Nuclear Development Fund.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:bwrx-300",
+     "design:pwr-20",
+     "design:xe-100",
+     "project:RO-LAST",
+     "project:UK-LLYNFI",
+     "vendor:ap300",
+     "vendor:bwrx-300",
+     "vendor:pwr-20"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "advanced reactor",
+     "modular reactor",
+     "microreactor",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "selected",
+     "funding",
+     "licence",
+     "review",
+     "permit",
+     "grant",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: construction, application, selected",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Texas state grants to US projects fall outside Europe. The awards for Xe-100 (Dow), BWRX-300 (Blue Energy) and PWR-20 (Last Energy) are funding, not a licence, design approval, investment decision or start-up. They do not move the maturity of these tracked designs, which already hold level 1 or higher.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/nuclear-agreement-still-pending-as-belgian-government-collapses",
+   "title": "Nuclear agreement still pending as Belgian government collapses",
+   "summary": "Discussions on the potential state acquisition of Belgium's seven nuclear power reactors have been put on hold following the resignation of Prime Minister Bart De Wever.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [
+     "Belgium",
+     "Denmark",
+     "France"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "letter of intent",
+     "construction",
+     "feasibility",
+     "terminated",
+     "agreement",
+     "submitted",
+     "approved"
+    ],
+    "decision": "pass",
+    "reason": "Full text: Nuclear policy, Belgium, Denmark, France: parliament, phase-out",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns talks on a possible state takeover of Belgium's existing large reactor fleet, which are on hold after the government's resignation. No SMR project, signal or design step is reported. No national law, support scheme or SMR strategy was adopted or changed, so the Policy sheet is unaffected. The 2025 repeal of the phase-out law is already recorded.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/us-to-hold-up-saudi-nuclear-deal-over-trump-s-demand-for-ties-with-israel-reports-say-12-1-2026",
+   "title": "US To Hold Up Saudi Nuclear Deal Over Trump’s Demand For Ties With Israel, Reports Say",
+   "summary": "A US civil nuclear cooperation agreement with Saudi Arabia could face a delay after media reports that Washington could withhold its final consent until Riyadh establishes diplomatic relations with Israel. The 30-year agreement had been expected to take effect today after the US Senate rejected a move to block it last week.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR",
+     "AMR"
+    ],
+    "steps": [
+     "agreement",
+     "submitted",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: agreement, submitted, signed",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns a US-Saudi 123 agreement and an AP1000 offer to Saudi Arabia. These fall outside Europe and involve large reactors, and they do not move the maturity of any tracked design. The related links listed at the end of the page are headlines only, not article content.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-14/article-8662/kazakhstan-us-to-explore-new-nuclear-cooperation/",
+   "title": "Kazakhstan, U.S. to explore new nuclear cooperation",
+   "summary": "At the beginning of December, the U.S. Embassy and Consulate in Kazakhstan announced that the United States had delivered a new feasibility assessment to the country outlining how American small modular reactor technology could boost Kazakhstan’s energy security. This small step forward in civil nuclear cooperation between the two countries comes at a moment of heightened attention on geopolitics and energy security. Today, the G20 is kicking off in Miami, Florida, and Kazakhstan is on the short list of 16 invitee countries who are participating in the forum despite not being official state participants.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [
+     "Romania",
+     "Sweden",
+     "Ukraine",
+     "Turkey"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "design:holtec",
+     "project:RO-DOIC",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:bwrx-300",
+     "vendor:holtec",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "small modular reactor",
+     "advanced reactor",
+     "modular reactor",
+     "sodium-cooled",
+     "microreactor",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "feasibility",
+     "submitted",
+     "approved",
+     "license",
+     "signed",
+     "paused",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: construction, application, feasibility",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item is about a US feasibility study for SMRs in Kazakhstan, which is outside Europe. It is not a licence, approval, investment decision or start-up for a tracked design, so the out-of-Europe exception does not apply. The Nuclearelectrica exit from NuScale is already recorded (CNCAN review Halted, Doicești design set to none). The SMR-300 simulator in Almaty is non-European and does not move design maturity.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-14/article-8661/edf-approves-final-investment-decision-for-six-new-reactors/",
+   "title": "EDF approves final investment decision for six new reactors",
+   "summary": "The news out of France this December regarding its current and future fleet of reactors continues as the board of government-owned energy utility Électricité de France has approved a final investment decision for phase 1 of its nuclear energy expansion. This first phase calls for six EPR2s, with a pair of reactors at each of three sites. The FID approval is based on estimates that these six reactors will cost €72.8 billion in 2020 euros (roughly $82.3 billion in 2020 USD). With inflation, this amount would translate to more than €90 billion (nearly $107 billion) today.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [
+     "France"
+    ],
+    "matches": [
+     "vendor:nuward"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "investment decision",
+     "approval",
+     "approved",
+     "FID"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-14/article-8660/sr1-freedom-locks-in-key-design-decisions/",
+   "title": "SR-1 Freedom locks in key design decisions",
+   "summary": "NASA has completed a major review for Space Reactor-1 (SR-1) Freedom and has selected Johns Hopkins Applied Physics Laboratory (APL) to develop the mission’s heat rejection system.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "selected",
+     "applied",
+     "review"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-14/article-8609/inni-asks-what-should-the-nuclear-industry-do-now-to-avoid-future-fuel-bottlenecks/",
+   "title": "NN Asks: What should the nuclear industry do now to avoid future fuel bottlenecks?",
+   "summary": "Elisa Calvo Tone The race to build new nuclear is on. Can the supply chain keep up? As the industry extends reactor operations, increases output, and plans new reactors, the risk of reactors sitting idle, waiting on fuel, grows. Meeting our nuclear ambitions will take more than investment at the reactor sites. It will take a supply chain ready to deliver fuel technologies, components, services, and the skilled people each project depends on. For operators of the existing fleet, that means aligning fuel needs with licensing, equipment upgrades, and workforce decisions. For advanced reactor developers, it means planning for the fuel, facilities, and qualifications pathways their reactor designs will require.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "advanced reactor"
+    ],
+    "steps": [],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/departementsserien-och-promemorior/2026/12/prioritetsfunktioner-i-mobila-kommunikationsnat-till-vissa-myndigheter-inom-allman-ordning-sakerhet-halsa-och-forsvar/",
+   "title": "Prioritetsfunktioner i mobila kommunikationsnät till vissa myndigheter inom allmän ordning, säkerhet, hälsa och försvar",
+   "summary": "I promemorian föreslås bestämmelser om tillhandahållande av funktioner för prioritering av trafik i mobila kommunikationsnät till vissa utpekade myndigheter med ansvar inom allmän ordning, säkerhet, hälsa och försvar. Syftet med regleringen är att samhällsviktiga aktörers kommunikation ska kunna upprätthållas även i situationer när mobilnäten är överbelastade.",
+   "published": "2026-12-14",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "rr_smr",
+   "source_name": "Rolls-Royce, press releases (Rolls-Royce SMR's own site blocks automated readers)",
+   "tier": 2,
+   "url": "https://www.rolls-royce.com/media/press-releases.aspx",
+   "title": "Rolls-Royce, press releases (Rolls-Royce SMR's own site blocks automated readers): new text on the page",
+   "summary": "14 December 2026\nRolls-Royce awarded site expansion contract to support UK and Australia submarines programmes\nRolls-Royce awarded site expansion contract to...\nRolls-Royce upgrades seven Komatsu haul trucks at U.S. gold mine with mtu engines\nRolls-Royce upgrades seven Komatsu haul trucks at...\nSubmarines,Novel Nuclear,\nRolls-Royce announces 2026 FIRST Network Quality Award winners Rolls-Royce welcomes landmark contract with UK Government for delivery of Small Modular Reactors Rolls-Royce and ZF develop drive system for future European MGCS tank Rolls-Royce strengthens technical partnership with PGZ for Poland's armed forces Rolls-Royce welcomes Royal Brunei Airlines order for eight Trent 1000 XE engines Rolls-Royce and Voltaria to build a 43 MW large-scale battery storage facility in Scotland Rolls-Royce appoints two new members to North American Board Rolls-Royce Holdings Plc Trading Update Rolls-Royce powers new Starnav fleet of hybrid offshore vessels with mtu Series 4000 engines Rolls-Royce Powers INS Mahendragiri Rolls-Royce Power Systems secures another major defence contract Rolls-Royce completes key F130 altitude and operability testing, advancing U.S. Air Force B-52J program Rolls-Royce unveils a new vision for yacht bridge design at Monaco Yacht Show 2026 Rolls-Royce Submarines partners with INFINITY to develop new capabilities for UK defence Rolls-Royce invests tens of millions in new test benches in Friedrichshafen Rolls-Royce cuts ribbon on new $24m expansion in Mankato, Minnesota Rolls-Royce launches modular gas engine power plants Eurosatory 2026: Rolls-Royce is developing the mtu Series 199 into a powertrain platform for Europe’s land forces and unveiling a new hybrid powertrain 20 years of power for the port: mtu engines from Rolls-Royce power tugs worldwide Rolls-Royce introduces additional benefits for CorporateCare Enhanced customers MT30 to power Australia’s new upgraded Mogami-class frigates Rolls-Royce to power additional Fast Response Cutters with mtu engines South Yorkshire Mayor’s £2m grant unlocks £19m Rolls-Royce investment in Rotherham advanced manufacturing capability Rolls-Royce wins major contract for around 700 overhauls of mtu PowerPacks for the Alpha Trains fleet in Europe The Pearl 10X successfully powers the first flight of Dassault’s brand-new Falcon 10X business jet Early recognition, better support: Rolls-Royce is expanding its remote monitoring service for mtu propulsion systems worldwide Rolls-Royce launches new exhaust after-treatment system for marine propulsion systems Rolls-Royce showcases naval diesel engines, gas turbines and automation at Euronaval 2026 Rolls-Royce signs TotalCare agreements with China Airlines for 36 Trent XWB engines Gulfstream and Rolls-Royce take sustainable aviation to new heights Rolls-Royce is strengthening digital training for the German Navy Rolls-Royce welcomes Avolon order for 70 Trent 7000 engines Rolls-Royce awarded site expansion contract to support UK and Australia submarines programmes Rolls-Royce upgrades seven Komatsu haul trucks at U.S. gold mine with mtu engines Rolls-Royce welcomes the first A350F customer in the Americas, as Atlas Air Worldwide orders 40 Trent XWB-97 engines to power 20 A350F Rolls-Royce partners with Boeing and Lufthansa to test technologies to improve fuel efficiency and reduce noise Rolls-Royce secures €64m to advance UltraFan 30 demonstrator through UNIFIED partnership Rolls-Royce awarded U.S. Coast Guard Cutter long-term maintenance contract Additive Manufacturing Development Cell opens in Bristol Rolls-Royce SMR has multiple contractual commitments to deliver SMR units in Europe after signing contract with CEZ Group Enhanced aircraft and engine health monitoring debuts on Bombardier’s Global 5500 and 6500 business aircraft Rolls-Royce Completes $1 Billion Investment in Indiana, Cementing Indianapolis as One of the Most Advanced Engine Manufacturing and Test Campuses in the World Rolls-Royce extends TBOs and Extended  [cut]",
+   "published": "2026-12-15",
+   "page_change": true,
+   "new_lines": 7,
+   "screen": {
+    "countries": [
+     "Germany",
+     "Poland",
+     "United Kingdom",
+     "Europe"
+    ],
+    "matches": [
+     "design:rr-smr",
+     "vendor:rr-smr"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "contract",
+     "grant",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; European country: Germany, Poland, United Kingdom; step: contract, grant, site"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The only new dated item (14 December 2026) is a Rolls-Royce site expansion contract for the UK and Australia submarine programmes, which is naval propulsion and not an SMR project, signal or design step. The other SMR headlines in the list are undated titles without article text, and the Wylfa contract is already in the tracker.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 21256,
+  "output": 1500,
+  "cache_read": 20316
+ }
+}
