@@ -57,5 +57,10 @@ const U = process.env.TRACKER_URL || ('file://' + require('path').resolve(__dirn
   must(/Romania/.test(await p.textContent('h1')), 'typing in a filter finds the country');
   await p.click('#gclear'); await p.waitForTimeout(300);
   await p.selectOption('#gc', ''); await p.waitForTimeout(300);
+  await p.goto(U + '#/orderbook'); await p.waitForTimeout(800);
+  await p.click('[data-fsdt]'); await p.waitForTimeout(400);
+  await p.fill('.fper .fspu', '30'); await p.dispatchEvent('.fper .fspu', 'change'); await p.waitForTimeout(500);
+  must(/30 units/.test(await p.textContent('.fto')) && (await p.$eval('.fper .fspu', e => e.className)).includes('chg'), 'simulator lets you change a project\'s units');
+  await p.click('#fsreset'); await p.waitForTimeout(300);
   console.log('errors', errs); await b.close();
 })();
