@@ -1,0 +1,480 @@
+{
+ "date": "2026-12-16",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "51 entries, 4 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 2 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 2 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 2 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "changed: 1 new line"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 6,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project",
+   "title": "Approval sought for Polish SMR project",
+   "summary": "An application has been submitted to Poland's Minister of Energy Miłosz Motyka for a decision-in-principle on the construction of a nuclear power plant comprising six BWRX-300 small modular reactors at Pątnów.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "submitted",
+     "approval"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; European country: Poland; step: construction, application, submitted"
+   },
+   "model": {
+    "relevant": true,
+    "reason": "PAK BWRX SA, the SGE and ZE PAK joint venture, has applied to Poland's energy minister for a decision in principle for six BWRX-300 units at Pątnów. This is a formal approvals step for the existing project PL-PATNOW.",
+    "event_date": "2026-12",
+    "error": null
+   },
+   "changes": [
+    {
+     "op": "add_milestone",
+     "record_id": "PL-PATNOW",
+     "fields": {
+      "key": "approvals",
+      "date": "2026-12",
+      "note": "PAK BWRX SA applied to the Minister of Energy for a decision in principle for six BWRX-300 units at Pątnów."
+     },
+     "quote": "An application has been submitted to Poland's Minister of Energy Miłosz Motyka for a decision-in-principle on the construction of a nuclear power plant comprising six BWRX-300 small modular reactors at Pątnów.",
+     "outcome": "written",
+     "source_id": "WNN_20261216_1",
+     "flag": "rests on trade press only"
+    },
+    {
+     "op": "add_update",
+     "record_id": "PL-PATNOW",
+     "fields": {
+      "linked_type": "Project",
+      "date": "2026-12",
+      "grade": "Formal step",
+      "update": "PAK BWRX SA submitted an application to the Minister of Energy for a decision in principle on a six-unit BWRX-300 plant at Pątnów."
+     },
+     "quote": "The application from PAK BWRX SA, a subsidiary of SGE, is for a project with a combined generating capacity of about 1.8 GW at the site of an existing coal-fired power plant at Pątnów owned by ZE PAK.",
+     "outcome": "written",
+     "source_id": "WNN_20261216_1",
+     "flag": "rests on trade press only"
+    }
+   ]
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/framatome-to-invest-in-new-forging-capacity",
+   "title": "Framatome to invest in new forging capacity",
+   "summary": "Framatome has been authorised by the board of directors of EDF - its parent company - to invest about EUR1 billion (USD1.1 billion) in a new forging facility at its site in Le Creusot, France.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [
+     "France"
+    ],
+    "matches": [
+     "vendor:nuward"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "site"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/kazakhstan-usa-sign-smr-agreements",
+   "title": "Kazakhstan, USA sign SMR agreements",
+   "summary": "Kazakhstan's national atomic company Kazatomprom has signed a multi-year uranium supply agreement with US small modular reactor company Kairos Power, and US and Kazakh agencies have agreed to work together to assess the future role of SMRs in Kazakhstan.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:bwrx-300",
+     "design:holtec",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:bwrx-300",
+     "vendor:holtec",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "small modular reactor",
+     "advanced reactor",
+     "modular reactor",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "feasibility",
+     "memorandum",
+     "agreement",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: construction, application, feasibility",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Kazakhstan is outside the tracker's European scope. The Kairos uranium deal is a fuel supply agreement, and Kairos is not a tracked design. The US-Kazakh MoU and the feasibility assessment of the BWRX-300, SMR-300 and NuScale designs are non-European studies that do not move any tracked design's maturity (no licence, approval, FID or start-up).",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/viewpoint-china-france-and-nuclears-value-in-future-electricity-markets",
+   "title": "Viewpoint: China, France and nuclear's value in future electricity markets",
+   "summary": "China and France start from different places, but the two countries' perspectives are converging on the value of nuclear energy in electricity systems and its integration into green finance, write He Fang, from China National Nuclear Corporation, and Antoine Herzog, from EDF.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [
+     "France",
+     "Europe"
+    ],
+    "matches": [
+     "vendor:nuward"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "pass",
+    "reason": "Full text: Nuclear policy, France, Europe: energy policy",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is an opinion piece by EDF and CNNC authors on how electricity markets value nuclear power. It names no SMR project, design step, dated agreement or adopted national policy, so it fails the concrete-step test.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/third-tier-of-inner-containment-installed-at-russia-s-leningrad-2-3-12-3-2026",
+   "title": "Third Tier Of Inner Containment Installed At Russia’s Leningrad 2-3",
+   "summary": "The third tier of the inner containment liner has been installed at the Leningrad 2-3 nuclear power plant under construction on the Gulf of Finland in northwestern Russia, state nuclear corporation Rosatom said. The steel component, 12 metres high and 44 metres in diameter, weighs 180 tonnes and took 20 hours to install, a statement said. The installation brings the height of the reactor building’s inner containment to 34 metres, half its planned final height of 68 metres.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [
+     "Finland",
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR",
+     "AMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Finland, Romania; SMR term; step: construction, site",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item reports construction progress on Leningrad 2-3, a large VVER-1200 reactor (1,150 MW) in Russia. Russia is outside the tracker's European scope, and large reactors are excluded. The other headlines on the page (NuScale, Darlington) are only link teasers with no article text.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/fleet-nuclear-and-hanwha-ocean-partner-on-floating-nuclear-demonstration-plant-12-3-2026",
+   "title": "Fleet Nuclear And Hanwha Ocean Partner On Floating Nuclear Demonstration Plant",
+   "summary": "US-based Fleet Nuclear and South Korean shipbuilder Hanwha Ocean announced a preliminary agreement to pursue development of a 100-MW floating nuclear power plant in the US using shipyard manufacturing techniques. The agreement establishes the preliminary terms for the cooperation to build the first demonstration plant and paves the way for a long-term partnership between the two companies. Fleet Nuclear said its molten salt power plant, which uses standard, widely available low enriched uranium fuel, has been specifically designed around the capabilities and constraints of shipyard fabrication and marine deployment, changing the way nuclear power is manufactured and deployed from one-off large infrastructure projects to manufactured products.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [
+     "Romania",
+     "Europe"
+    ],
+    "matches": [
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "vendor:ap300",
+     "vendor:newcleo",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "advanced reactor",
+     "molten salt",
+     "SMR",
+     "AMR"
+    ],
+    "steps": [
+     "construction",
+     "agreement",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; SMR term; step: construction, agreement, site",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Fleet Nuclear and Hanwha Ocean signed a preliminary agreement for a floating molten salt demonstration plant in the US. The deal is outside Europe, and Fleet Nuclear's design is not in the Designs sheet, so the out-of-Europe exception for tracked designs does not apply. The linked headlines (NuScale in Romania, newcleo maritime alliance) are only related-article titles with no dated facts.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-16/article-8668/ans-teams-up-with-uwmadison-to-develop-cnp-prep-course/",
+   "title": "ANS teams up with UW-Madison to develop CNP prep course",
+   "summary": "The American Nuclear Society recently took a significant step forward in its ongoing work in the world of nuclear certification, signing an agreement with the University of Wisconsin–Madison to facilitate the offering of a new in-person course aimed at preparing individuals to take the Certified Nuclear Professional exam.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "agreement"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-16/article-8667/new-iaeawhite-house-initiative-to-teach-peaceful-uses-of-nuclear-technology/",
+   "title": "New IAEA–White House initiative to teach peaceful uses of nuclear technology",
+   "summary": "Atoms for the Next Generation is a newly announced three-year partnership between the International Atomic Energy Agency and First Lady Melania Trump with the objective of inspiring young people around the world to learn about the peaceful applications of nuclear science and technology. The initiative was announced on December 14 by IAEA Director General Rafael Mariano Grossi and the first lady at the Vizcaya Museum and Gardens in Miami, Fla., during the G20 Leaders’ Summit.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/12/sou-202670/",
+   "title": "Ett förbättrat genomförande av vattendirektivet – vägen till enklare prövning",
+   "summary": "Delbetänkande av Miljötillståndsutredningen.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/12/sou-202669/",
+   "title": "Tryggare tillgång till läkemedel",
+   "summary": "Utredningen Säkrare tillgång till läkemedel har analyserat och förslagit åtgärder för att skapa en säkrare tillgång till läkemedel för patienter. Uppdraget har omfattat såväl den löpande läkemedelsförsörjningen i vardagen som samhällets förmåga att upprätthålla tillgången till läkemedel vid fredstida krissituationer och höjd beredskap.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gevh",
+   "source_name": "GE Vernova, press releases",
+   "tier": 2,
+   "url": "https://www.gevernova.com/news/press-releases",
+   "title": "GE Vernova, press releases: new text on the page",
+   "summary": "TOKYO, Japan — (December 9, 2026) — GE Vernova Inc. (NYSE: GEV) today announced an order for three GE Vernova 7F.04 gas turbines from its longstanding EPC collaborator, Toshiba Corporation to be installed at Kyushu Electric Power Co., Inc.’s Shin Oita thermal power station in Oita City, Japan.",
+   "published": "2026-12-16",
+   "page_change": true,
+   "new_lines": 1,
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [
+  {
+   "op": "add_milestone",
+   "record_id": "PL-PATNOW",
+   "fields": {
+    "key": "approvals",
+    "date": "2026-12",
+    "note": "PAK BWRX SA applied to the Minister of Energy for a decision in principle for six BWRX-300 units at Pątnów."
+   },
+   "quote": "An application has been submitted to Poland's Minister of Energy Miłosz Motyka for a decision-in-principle on the construction of a nuclear power plant comprising six BWRX-300 small modular reactors at Pątnów.",
+   "outcome": "written",
+   "source_id": "WNN_20261216_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project"
+  },
+  {
+   "op": "add_update",
+   "record_id": "PL-PATNOW",
+   "fields": {
+    "linked_type": "Project",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "PAK BWRX SA submitted an application to the Minister of Energy for a decision in principle on a six-unit BWRX-300 plant at Pątnów."
+   },
+   "quote": "The application from PAK BWRX SA, a subsidiary of SGE, is for a project with a combined generating capacity of about 1.8 GW at the site of an existing coal-fired power plant at Pątnów owned by ZE PAK.",
+   "outcome": "written",
+   "source_id": "WNN_20261216_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project"
+  }
+ ],
+ "held": [],
+ "flagged": [
+  {
+   "op": "add_milestone",
+   "record_id": "PL-PATNOW",
+   "fields": {
+    "key": "approvals",
+    "date": "2026-12",
+    "note": "PAK BWRX SA applied to the Minister of Energy for a decision in principle for six BWRX-300 units at Pątnów."
+   },
+   "quote": "An application has been submitted to Poland's Minister of Energy Miłosz Motyka for a decision-in-principle on the construction of a nuclear power plant comprising six BWRX-300 small modular reactors at Pątnów.",
+   "outcome": "written",
+   "source_id": "WNN_20261216_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project"
+  },
+  {
+   "op": "add_update",
+   "record_id": "PL-PATNOW",
+   "fields": {
+    "linked_type": "Project",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "PAK BWRX SA submitted an application to the Minister of Energy for a decision in principle on a six-unit BWRX-300 plant at Pątnów."
+   },
+   "quote": "The application from PAK BWRX SA, a subsidiary of SGE, is for a project with a combined generating capacity of about 1.8 GW at the site of an existing coal-fired power plant at Pątnów owned by ZE PAK.",
+   "outcome": "written",
+   "source_id": "WNN_20261216_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project"
+  }
+ ],
+ "usage": {
+  "input": 17312,
+  "output": 1683,
+  "cache_read": 20316
+ }
+}
