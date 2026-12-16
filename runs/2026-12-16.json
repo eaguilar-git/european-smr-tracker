@@ -1,0 +1,496 @@
+{
+ "date": "2026-12-16",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "52 entries, 6 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 2 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 5 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 2 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "changed: 8 new lines"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "changed: 4 new lines"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "changed: 2 new lines"
+  }
+ ],
+ "second_look_fetches": 13,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/equilibrion-to-lead-uk-study-on-nuclear-derived-marine-fuels",
+   "title": "Equilibrion to lead UK study on nuclear-derived marine fuels",
+   "summary": "Technical and strategic nuclear consultancy Equilibrion has been selected to lead a UK government-funded feasibility study examining how advanced nuclear energy could support the production of lower-emission marine fuels at or near UK ports.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [
+     "United Kingdom"
+    ],
+    "matches": [
+     "design:rr-smr",
+     "vendor:rr-smr"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "advanced reactor",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "feasibility",
+     "memorandum",
+     "approved",
+     "selected",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked design; European country: United Kingdom; step: feasibility, memorandum, approved",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item fails the concrete-step test. It is a government-funded feasibility study led by a consultancy (Equilibrion) with a university and a port operator, assessing advanced nuclear technologies in general for marine fuel production. No reactor developer or owner is named, no design is chosen, no site is proposed and no agreement on a plant is signed. It is not marine propulsion, so the VARD edge case does not apply. The earlier Equilibrion and Rolls-Royce SMR MoU is background from March, not a new dated step.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/new-generation-core-developed-for-ritm-200-smrs-says-rosatom",
+   "title": "New generation core developed for RITM-200 SMRs, says Rosatom",
+   "summary": "A new design of cores for Rosatom's RITM-200 small modular reactors has been developed, which the Russian state nuclear corporation says will \"minimise human intervention and reduce generated waste\".",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "small modular reactors",
+     "SMRs"
+    ],
+    "steps": [],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/canada-india-vow-to-deepen-nuclear-cooperation",
+   "title": "Canada, India vow to deepen nuclear cooperation",
+   "summary": "The leaders of India and Canada have vowed to deepen cooperation on civil nuclear energy with their joint statement stressing energy security as a strategic priority.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/melania-trump-and-iaea-unveil-nuclear-educational-initiative",
+   "title": "Melania Trump and IAEA unveil nuclear educational initiative",
+   "summary": "US First Lady Melania Trump and the International Atomic Energy Agency have announced a new educational initiative \"with the goal of inspiring young people in America and around the world to learn about the peaceful applications of nuclear science and technology\".",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/nuclear-employment-saw-strong-growth-in-2025-says-iea",
+   "title": "Nuclear employment saw strong growth in 2025, says IEA",
+   "summary": "Nuclear employment recorded the fastest growth among power generation technologies in 2025, reaching 1.3 million workers amid growing policy support, according to the International Energy Agency.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/disa-raises-capital-for-new-us-uranium-processing-facility",
+   "title": "DISA raises capital for new US uranium processing facility",
+   "summary": "DISA Uranium Corporation has increased a private placement to more than USD150 million after securing USD45 million in additional investments following the announcement of its plans to develop a new facility at the site of a former uranium mill to recover uranium from legacy wastes in Utah.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "site"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/the-nuts-and-bolts-and-crystals-of-scintillator-technology-12-2-2026",
+   "title": "The Nuts and Bolts (and Crystals) of Scintillator Technology",
+   "summary": "Once deployed, a satellite instrument can’t be serviced. It has to survive launch vibration, years of thermal cycling, and a radiation environment that slowly degrades its own measuring materials. Ground equipment runs into a milder version of the same problem: a well-logging tool a mile underground, a portal monitor at an unattended border crossing, or a radiation monitor on a remote pipeline all have to operate autonomously, with no opportunity for recalibration or repair.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [
+     "Italy",
+     "Romania",
+     "Europe"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "application",
+     "selected",
+     "license",
+     "ended",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Italy, Romania, Europe; SMR term; step: application, selected, license",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Sponsored article about scintillator crystals for radiation detectors. It covers no SMR project, design or national policy, and the headlines listed at the end are only related-article links.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/think-tank-sets-out-plan-for-india-to-increase-nuclear-capacity-to-1-tw-by-2070-12-3-2026",
+   "title": "Think Tank Sets Out Plan For India To Increase Nuclear Capacity To 1 TW By 2070",
+   "summary": "India could radically increase its nuclear deployment to 1 TW of capacity by 2070 to meet surging electricity demand and a net-zero climate ambition by that date, according to climate solutions thinktank Terra Praxis. The US-based organisation said that with a population of close to 1.7 billion estimated by 2070 and assuming increased demand per person in line with average consumption among countries in the Organisation for Economic Co-operation and Development (OECD), that 1 TW of firm capacity would be needed. In its Empower India report, Terra Praxis proposed a programme for India to build about 1 TW of firm nuclear capacity by 2070, “at a cost that would compete with coal, with a design India already builds and an industry India already has”.",
+   "published": "2026-12-09",
+   "screen": {
+    "countries": [
+     "Romania"
+    ],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Romania; SMR term; step: construction, site",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item is a think-tank report on India's large PHWR nuclear programme. It is outside Europe, concerns large reactors and is a study or forecast, not a concrete step by a named party. The related headlines (Romania and NuScale, Darlington) appear only as links with no article text, and the tracker already holds the NuScale halt in Romania.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-15/article-8666/nrc-revisits-north-anna-esp-issues-final-eafonsi-for-duane-arnold/",
+   "title": "NRC revisits North Anna ESP; issues final EA/FONSI for Duane Arnold",
+   "summary": "The Nuclear Regulatory Commission will prepare an environmental impact statement (EIS) to determine if there are any potential environmental impacts in renewing Dominion Energy Virginia’s early site permit (ESP) for its North Anna site for another 20 years. The NRC has initiated a 45-day public scoping period for people to weigh in with any concerns over the scope of the EIS, reasonable alternatives, and environmental resources that potentially may be affected by a renewal, the December 14 Federal Register notice said. The public may submit requests now through January 28, 2027.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "environmental impact",
+     "permit",
+     "site"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: AP1000"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-15/article-8665/uiuc-researchers-develop-ai-model-for-realtime-reactor-core-monitoring/",
+   "title": "UIUC researchers develop AI model for real-time reactor core monitoring",
+   "summary": "In a paper recently published in Nature Communications , a team of researchers led by Syed Bahauddin Alam of the Grainger College of Engineering at the University of Illinois–Urbana-Champaign describe a new artificial intelligence–based method of performing virtual real-time monitoring of the cores of nuclear reactors and other “inaccessible locations and unmeasurable parameters.” The method developed by Alam’s team “combines available measurements with known operating conditions to map what is happening beyond the reach of physical sensors,” UIUC said. The project was supported by the Nuclear Regulatory Commission.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-15/article-8664/nuclear-energy-agencies-among-targets-in-cybersecurity-incidents/",
+   "title": "Nuclear energy agencies among targets in cybersecurity incidents",
+   "summary": "A recently discovered flaw in Microsoft’s Internet Information Services (IIS) web server software has led to a spate of cyberattacks that include the Department of Energy and the United Kingdom’s Atomic Energy Authority (UKAEA) among their victims. The flaw, named NemesIIS, is a vulnerability in IIS, which is software that transmits information between web browsers and applications. The flaw allows malicious actors to upload and run code remotely across systems. Although Microsoft released a patch to fix NemesIIS on December 8, reports of cyberattacks exploiting the flaw began appearing the following day.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [
+     "United Kingdom"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-15/article-8663/general-matter-to-build-manufacturing-facility-in-paducah/",
+   "title": "General Matter to build manufacturing facility in Paducah",
+   "summary": "General Matter has announced that it will support the construction of its uranium enrichment plant by building another facility: a manufacturing hub on the site of the former Illinois Central Railroad factory in Paducah, Ky. The company intends to fabricate as many components as possible for its proposed Paducah enrichment facility at the new manufacturing site. It then will take advantage of the site’s existing railroad connections to ship those parts directly from the factory to the enrichment facility.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "site"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: AP1000"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-15/article-8597/more-power-same-plant-how-framatome-is-helping-us-operators-unlock-additional-nuclear-generation/",
+   "title": "More power, same plant: How Framatome is helping U.S. operators unlock additional nuclear generation",
+   "summary": "As electricity demand grows, utilities in North America are looking for ways to add reliable, carbon-free generation without waiting for new plants to come online. Power uprates are one of the fastest ways to increase output from the existing nuclear fleet. The U.S. Department of Energy has identified uprates as a key part of its Utility Power Reactor Incremental Scaling Effort (UPRISE) with targets to add 2.5 gigawatts of nuclear generation by 2027 and 5 gigawatts by 2030. The U.S. Nuclear Regulatory Commission also expects up to 28 additional uprate applications through the early 2030s.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-2026278",
+   "title": "Riksrevisionens rapport om systemet för alternativ tvistlösning för konsumenter",
+   "summary": "I skrivelsen redovisar regeringen sin bedömning av de iakttagelser och rekommendationer som Riksrevisionen riktar till regeringen i rapporten Alternativ tvistlösning för konsumenter – statens ansvar och systemets funktion (RiR 2026:15).",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-20262728",
+   "title": "Riksrevisionens rapport om Försäkringskassans hantering av förmåner för familjer som bor eller arbetar i olika EU-länder",
+   "summary": "Regeringen redovisar Riksrevisionens iakttagelser i rapporten Försäkringskassans hantering av förmåner för familjer som bor eller arbetar i olika EU-länder.",
+   "published": "2026-12-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "paa",
+   "source_name": "PAA (Polish nuclear regulator), news",
+   "tier": 1,
+   "url": "https://www.gov.pl/web/paa/wiadomosci",
+   "title": "PAA (Polish nuclear regulator), news: new text on the page",
+   "summary": "15.12.2026 Warszawa\nPremier o szczycie G20: Imponujący pokaz jedności europejskiego stanowiska wobec Rosji\n15.12.2026\nRusza StopDezinfo.pl. Nowa strona pomoże w walce z dezinformacją\n14.12.2026\nNiemal cała Polska w zasięgu bezpiecznej łączności państwowej. Budujemy bezpieczeństwo na wypadek kryzysów\nRząd wzmacnia ochronę praw lokatorów i osób kupujących mieszkania\nSprawniejsze połączenia z portami i nowe perspektywy rozwoju",
+   "published": "2026-12-16",
+   "page_change": true,
+   "new_lines": 8,
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gevh",
+   "source_name": "GE Vernova, press releases",
+   "tier": 2,
+   "url": "https://www.gevernova.com/news/press-releases",
+   "title": "GE Vernova, press releases: new text on the page",
+   "summary": "689 Results\nDecember 15, 2026\nGE Vernova doubles dividend and appoints CEO Scott Strazik chair of the board\nCAMBRIDGE, Mass. (December 15, 2026) – GE Vernova (NYSE: GEV) today announced that its Board of Directors has declared a $1.00 per share quarterly dividend, doubling from a prior $0.50 per share quarterly dividend, payable on February 9, 2027, to shareholders of record as of January 12, 2027. The dividend increase builds on GE Vernova's October 2026 increase of its share repurchase authorization to $20 billion, reflecting the company's financial strength, disciplined approach to capital allocation, and commitment to shareholder returns.",
+   "published": "2026-12-16",
+   "page_change": true,
+   "new_lines": 4,
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "authorization"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "steady",
+   "source_name": "Steady Energy, news",
+   "tier": 2,
+   "url": "https://www.steadyenergy.com/news",
+   "title": "Steady Energy, news: new text on the page",
+   "summary": "December 15, 2026\nThree out of four city decision-makers have a positive attitude towards building small nuclear power in their own municipalities",
+   "published": "2026-12-16",
+   "page_change": true,
+   "new_lines": 2,
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:SE-STEADY",
+     "vendor:steady"
+    ],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 10893,
+  "output": 1044,
+  "cache_read": 10158
+ }
+}
