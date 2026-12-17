@@ -1,0 +1,481 @@
+{
+ "date": "2026-12-17",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 10 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 2 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 3 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "changed: 2 new lines"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 1 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 10,
+ "items": [
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/poland-moves-on-bwrx-300-fuel-supply/",
+   "title": "Poland moves on BWRX-300 fuel supply",
+   "summary": "SGE has signed agreements with ENUSA and GENUSA to strengthen nuclear fuel supply chains supporting deployment of the BWRX-300 SMR across Europe. The post Poland moves on BWRX-300 fuel supply appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [
+     "Poland",
+     "Europe"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:PL-PATNOW"
+    ],
+    "smr_terms": [
+     "SMR"
+    ],
+    "steps": [
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "SGE's agreements with ENUSA and GENUSA cover nuclear fuel procurement and engineering support. Fuel and supply-chain-only deals are out of scope under the technology test, and the item names no new project, site, licensing or design-maturity step.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/what-is-happening-in-the-nordic-nuclear-industry/",
+   "title": "What is Happening in the Nordic Nuclear Industry?",
+   "summary": "The post What is Happening in the Nordic Nuclear Industry? appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [
+     "Austria",
+     "Belgium",
+     "Bulgaria",
+     "Croatia",
+     "Cyprus",
+     "Czechia",
+     "Denmark",
+     "Estonia",
+     "Finland",
+     "France",
+     "Germany",
+     "Greece",
+     "Hungary",
+     "Ireland",
+     "Italy",
+     "Latvia",
+     "Lithuania",
+     "Luxembourg",
+     "Malta",
+     "Netherlands",
+     "Poland",
+     "Portugal",
+     "Romania",
+     "Slovakia",
+     "Slovenia",
+     "Spain",
+     "Sweden",
+     "United Kingdom",
+     "Norway",
+     "Switzerland",
+     "Ukraine",
+     "Serbia",
+     "Bosnia and Herzegovina",
+     "Montenegro",
+     "Albania",
+     "Kosovo",
+     "Moldova",
+     "Turkey",
+     "Europe"
+    ],
+    "matches": [],
+    "smr_terms": [
+     "small modular reactors",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "submitted",
+     "review"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Austria, Belgium, Bulgaria; SMR term; step: construction, submitted, review",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is an interview and conference promotion piece about Nordic nuclear trends. It names no new dated step by a named developer, and gives no new policy adoption beyond what the Policy sheet already holds (the Norwegian commission report and the Finnish legislation are already recorded). It fails the concrete step test.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/uk-launches-new-fusion-strategy/",
+   "title": "UKAEA unveils fusion roadmap",
+   "summary": "The UKAEA has launched its 2026–2030 strategy to support delivery of STEP Fusion and expand the country’s global fusion leadership. The post UKAEA unveils fusion roadmap appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/grohnde-completes-defueling/",
+   "title": "Grohnde NPP is defueled",
+   "summary": "Germany’s Grohnde NPP has completed defueling, marking a major milestone in the dismantling process led by PreussenElektra. The post Grohnde NPP is defueled appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [
+     "Germany"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/bulgaria-inaugurates-radwaste-facility/",
+   "title": "Bulgaria launches LLW/ILW repository",
+   "summary": "Bulgaria has inaugurated its National Repository for Radioactive Waste near Kozloduy NPP to manage low- and intermediate-level waste. The post Bulgaria launches LLW/ILW repository appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [
+     "Bulgaria"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/saeul-3-cleared-for-criticality/",
+   "title": "Saeul 3 set for criticality",
+   "summary": "Saeul NPP Unit 3 has completed mandatory pre-criticality inspections, clearing the way for the reactor’s next commissioning stage. The post Saeul 3 set for criticality appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/analysis/decommissioning-wastemanagement/spent-fuel-solutions/",
+   "title": "Spent fuel solutions",
+   "summary": "A new study has shed light on the different approaches to best manage the spent nuclear fuel challenge. The post Spent fuel solutions appeared first on Nuclear Engineering International .",
+   "published": "2026-04-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/rosatom-completes-rossiya-simulator/",
+   "title": "Rosatom completes Rossiya simulator",
+   "summary": "Specialists at OKBM Afrikantov have completed an advanced on-board simulator for the Project 10510 nuclear icebreaker Rossiya. The post Rosatom completes Rossiya simulator appeared first on Nuclear Engineering International .",
+   "published": "2026-04-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/analysis/advanced-reactorsfusion/funding-fusion-milestones/",
+   "title": "Funding fusion milestones",
+   "summary": "Private investment being ploughed into fusion development is yielding results. Will the 2030s see the first fusion power plants? The post Funding fusion milestones appeared first on Nuclear Engineering International .",
+   "published": "2026-04-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "funding"
+    ],
+    "decision": "out",
+    "reason": "Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "nei",
+   "source_name": "NEI Magazine",
+   "tier": 3,
+   "url": "https://www.neimagazine.com/news/nrc-finalises-nepa-streamlining-rules/",
+   "title": "NRC finalises NEPA streamlining rules",
+   "summary": "The US NRC has finalised two regulatory rules aimed at modernising environmental review processes under the National Environmental Policy Act. The post NRC finalises NEPA streamlining rules appeared first on Nuclear Engineering International .",
+   "published": "2026-04-15",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "review"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-16/article-8670/doeem-officially-changes-its-name/",
+   "title": "DOE-EM officially changes its name",
+   "summary": "The Department of Energy’s Office of Environmental Management is going by a new name: the Office of Nuclear Restoration and Revitalization, or NRR. The change, which the DOE announced earlier today, had been anticipated for some time; DOE-NRR Assistant Secretary Tim Walsh noted the new name several months ago during his plenary speech at the March 2026 Waste Management Conference, though it had not been made official at the time.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-16/article-8669/nrc-publishes-report-on-tritium-release-at-shine-facility/",
+   "title": "NRC publishes report on tritium release at Shine facility",
+   "summary": "The Nuclear Regulatory Commission has published an event notification report detailing an emergency incident involving an unplanned release of tritium gas at Shine Technologies’ headquarters in Janesville, Wis. According to the report, which was included in the NRC’s event reports for December 14–15, the incident occurred at 11:45 a.m. (CST) on December 7, and the Wisconsin Department of Health Services (DHS) notified the NRC just over three hours later.",
+   "published": "2026-12-16",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: stellarator, fusion"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/departementsserien-och-promemorior/2026/12/andringar-i-reglerna-om-statligt-stod-for-investeringar-i-ny-karnkraft/",
+   "title": "Ändringar i reglerna om statligt stöd för investeringar i ny kärnkraft",
+   "summary": "I promemorian lämnas förslag på ändringar i lagen (2025:587) om statligt stöd för investeringar i ny kärnkraft (investeringslagen).",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/proposition/2026/12/proposition-20262731/",
+   "title": "Överlåtelse av vissa förvaltningsuppgifter inom ramen för det bilaterala försvarssamarbetet med Finland",
+   "summary": "I propositionen lämnar regeringen förslag om att riksdagen beslutar att under återstoden av 2027 överlåta vissa förvaltningsuppgifter till Finland inom ramen för det bilaterala försvarssamarbetet mellan Sverige och Finland.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "Finland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/12/sou-202672/",
+   "title": "Enkel omprövning av industriutsläppsverksamheter i den nya miljöprövningsprocessen",
+   "summary": "Delbetänkande av Miljötillståndsutredningen.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "paa",
+   "source_name": "PAA (Polish nuclear regulator), news",
+   "tier": 1,
+   "url": "https://www.gov.pl/web/paa/wiadomosci",
+   "title": "PAA (Polish nuclear regulator), news: new text on the page",
+   "summary": "Czasowa niedostępność\nW nocy z soboty na niedzielę (19/20.12.2026 r.), w godz. 20:00-07:00, mogą wystąpić czasowe niedostępności niektórych systemów i usług. Przepraszamy za utrudnienia.",
+   "published": "2026-12-17",
+   "page_change": true,
+   "new_lines": 2,
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "fortum",
+   "source_name": "Fortum, press releases (Cision feed)",
+   "tier": 2,
+   "url": "https://news.cision.com/fortum/r/proposals-by-shareholders--nomination-board-of-fortum-to-the-annual-general-meeting-2027,c4438078",
+   "title": "Proposals by Shareholders' Nomination Board of Fortum to the Annual General Meeting 2027",
+   "summary": "FORTUM CORPORATION STOCK EXCHANGE RELEASE 17 DECEMBER 2026 AT 9:00 EET The Shareholders' Nomination Board of Fortum has submitted its proposals to the Annual General Meeting 2027 to Fortum's Board of Directors. The Annual General Meeting is planned to be held on Wednesday 31 March 2027. Members of the Board of Directors The Shareholders' Nomination Board proposes that the Board of Directors consist of ten (10) members (previously ten) the Chair and the Deputy Chair included. The Shareholders’ Nomination Board proposes the following persons to be elected to the Board of Directors",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:FI-FORTUM",
+     "project:SE-AVRO"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "submitted"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: submitted"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Corporate governance item (Board nominations and fees) with no SMR project, design or policy step.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 20799,
+  "output": 386,
+  "cache_read": 10158
+ }
+}
