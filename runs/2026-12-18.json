@@ -1,0 +1,639 @@
+{
+ "date": "2026-12-18",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "49 entries, 5 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 5 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 1 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "changed: 4 new lines"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 9,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator",
+   "title": "Lead melting begins at Newcleo's non-nuclear reactor demonstrator",
+   "summary": "Newcleo has completed the assembly of the primary system of its non-nuclear reactor demonstrator, and has begun melting the lead that will act as coolant in the system.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "France",
+     "Italy",
+     "Europe"
+    ],
+    "matches": [
+     "design:eagles",
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "vendor:newcleo"
+    ],
+    "smr_terms": [
+     "lead-cooled"
+    ],
+    "steps": [
+     "investment decision",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: investment decision, site",
+    "first_look": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   },
+   "model": {
+    "relevant": true,
+    "reason": "Test work in Italy on the tracked newcleo LFR-AS design: Newcleo completed the PRECURSOR non-nuclear demonstrator's primary system at ENEA Brasimone and began melting the lead coolant. The design already holds level 1, so this is logged as an Update rather than a new milestone. The article also states Newcleo's target for the Nogent-sur-Seine demonstrator.",
+    "event_date": "2026-12",
+    "error": null
+   },
+   "changes": [
+    {
+     "op": "add_update",
+     "record_id": "newcleo",
+     "fields": {
+      "linked_type": "Design",
+      "date": "2026-12",
+      "grade": "Formal step",
+      "update": "Newcleo completed assembly of the primary system of the PRECURSOR non-nuclear demonstrator at the ENEA Brasimone Research Centre in Italy and began melting the lead coolant."
+     },
+     "quote": "Newcleo has completed the assembly of the primary system of its non-nuclear reactor demonstrator, and has begun melting the lead that will act as coolant in the system.",
+     "outcome": "written",
+     "source_id": "WNN_20261218_1",
+     "flag": "rests on trade press only"
+    },
+    {
+     "op": "set_project_field",
+     "record_id": "FR-NEWCLEO",
+     "fields": {
+      "target_operation_stated": "Early 2030s"
+     },
+     "quote": "Newcleo's delivery roadmap sees its demonstration LFR-AS-30 reactor, with a power output of 30 MWe, operational in France in the early 2030s, while the final investment decision for the first commercial LFR-AS-200 reactor is expected around 2029.",
+     "outcome": "written",
+     "source_id": "WNN_20261218_1",
+     "flag": "rests on trade press only"
+    }
+   ]
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/uzbekistan-holds-smr-talks-with-holtec-and-nuscale",
+   "title": "Uzbekistan holds SMR talks with Holtec and NuScale",
+   "summary": "The Atomic Energy Agency of Uzbekistan held talks with US small modular reactor developers Holtec and NuScale and signed agreements to jointly study the potential of future deployments.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:holtec",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMR"
+    ],
+    "steps": [
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Uzbekistan is outside Europe, and the Holtec and NuScale study agreements there do not change the maturity of either tracked design. The RITM-200N construction work also mentioned is not a tracked design.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-kaleidos-microreactor",
+   "title": "First criticality for Kaleidos microreactor",
+   "summary": "Radiant's microreactor has become the sixth US Department of Energy-authorised advanced reactor to achieve criticality and is the first reactor to do so at the new DOME test bed.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "advanced reactor",
+     "microreactor"
+    ],
+    "steps": [],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/blykalla-applies-for-pre-licensing-assessment-of-smr",
+   "title": "Blykalla applies for pre-licensing assessment of SMR",
+   "summary": "Swedish lead-cooled small modular reactor technology developer Blykalla has become the first company to apply to the Swedish Radiation Safety Authority for a preliminary decision for a new nuclear power reactor design.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "Sweden"
+    ],
+    "matches": [
+     "project:NO-SVAL",
+     "project:SE-NORRS",
+     "project:SE-UNTRA",
+     "vendor:sealer"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "lead-cooled",
+     "SMR"
+    ],
+    "steps": [
+     "pre-licensing"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; SMR term; step: pre-licensing"
+   },
+   "model": {
+    "relevant": true,
+    "reason": "Blykalla, a tracked Swedish SMR vendor, filed the first application to SSM for a preliminary decision on the SEALER design, which is a formal regulatory step for a tracked design. The design is already at maturity level 2 with an SSM review under way, so only an update is recorded.",
+    "event_date": "2026-12",
+    "error": null
+   },
+   "changes": [
+    {
+     "op": "add_update",
+     "record_id": "sealer",
+     "fields": {
+      "linked_type": "Design",
+      "date": "2026-12",
+      "grade": "Formal step",
+      "update": "Blykalla applied to the Swedish Radiation Safety Authority for a preliminary decision on whether barriers and defence in depth in the SEALER meet the statutory requirements."
+     },
+     "quote": "Blykalla has now applied for a preliminary decision on whether barriers and defence in depth in the company's SEALER (Swedish Advanced Lead Reactor) meet the statutory requirements.",
+     "outcome": "written",
+     "source_id": "WNN_20261218_2",
+     "flag": "rests on trade press only"
+    }
+   ]
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/oklo-lightbridge-broaden-collaboration",
+   "title": "Oklo, Lightbridge broaden collaboration",
+   "summary": "Nuclear technology company Oklo and fuel development company Lightbridge are extending and expanding their existing agreement, with plans for fuel recycling feasibility studies next year.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "feasibility",
+     "agreement"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/bottom-section-of-steel-containment-vessel-installed-at-china-s-bailong-2-12-5-2026",
+   "title": "Bottom Section Of Steel Containment Vessel Installed At China’s Bailong-2",
+   "summary": "The bottom section of the steel containment vessel has been installed at Unit 2 of the Bailong nuclear power station under construction in southern China, according to owner State Power Investment Corporation (Spic). Spic said in a statement that the lifting operation took place on 9 December and marked the start of construction of the main structure of the reactor building. The component, known as the containment vessel bottom head, has an internal diameter of about 39.6 metres at its upper edge and a total lifting weight of about 778 tonnes.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:PL-PATNOW",
+     "vendor:ap300"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "first concrete",
+     "construction",
+     "application",
+     "agreement",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: first concrete, construction, application",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item reports construction progress on Bailong-2 in China, a CAP1000 large reactor (a domestic version of the AP1000). It fails both the place test and the technology test. The CAP1000 is not the tracked AP300 design, so the out-of-Europe exception does not apply. The related links to the Darlington and Pątnów stories are only headlines, with no dated facts in this item.",
+    "event_date": "2026-12-09",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-17/article-8608/ebr1-at-75-racing-for-criticality-and-power-in-the-idaho-desert/",
+   "title": "EBR-I at 75: Racing for criticality and power in the Idaho desert",
+   "summary": "On December 20, 1951, a switch was thrown that ushered in the era of nuclear power and lit four 200-watt light bulbs strung across a test area at the Experimental Breeder Reactor-I. The next day, EBR-I’s output was raised to 100 kilowatts, enough to power all electrical equipment in the reactor building at the National Reactor Testing Station in southeast Idaho, now part of Idaho National Laboratory.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "France",
+     "United Kingdom"
+    ],
+    "matches": [
+     "vendor:ap300"
+    ],
+    "smr_terms": [
+     "sodium-cooled"
+    ],
+    "steps": [
+     "construction",
+     "applied",
+     "permit",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: France, United Kingdom; SMR term; step: construction, applied, permit",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Historical retrospective on the US EBR-I reactor's 75th anniversary. It is outside Europe, concerns no tracked design and reports no new dated step by a named party.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-17/article-8674/european-nuclear-power-news-from-poland-belgium-the-netherlands/",
+   "title": "European nuclear power news from Poland, Belgium, the Netherlands",
+   "summary": "A proposed small modular reactor plant in Poland is among multiple nuclear power developments to come out of Europe in recent days. Here is what you may have missed.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "Belgium",
+     "France",
+     "Italy",
+     "Netherlands",
+     "Poland",
+     "Slovakia",
+     "Europe"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:BG-BLUE",
+     "project:HU-SGE",
+     "project:LT-SGE",
+     "project:PL-OSGE",
+     "project:PL-PATNOW",
+     "project:PL-SAMSUNG",
+     "project:SK-SE",
+     "vendor:ap300",
+     "vendor:bwrx-300"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMR"
+    ],
+    "steps": [
+     "decision in principle",
+     "letter of intent",
+     "joint venture",
+     "construction",
+     "application",
+     "terminated",
+     "memorandum",
+     "submitted",
+     "agreement",
+     "approved",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: decision in principle, letter of intent, joint venture",
+    "first_look": "No concrete step (agreement, filing, permit, funding, site, decision)"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The PAK BWRX decision in principle application for six BWRX-300s at Pątnów is already recorded as the approvals milestone (2026-12) on PL-PATNOW. The Belgian item is a political pause in talks with Engie, not an adopted law or decision. The Dutch Terneuzen choice concerns large reactors and is not a law, support scheme or SMR strategy. No new dated fact for the tracker.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-17/article-8673/doe-grants-curio-5m-for-fuel-recycling-pilotscale-demo/",
+   "title": "DOE grants Curio $5M for fuel recycling pilot-scale demo",
+   "summary": "Washington, D.C.–based Curio announced on December 16 that it has received a two-year contract from the Department of Energy to develop a pilot-scale demonstration of its proprietary nuclear fuel recycling technique. The contract awards Curio $5 million to design and obtain equipment to demonstrate its NuCycle recycling process, which the company has developed through collaborative testing at the Idaho, Oak Ridge, Pacific Northwest, and Sandia National Laboratories. Curio will provide $1.25 million of its own funding for the pilot program, which it hopes will begin operations before the end of 2027.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "contract",
+     "funding"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-17/article-8672/nuclear-workforce-the-focus-of-new-doe-funding-opportunities-iea-report/",
+   "title": "Nuclear workforce the focus of new DOE funding opportunities, IEA report",
+   "summary": "According to the Department of Energy, by 2050, the future nuclear workforce will require at least “375,000 additional trained workers to research, design, build, maintain, and operate new reactors, while maintaining the current nuclear reactor fleet.” The DOE has responded to that future need by making funds available for workforce development programs. The same day the DOE announced a new competitive funding opportunity, the International Energy Agency released a 5th edition of its World Energy Employment ( WEE ) report, providing up-to-date estimates of the energy workforce and examining trends in and outlooks for global energy employment.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "funding"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-17/article-8671/radiant-achieves-initial-criticality-at-dome/",
+   "title": "Radiant achieves initial criticality at DOME",
+   "summary": "Coming just about two weeks before 2026 draws to a close, one more company selected for the Department of Energy’s Reactor Pilot Program has achieved initial reactor criticality. Radiant announced on December 16 that it hit that milestone with its Kaleidos reactor at the National Reactor Innovation Center’s (NRIC’s) Demonstration of Microreactor Experiments (DOME) facility, which is located at Idaho National Laboratory.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:ap300"
+    ],
+    "smr_terms": [
+     "advanced reactor",
+     "microreactor"
+    ],
+    "steps": [
+     "authorization",
+     "selected",
+     "applied",
+     "funding",
+     "chosen",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: SMR term; step: authorization, selected, applied",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "Radiant's Kaleidos test reactor reaching criticality at INL is a US step for a design not in the Designs sheet, so it fails the place test and the exception does not apply.",
+    "event_date": "2026-12-16",
+    "error": null
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/12/sou-202674/",
+   "title": "Kommunerna och företagen",
+   "summary": "Betänkande av Utredningen om starkare kommunalt företagsperspektiv.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "rr_smr",
+   "source_name": "Rolls-Royce, press releases (Rolls-Royce SMR's own site blocks automated readers)",
+   "tier": 2,
+   "url": "https://www.rolls-royce.com/media/press-releases.aspx",
+   "title": "Rolls-Royce, press releases (Rolls-Royce SMR's own site blocks automated readers): new text on the page",
+   "summary": "17 December 2026\nRolls-Royce Power Systems strengthens its governmental business with a dedicated business unit\nRolls-Royce Power Systems strengthens its...\nRolls-Royce announces 2026 FIRST Network Quality Award winners Rolls-Royce welcomes landmark contract with UK Government for delivery of Small Modular Reactors Rolls-Royce and ZF develop drive system for future European MGCS tank Rolls-Royce strengthens technical partnership with PGZ for Poland's armed forces Rolls-Royce welcomes Royal Brunei Airlines order for eight Trent 1000 XE engines Rolls-Royce and Voltaria to build a 43 MW large-scale battery storage facility in Scotland Rolls-Royce appoints two new members to North American Board Rolls-Royce Holdings Plc Trading Update Rolls-Royce powers new Starnav fleet of hybrid offshore vessels with mtu Series 4000 engines Rolls-Royce Powers INS Mahendragiri Rolls-Royce Power Systems secures another major defence contract Rolls-Royce completes key F130 altitude and operability testing, advancing U.S. Air Force B-52J program Rolls-Royce unveils a new vision for yacht bridge design at Monaco Yacht Show 2026 Rolls-Royce Submarines partners with INFINITY to develop new capabilities for UK defence Rolls-Royce invests tens of millions in new test benches in Friedrichshafen Rolls-Royce cuts ribbon on new $24m expansion in Mankato, Minnesota Rolls-Royce launches modular gas engine power plants Eurosatory 2026: Rolls-Royce is developing the mtu Series 199 into a powertrain platform for Europe’s land forces and unveiling a new hybrid powertrain 20 years of power for the port: mtu engines from Rolls-Royce power tugs worldwide Rolls-Royce introduces additional benefits for CorporateCare Enhanced customers MT30 to power Australia’s new upgraded Mogami-class frigates Rolls-Royce to power additional Fast Response Cutters with mtu engines South Yorkshire Mayor’s £2m grant unlocks £19m Rolls-Royce investment in Rotherham advanced manufacturing capability Rolls-Royce wins major contract for around 700 overhauls of mtu PowerPacks for the Alpha Trains fleet in Europe The Pearl 10X successfully powers the first flight of Dassault’s brand-new Falcon 10X business jet Early recognition, better support: Rolls-Royce is expanding its remote monitoring service for mtu propulsion systems worldwide Rolls-Royce launches new exhaust after-treatment system for marine propulsion systems Rolls-Royce showcases naval diesel engines, gas turbines and automation at Euronaval 2026 Rolls-Royce signs TotalCare agreements with China Airlines for 36 Trent XWB engines Gulfstream and Rolls-Royce take sustainable aviation to new heights Rolls-Royce is strengthening digital training for the German Navy Rolls-Royce welcomes Avolon order for 70 Trent 7000 engines Rolls-Royce awarded site expansion contract to support UK and Australia submarines programmes Rolls-Royce upgrades seven Komatsu haul trucks at U.S. gold mine with mtu engines Rolls-Royce welcomes the first A350F customer in the Americas, as Atlas Air Worldwide orders 40 Trent XWB-97 engines to power 20 A350F Rolls-Royce partners with Boeing and Lufthansa to test technologies to improve fuel efficiency and reduce noise Rolls-Royce secures €64m to advance UltraFan 30 demonstrator through UNIFIED partnership Rolls-Royce Power Systems strengthens its governmental business with a dedicated business unit Rolls-Royce awarded U.S. Coast Guard Cutter long-term maintenance contract Additive Manufacturing Development Cell opens in Bristol Rolls-Royce SMR has multiple contractual commitments to deliver SMR units in Europe after signing contract with CEZ Group Enhanced aircraft and engine health monitoring debuts on Bombardier’s Global 5500 and 6500 business aircraft Rolls-Royce Completes $1 Billion Investment in Indiana, Cementing Indianapolis as One of the Most Advanced Engine Manufacturing and Test Campuses in the World Rolls-Royce extends TBOs and Extended Coverage up to 18 years for mtu marine recreational engines Rolls-Royc [cut]",
+   "published": "2026-12-18",
+   "page_change": true,
+   "new_lines": 4,
+   "screen": {
+    "countries": [
+     "Germany",
+     "Poland",
+     "United Kingdom",
+     "Europe"
+    ],
+    "matches": [
+     "design:rr-smr",
+     "vendor:rr-smr"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "contract",
+     "grant",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; European country: Germany, Poland, United Kingdom; step: contract, grant, site"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The only new dated item on the page (17 December 2026) is about Rolls-Royce Power Systems creating a governmental business unit, which is not SMR news. The SMR headlines in the list are earlier releases: the UK Government contract and the ČEZ contract are already reflected in the tracker, and the list gives no new dated facts for them.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [
+  {
+   "op": "add_update",
+   "record_id": "newcleo",
+   "fields": {
+    "linked_type": "Design",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "Newcleo completed assembly of the primary system of the PRECURSOR non-nuclear demonstrator at the ENEA Brasimone Research Centre in Italy and began melting the lead coolant."
+   },
+   "quote": "Newcleo has completed the assembly of the primary system of its non-nuclear reactor demonstrator, and has begun melting the lead that will act as coolant in the system.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator"
+  },
+  {
+   "op": "set_project_field",
+   "record_id": "FR-NEWCLEO",
+   "fields": {
+    "target_operation_stated": "Early 2030s"
+   },
+   "quote": "Newcleo's delivery roadmap sees its demonstration LFR-AS-30 reactor, with a power output of 30 MWe, operational in France in the early 2030s, while the final investment decision for the first commercial LFR-AS-200 reactor is expected around 2029.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator"
+  },
+  {
+   "op": "add_update",
+   "record_id": "sealer",
+   "fields": {
+    "linked_type": "Design",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "Blykalla applied to the Swedish Radiation Safety Authority for a preliminary decision on whether barriers and defence in depth in the SEALER meet the statutory requirements."
+   },
+   "quote": "Blykalla has now applied for a preliminary decision on whether barriers and defence in depth in the company's SEALER (Swedish Advanced Lead Reactor) meet the statutory requirements.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_2",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/blykalla-applies-for-pre-licensing-assessment-of-smr"
+  }
+ ],
+ "held": [],
+ "flagged": [
+  {
+   "op": "add_update",
+   "record_id": "newcleo",
+   "fields": {
+    "linked_type": "Design",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "Newcleo completed assembly of the primary system of the PRECURSOR non-nuclear demonstrator at the ENEA Brasimone Research Centre in Italy and began melting the lead coolant."
+   },
+   "quote": "Newcleo has completed the assembly of the primary system of its non-nuclear reactor demonstrator, and has begun melting the lead that will act as coolant in the system.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator"
+  },
+  {
+   "op": "set_project_field",
+   "record_id": "FR-NEWCLEO",
+   "fields": {
+    "target_operation_stated": "Early 2030s"
+   },
+   "quote": "Newcleo's delivery roadmap sees its demonstration LFR-AS-30 reactor, with a power output of 30 MWe, operational in France in the early 2030s, while the final investment decision for the first commercial LFR-AS-200 reactor is expected around 2029.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_1",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator"
+  },
+  {
+   "op": "add_update",
+   "record_id": "sealer",
+   "fields": {
+    "linked_type": "Design",
+    "date": "2026-12",
+    "grade": "Formal step",
+    "update": "Blykalla applied to the Swedish Radiation Safety Authority for a preliminary decision on whether barriers and defence in depth in the SEALER meet the statutory requirements."
+   },
+   "quote": "Blykalla has now applied for a preliminary decision on whether barriers and defence in depth in the company's SEALER (Swedish Advanced Lead Reactor) meet the statutory requirements.",
+   "outcome": "written",
+   "source_id": "WNN_20261218_2",
+   "flag": "rests on trade press only",
+   "item": "https://www.world-nuclear-news.org/articles/blykalla-applies-for-pre-licensing-assessment-of-smr"
+  }
+ ],
+ "usage": {
+  "input": 35292,
+  "output": 3445,
+  "cache_read": 35553
+ }
+}
