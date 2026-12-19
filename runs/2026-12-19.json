@@ -1,0 +1,458 @@
+{
+ "date": "2026-12-19",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "51 entries, 6 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 5 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 5 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 6,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/installation-of-bailong-2-containment-starts",
+   "title": "Installation of Bailong 2 containment starts",
+   "summary": "The containment vessel bottom head has been hoisted into place for unit 2 of the Bailong nuclear power plant in the Guangxi Zhuang Autonomous Region of southern China, State Power Investment Corporation announced.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: AP1000"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/us-data-centre-developer-to-evaluate-xe-100-deployment",
+   "title": "US data centre developer to evaluate Xe-100 deployment",
+   "summary": "Tract, a developer of data centre campuses, has entered into a strategic partnership with X-energy to explore the construction of up to 24 Xe-100 high-temperature gas-cooled reactors at Tract's data centre campuses in the western United States.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:xe-100",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "construction"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; step: construction"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item is a US deal (Tract and X-energy exploring Xe-100 plants in the western United States). It is a non-European partnership or sales step and does not move the maturity of the Xe-100 design, since there is no licence, approval, investment decision or start-up. The reference to the Dow Seadrift construction permit is already recorded at design level 3.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/taipower-applies-to-restart-second-nuclear-power-plant",
+   "title": "Taipower applies to restart second nuclear power plant",
+   "summary": "Taiwan Power Company has applied to the Nuclear Safety Commission for the renewal of the operating licence of the Kuosheng nuclear power plant, together with a plan for the restart of the two units, which were taken offline in July 2021 and March 2023, respectively.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "applied",
+     "licence"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/upgraded-fuel-developed-for-akademik-lomonosov",
+   "title": "Upgraded fuel developed for Akademik Lomonosov",
+   "summary": "A new generation of fuel has been developed which will extend the time between refuellings from three years to four years for the Akademik Lomonosov floating nuclear power plant in Russia.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/tvo-westinghouse-sign-long-term-atlas-fuel-contract",
+   "title": "TVO, Westinghouse sign long-term ATLAS fuel contract",
+   "summary": "Following on from the first deployment of Westinghouse's ATLAS fuel in Olkiluoto 3, Finnish power company Teollisuuden Voima Oyj has signed a long-term contract with the company for fuel deliveries for the EPR plant until 2037.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [
+     "Finland"
+    ],
+    "matches": [
+     "vendor:ap300"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "contract",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "Large reactor only: EPR"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/colorado-utility-considers-deploying-xcimer-fusion-plant",
+   "title": "Colorado utility considers deploying Xcimer fusion plant",
+   "summary": "US laser fusion company Xcimer has signed a memorandum of understanding with community-owned public power utility Platte River Power Authority to assess the potential for a first-of-a-kind commercial laser fusion power plant in northern Colorado.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "memorandum",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-18/article-8607/whats-the-status-of-germanys-nuclear-industry/",
+   "title": "What’s the status of Germany’s nuclear industry?",
+   "summary": "Germany’s abandonment of nuclear-powered electricity generation can be traced back to the Fukushima Daiichi accident in March 2011. While the Japanese incident was directly caused by an earthquake and subsequent tsunami—neither of which is likely to occur in Germany—Fukushima nevertheless renewed a long-standing debate regarding the use of nuclear energy in Germany. Finally, in June 2011, the German parliament decided to phase out nuclear power. BASE (Bundesamt für die Sicherheit der nuklearen Entsorgung, or the Federal Office for the Safety of Nuclear Waste Management), the government agency tasked with protecting the public from the effects of radiation from nuclear waste, stated on its website that “German society concluded that the risks of this technology exceeded the benefits and subsequently decided to phase out the use of nuclear energy.”",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [
+     "Germany"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "pass",
+    "reason": "Nuclear policy, Germany: parliament, phase out"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The article is an overview of German decommissioning, waste storage and fusion activity. It reports no SMR project, signal or design step, and no newly adopted national nuclear policy, so it fails the technology and concrete-step tests.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-18/article-8678/g20-provides-setting-for-new-nuclear-agreements/",
+   "title": "G20 provides setting for new nuclear agreements",
+   "summary": "Multiple announcements regarding new nuclear projects in Europe and Asia surfaced along the sidelines of the G20 Summit, held in Miami, Fla., on December 14–15. Kazakhstan’s state-owned uranium producer Kazatomprom and Kairos Power entered into a multiyear natural uranium supply agreement, while Holtec International and Uzbekistan’s Atomic Energy Agency (Uzatom) signed a technical cooperation agreement to advance the deployment of Holtec’s SMR-300s in Uzbekistan. Poland also remains in the news, with the country reaffirming its commitment to a U.S. partnership and issuing a joint statement about exploring the possibility of a second nuclear power plant.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [
+     "Poland",
+     "Europe"
+    ],
+    "matches": [
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:holtec"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; step: agreement, signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The Kairos and Kazatomprom deal is a US fuel supply agreement, outside the tracker's scope. The Holtec and Uzatom cooperation agreement is outside Europe and is not a licence, approval, investment decision or start-up for the SMR-300. The US and Poland joint statement only discusses a possible second large plant, which is neither an SMR step nor an adopted national policy.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-18/article-8677/marvel-microreactor-goes-critical/",
+   "title": "MARVEL microreactor goes critical",
+   "summary": "The Microreactor Applications Research Validation and Evaluation (MARVEL) microreactor reached criticality at 7:46 p.m. (EST) yesterday at Idaho National Laboratory’s Transient Reactor Test (TREAT) facility. “Reaching criticality is the moment a reactor becomes real, and this milestone opens the door to MARVEL’s next phase of testing,” said Jess Gehin, associate laboratory director for nuclear science and technology at INL. “The reactor will provide industry with a flexible test bed for technologies such as autonomous control, remote monitoring, and process heat.”",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:ap300",
+     "vendor:nuscale"
+    ],
+    "smr_terms": [
+     "advanced reactor",
+     "microreactor"
+    ],
+    "steps": [
+     "authorization",
+     "feasibility",
+     "approved",
+     "selected",
+     "applied",
+     "funding",
+     "chosen"
+    ],
+    "decision": "pass",
+    "reason": "Full text: SMR term; step: authorization, feasibility, approved",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The MARVEL criticality is a US national laboratory test reactor that is not a design in the tracker, and the other items mentioned (Radiant, eVinci, the NuScale feasibility study with Missouri S&T) are outside Europe and either concern untracked designs or are not maturity steps for a tracked design.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-18/article-8676/doenrr-seeks-expressions-of-interest-for-hanford-site-strontium/",
+   "title": "DOE-NRR seeks expressions of interest for Hanford Site strontium",
+   "summary": "The Department of Energy’s Office of Nuclear Restoration and Revitalization is soliciting expressions of interest from parties that might be able to put the strontium-90 currently stored at the Hanford Site in Richland, Wash., to beneficial use. DOE-NRR is requesting responses by January 11. Interested parties must be able to take possession of the capsules in as-is condition by September 30, 2028, with the DOE performing no additional characterization of the capsules. DOE-NRR expects to begin offloading the capsules in summer 2027.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "site"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-18/article-8675/texas-commission-approves-comanche-peak-amazon-agreement-to-power-data-center/",
+   "title": "Texas commission approves Comanche Peak, Amazon agreement to power data center",
+   "summary": "The Public Utility Commission of Texas (PUCT) has signed off on a joint application from the Comanche Peak nuclear power plant and Amazon that would provide 1.2 GW of nuclear power to a data center the tech giant is building adjacent to the Glen Rose, Texas, nuclear facility. Commissioners unanimously approved the net metering arrangement at PUCT’s December 11 meeting, provided certain conditions are met.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:xe-100",
+     "vendor:ap300",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "authorization",
+     "construction",
+     "application",
+     "agreement",
+     "approved",
+     "selected",
+     "funding",
+     "permit",
+     "signed",
+     "loan"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked design; step: authorization, construction, application",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is a US item about a power purchase agreement between Amazon and the existing large-reactor Comanche Peak plant in Texas. It is outside Europe and concerns large reactors, not an SMR. It records no licence, approval, investment decision or start-up for a tracked design, so the out-of-Europe exception does not apply. The Dow Xe-100 permit mentioned in the related links is already in the tracker.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-20262726",
+   "title": "Riksrevisionens rapport om arbetet mot människohandel för sexuella ändamål",
+   "summary": "I denna skrivelse redovisar regeringen sin bedömning av de iakttagelser och rekommendationer som Riksrevisionen lämnar i sin granskningsrapport Arbetet mot människohandel för sexuella ändamål – otillräckligt och med bristande styrning (RIR 2026:18).",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-20262725",
+   "title": "Riksrevisionens rapport om arbetet mot illegala skjutvapen",
+   "summary": "Riksrevisionen har granskat om Polismyndigheten och Tullverket arbetar effektivt för att minska förekomsten av illegala skjutvapen i Sverige. Riksrevisionens övergripande slutsats är att Polismyndigheten och Tullverket bedriver ett viktigt arbete men att det inte är tillräckligt effektivt och behöver stärkas i flera avseenden.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-20262724",
+   "title": "Redovisning av användningen av hemliga tvångsmedel under 2025",
+   "summary": "I skrivelsen redogör regeringen för hur bestämmelserna i rättegångsbalken om hemlig avlyssning av elektronisk kommunikation, hemlig övervakning av elektronisk kommunikation, hemlig kameraövervakning och hemlig rumsavlyssning vid förundersökning i brottmål har tillämpats under 2025.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2026/12/sou-202673/",
+   "title": "Bakom fasaden – fler åtgärder mot att företag används för brott",
+   "summary": "Företagen spelar en central roll i samhällsekonomin, men används i vissa fall också för ekonomisk brottslighet och som verktyg för organiserad kriminalitet. Utredningen har haft i uppdrag att lämna förslag som stärker samhällets möjligheter att förebygga, upptäcka och motverka brottslighet i företag, samtidigt som regelbördan för seriösa företag hålls på en rimlig nivå.",
+   "published": "2026-12-18",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/departementsserien-och-promemorior/2026/12/kompletterande-bestammelser-till-eu-forordningen-om-forsvarsberedskapsprojekt/",
+   "title": "Kompletterande bestämmelser till EU-förordningen om försvarsberedskapsprojekt",
+   "summary": "I promemorian lämnas förslag till bestämmelser som kompletterar Europaparlamentets och rådets förordning (EU) 2026/2381 av den 21 oktober 2026 om påskyndade tillståndsprocesser för försvarsberedskapsprojekt.",
+   "published": "2026-12-17",
+   "screen": {
+    "countries": [
+     "Europe"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 17113,
+  "output": 1007,
+  "cache_read": 20316
+ }
+}
