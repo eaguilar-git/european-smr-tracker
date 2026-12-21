@@ -1,0 +1,240 @@
+{
+ "date": "2026-12-21",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "49 entries, 1 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 1 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "uk_anp",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 3 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "changed: lines removed only, nothing new"
+  },
+  {
+   "source": "ensreg",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 2,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/proposals-invited-for-smr-project-in-argentina",
+   "title": "Proposals invited for SMR project in Argentina",
+   "summary": "A tender process is being officially launched by Nucleoeléctrica Argentina for the development of a small modular reactor at a site next to Atucha Nuclear Power Plant.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMR"
+    ],
+    "steps": [
+     "site"
+    ],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/second-steam-generator-installed-at-india-s-kudankulam-5-12-1-2026",
+   "title": "Second Steam Generator Installed At India’s Kudankulam-5",
+   "summary": "The second of four steam generators has been installed at Unit 5 of the Kudankulam nuclear power station under construction in the southern Indian state of Tamil Nadu, state-owned Nuclear Power Corporation of India Limited (NPCIL) said. The company said that the installation followed that of the first steam generator about two weeks earlier. Each steam generator weighs about 340 tonnes, measures more than 14 metres in length and four metres in diameter and contains about 11,000 stainless steel heat exchange tubes.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "project:PL-PATNOW",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec",
+     "vendor:newcleo"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR",
+     "AMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "agreement",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: construction, application, agreement",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns steam generator installation at Kudankulam-5 in India, a VVER-1000 large reactor outside Europe, so it fails both the place and technology tests; the related headlines listed at the end are links only and give no dated facts.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-21/article-8679/xcimer-explores-pilot-plant-siting-with-colorado-utility/",
+   "title": "Xcimer explores pilot plant siting with Colorado utility",
+   "summary": "On Wednesday, Xcimer Energy announced it had signed a memorandum of understanding with the Platte River Power Authority (PRPA) to explore the construction and operation of a fusion power plant to supply electricity to PRPA at its Rawhide Energy Station near Fort Collins, Colo. “To meet our timelines, we need to start engineering and permitting for the specific site . . . within the next year, and so selecting the site is critically important. This MOU is one of the first steps towards downselecting from several states and determining a final siting decision,” Alexander Valys, cofounder and president of Xcimer, told Nuclear News .",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "memorandum",
+     "signed",
+     "site",
+     "MoU"
+    ],
+    "decision": "out",
+    "reason": "Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/proposition/2026/12/prop.-20262734",
+   "title": "Extra ändringsbudget för 2027 – Återställd energiskatt på elektrisk kraft för 2027",
+   "summary": "I propositionen föreslås att energiskatten på elektrisk kraft sänks till 36,0 öre per kilowattimme från och med den 1 februari 2027.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/kommittedirektiv/2026/12/dir.-2026127",
+   "title": "Tilläggsdirektiv till Initiativet Fossilfritt Sverige (M 2016:05)",
+   "summary": "Förlängd tid för uppdraget.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2018/03/vagen-till-sjalvkorande-fordon---introduktion/",
+   "title": "Vägen till självkörande fordon - introduktion",
+   "summary": "Transportsektorn blir allt mer uppkopplad, digitaliserad och automatiserad. Den tekniska utvecklingen av fordon med automatiska körsystem som tar över en allt större del av förarens uppgifter är i snabbt framåtskridande, liksom utvecklingen av affärsmodeller och tjänster där automatiserade fordon ingår som en del. Både det svenska och det internationella regelverket på transportområdet har huvudsakligen tillkommit under en tid då all körning av fordon skedde manuellt. De är därför inte avsedda för eller anpassade till högt eller fullt automatiserad körning.",
+   "published": "2018-03-07",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 5025,
+  "output": 116,
+  "cache_read": 0
+ }
+}
