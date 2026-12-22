@@ -1,0 +1,455 @@
+{
+ "date": "2026-12-22",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "49 entries, 5 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 4 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 1 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "changed: 4 new lines"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 7,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/edf-awards-engineering-contract-for-epr2-construction",
+   "title": "EDF awards civil engineering contract for EPR2 construction",
+   "summary": "France's EDF has signed a contract for the main civil engineering works for its proposed six EPR2 reactors with the NEXEN-EPR2 consortium, which includes Eiffage Génie Civil, Bouygues Travaux Publics, VINCI Construction Grands Projets, NGE Génie Civil and Razel-Bec.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [
+     "Finland",
+     "France",
+     "United Kingdom",
+     "Europe"
+    ],
+    "matches": [
+     "project:FR-NEWCLEO",
+     "vendor:nuward"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "investment decision",
+     "construction",
+     "contract",
+     "funding",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; step: investment decision, construction, contract",
+    "first_look": "Large reactor only: EPR2"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns EDF's EPR2 programme, a large reactor that the technology test excludes. The civil engineering contract and the final investment decision are company steps, not a national law, support scheme or SMR strategy being adopted. The Nuclear Policy Council's request to study a third phase is not an adopted decision, so no Policy row changes.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project",
+   "title": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+   "summary": "Amazon, Vistra and X-energy have signed commercial agreements on a proposed project for the construction of 12 Xe-100 advanced small modular reactors, alongside a 20-year power purchase agreement for the existing nuclear units at the Beaver Valley site.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:xe-100",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "agreement",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; step: construction, agreement, signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is a US project, and a joint development and funding agreement for a feasibility study does not move the maturity of the tracked Xe-100 design. The Long Mott construction permit mentioned in the article is already recorded as Xe-100 design level 3.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/fuel-loading-under-way-for-sanmen-3",
+   "title": "Fuel loading under way for Sanmen 3",
+   "summary": "The process of loading fuel into unit 3 at the Sanmen nuclear power plant in China's Zhejiang province began at 15:10 on 18 December, the power plant company has announced.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: Hualong, AP1000"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-marvel-research-reactor",
+   "title": "First criticality for MARVEL research reactor",
+   "summary": "The US Department of Energy's MARVEL microreactor, a new test bed designed to accelerate advanced nuclear technologies, is the first new US research reactor to be started up at Idaho National Laboratory in five decades.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "microreactor"
+    ],
+    "steps": [],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/peab-to-help-develop-sealer-reactor-buildings",
+   "title": "Peab to help develop SEALER reactor buildings",
+   "summary": "Swedish lead-cooled small modular reactor technology developer Blykalla and construction firm Peab have signed a memorandum of understanding to explore a long-term collaboration on the construction and deployment of Blykalla's SEALER reactor.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "Sweden"
+    ],
+    "matches": [
+     "design:sealer",
+     "project:NO-SVAL",
+     "project:SE-NORRS",
+     "project:SE-UNTRA",
+     "vendor:sealer"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "lead-cooled"
+    ],
+    "steps": [
+     "construction",
+     "memorandum",
+     "signed"
+    ],
+    "decision": "pass",
+    "reason": "tracked project; tracked design; step: construction, memorandum, signed"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The Blykalla and Peab MoU is a vendor and construction contractor collaboration on reactor building civil design, with no site and no plant owner. It is a supply-chain deal, which the filter rules out. The background facts are either already held by SE-NORRS, SE-UNTRA and the SEALER design record, or are covered by separate source articles: the Norrsundet and Untra applications, the state aid applications and the SSM preliminary decision application.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/edf-awards-eur12-billion-contract-for-construction-of-six-epr2-nuclear-power-plants-12-2-2026",
+   "title": "EDF Awards €12 Billion Contract For Construction Of Six EPR2 Nuclear Power Plants",
+   "summary": "France’s state power company EDF has awarded a €12bn ($12.8bn) civil engineering contract for the construction of six EPR2 reactors to the NEXEN-EPR2 consortium. The consortium comprises of Eiffage Génie Civil, Bouygues Travaux Publics, Vinci Construction Grands Projets, NGE Génie Civil and Razel-Bec. The contract is for the execution of the main civil engineering works for three pairs of EPR2 reactors at the existing Penly, Gravelines and Bugey nuclear power plant sites. Each site will have two EPR2 units.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "France",
+     "Poland"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "project:PL-PATNOW",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec",
+     "vendor:newcleo",
+     "vendor:nuward"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "SMR",
+     "AMR"
+    ],
+    "steps": [
+     "investment decision",
+     "construction",
+     "application",
+     "agreement",
+     "contract",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: investment decision, construction, application",
+    "first_look": "Large reactor only: EPR2"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers EDF's civil engineering contract and investment decision for six EPR2 units, which are large reactors and out of scope. Macron's announcement of eight more EPR2 units is a company and programme plan, not a new law, support scheme or SMR strategy. The France policy row already records the eight further units.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-22/article-8602/a-year-for-the-books/",
+   "title": "A year for the books",
+   "summary": "Mark Peterspresident@ans.org Naturally, December is a time to reflect on the past 12 months. As we approach the start of a new year, the nuclear community in particular has a lot to reflect on. There were the attention-­grabbing headlines: five very small reactors going critical, five states seriously considering partnering with the Department of Energy on the front and back ends of the fuel cycle, and bold plans for 10 new gigawatt-­scale reactors. There were other stories that were no less important. The Army selected its partners for the Janus Program, the Nuclear Regulatory Commission continued working on the most significant overhaul of its rules and regulations in its 51-­year history, and the tech industry struck dozens of partnerships with nuclear operators and start-­ups alike on everything from uprates to plant restarts to potential new builds. This list does not even begin to comprehensively recap the noteworthy developments of the past year.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "selected"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-21/article-8690/xenergy-to-explore-siting-xe100-plants-in-pennsylvania-western-us/",
+   "title": "X-energy to explore siting Xe-100 plants in Pennsylvania, western U.S.",
+   "summary": "X-energy has its sights set on more locations for its Xe-100 reactor, according to a pair of recent announcements. On Monday, the reactor developer stated that it had reached a joint development agreement (JDA) with Amazon and Vistra to determine the feasibility of a new nuclear facility of 12 Xe-100s at Vistra’s Beaver Valley plant in Shippingport, Pa., a project that Amazon would cofund. Such a plant would generate up to 960 MW of new nuclear capacity for the PJM Interconnection area.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "design:xe-100",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "feasibility",
+     "agreement"
+    ],
+    "decision": "pass",
+    "reason": "tracked design; step: feasibility, agreement"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The new steps are US joint development and preliminary agreements for Xe-100 plants at Beaver Valley and Tract sites. These are non-European deals that do not move the design's maturity. The Long Mott construction permit and the UK GDA request are already in the tracker, and the UK pipeline acceptance is mentioned only in passing with no date.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-21/article-8606/strengthening-weaponsgrade-heu-detection-an-leu-nuclear-fuel-cycle-case-study/",
+   "title": "Strengthening weapons-grade HEU detection: An LEU nuclear fuel cycle case study",
+   "summary": "The diversion of uranium by nefarious actors and the illicit trafficking of weapons-grade high-enriched uranium pose grave threats to security around the world. WGHEU materials (defined as uranium enriched to >90 percent uranium-235) in the wrong hands could result in catastrophic impacts through acts of terrorism, for example. For decades, nonproliferation treaties and national and international institutions have sought to counter the threat by securing or reducing HEU inventories around the world, developing alternatives to HEU, and improving radiation detection systems to detect HEU at facilities that process it and in transit, such as at border crossings and ports.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:ap300"
+    ],
+    "smr_terms": [
+     "advanced reactor",
+     "molten salt"
+    ],
+    "steps": [
+     "environmental impact",
+     "feasibility",
+     "agreement",
+     "contract",
+     "review"
+    ],
+    "decision": "pass",
+    "reason": "Full text: SMR term; step: environmental impact, feasibility, agreement",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The article covers a US research study on adding uranium-232 to the LEU fuel cycle to help detect weapons-grade HEU. It is a fuel cycle and nonproliferation topic outside Europe, with no SMR project, design step or European policy change, so it fails the place, technology and concrete-step tests.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-21/article-8680/oklo-and-lightbridge-expand-mou-to-cover-fuel-recycling-testing/",
+   "title": "Oklo and Lightbridge expand MOU to cover fuel recycling, testing",
+   "summary": "Oklo and Lightbridge announced on December 17 that they have updated their memorandum of understanding, which they originally signed in January 2025. Among its proposals, the new arrangement calls for the companies to explore pathways for Oklo to supply Lightbridge with uranium for fuel fabrication via Oklo’s proposed recycling facility. It also allows Lightbridge to test its fuel in Oklo’s test reactor and potentially supply fuel for Oklo’s planned isotope production reactors.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [
+     "France"
+    ],
+    "matches": [
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "vendor:ap300",
+     "vendor:newcleo"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "feasibility",
+     "memorandum",
+     "approved",
+     "contract",
+     "selected",
+     "review",
+     "signed",
+     "site",
+     "MoU"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; step: construction, feasibility, memorandum",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is a US fuel-cycle MoU between Oklo and Lightbridge on fuel supply, testing and co-location in Idaho. It fails the place test because it concerns US activity, and it fails the technology test because it is a fuel and supply-chain deal. Neither Oklo Aurora nor Lightbridge is a tracked design. The newcleo and Curio mention is only a teaser for another article and gives no dated step here.",
+    "event_date": "2026-12-17",
+    "error": null
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/lagradsremiss/2026/12/skarpta-regler-for-renare-luft/",
+   "title": "Skärpta regler för renare luft",
+   "summary": "I lagrådsremissen föreslås ändringar i miljöbalken för att genomföra EU:s nya luftkvalitetsdirektiv.",
+   "published": "2026-12-21",
+   "screen": {
+    "countries": [
+     "Europe"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gevh",
+   "source_name": "GE Vernova, press releases",
+   "tier": 2,
+   "url": "https://www.gevernova.com/news/press-releases",
+   "title": "GE Vernova, press releases: new text on the page",
+   "summary": "690 Results\nDecember 21, 2026\nGE Vernova Signs Agreement to Deploy SF6-Free Technology Across Poland’s Power Grid\nWarsaw, Poland – 21 December 2026 – GE Vernova (NYSE: GEV) today announced it has signed a two-year frame agreement that will provide Tauron Dystrybucja S.A., Poland’s largest electricity Distribution System Operator (DSO), with a first order of 200+ of its industry-leading CO2O2 145 kV live tank circuit breakers.",
+   "published": "2026-12-22",
+   "page_change": true,
+   "new_lines": 4,
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 29701,
+  "output": 2508,
+  "cache_read": 30474
+ }
+}
