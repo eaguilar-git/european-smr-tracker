@@ -1,0 +1,615 @@
+{
+ "date": "2026-12-23",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "51 entries, 7 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 2 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 4 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 4 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "changed: 14 new lines"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 9,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/akkuyu-units-mark-construction-landmarks",
+   "title": "Akkuyu units mark construction landmarks",
+   "summary": "Concreting of the inner walls of the third unit at Turkey's Akkuyu nuclear power plant has been completed. At unit 2 the passive core flooding system is in place. Meanwhile, preparations continue for the start-up of the first unit.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "Turkey"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: VVER-1200"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/czech-measures-meet-eu-state-aid-rules-commission-concludes",
+   "title": "Czech measures meet EU state aid rules, European Commission concludes",
+   "summary": "Following a year-long investigation, the European Commission has approved, under EU State aid rules, a Czech support package for the construction and operation of two new reactors at the Dukovany nuclear power plant site.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "Czechia",
+     "Europe"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "state aid",
+     "approved",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Nuclear policy, Czechia, Europe: state aid"
+   },
+   "model": {
+    "relevant": true,
+    "reason": "Dukovany II uses large APR1000 reactors, so it is outside the technology test. However, European Commission approval of a Czech state support scheme for new nuclear build falls under the national policy exception and replaces the Czechia 'State support for new build' row, which still says the Commission is investigating.",
+    "event_date": "2026-12",
+    "error": null
+   },
+   "changes": [
+    {
+     "op": "set_policy",
+     "record_id": "Czechia",
+     "fields": {
+      "topic": "State support for new build",
+      "status": "State aid approved",
+      "strength": "2",
+      "detail": "The European Commission approved Czech state aid for two new Dukovany II units, comprising a 40-year two-way contract for difference, a state loan covering full construction costs and a risk-sharing mechanism.",
+      "date": "2026-12"
+     },
+     "quote": "Following a year-long investigation, the European Commission has approved, under EU State aid rules, a Czech support package for the construction and operation of two new reactors at the Dukovany nuclear power plant site.",
+     "check_no": 4,
+     "outcome": "written",
+     "source_id": "WNN_20261223_1",
+     "flag": "rests on trade press only; changes a country's policy"
+    }
+   ]
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/plant-uprates-expected-to-add-1049-mw-to-us-grid",
+   "title": "Plant uprates expected to add 1,049 MW to US grid",
+   "summary": "US nuclear power plant operators plan to add about 1,049 MW of nuclear capacity additions through planned uprates by 2034, according to reports filed with the Energy Information Administration.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "filed"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/nukem-and-uzatom-form-joint-venture",
+   "title": "Nukem and UzAtom form joint venture",
+   "summary": "Germany's Nukem Technologies Engineering Services GmbH has established a joint venture with UzAtom - Uzbekistan's nuclear development agency - primarily to act as the owner-engineer during the construction of an integrated nuclear power plant in the Central Asian country.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "Germany"
+    ],
+    "matches": [],
+    "smr_terms": [
+     "small modular reactors",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "joint venture",
+     "construction",
+     "memorandum",
+     "signed",
+     "MoU",
+     "JV"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Germany; SMR term; step: joint venture, construction, memorandum",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The joint venture concerns a nuclear power plant in Uzbekistan, which is outside Europe. It is a deal by a European firm abroad and does not move the maturity of any tracked design.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/dutch-state-acquires-majority-stake-in-epz",
+   "title": "Dutch state acquires majority stake in EPZ",
+   "summary": "The Dutch government has finalised its acquisition of 70% of the shares of EPZ, the operator of the Borssele nuclear power plant in the Netherlands. The shares have been transferred to NEO NL.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [
+     "Germany",
+     "Netherlands"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "agreement"
+    ],
+    "decision": "pass",
+    "reason": "Full text: Nuclear policy, Germany, Netherlands: energy policy",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns the Dutch state acquiring a stake in EPZ, operator of the existing Borssele plant, to prepare for a possible operating-life extension. This involves no SMR project, signal or design. It also is not a national law, support scheme or SMR strategy being adopted or changed, so the Policy sheet does not change either.",
+    "event_date": "2026-12",
+    "error": null
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/pre-licence-milestones-for-oranos-us-enrichment-project",
+   "title": "Pre-licence milestones for Orano's US enrichment project",
+   "summary": "Orano has taken final ownership of the land in Tennessee where the Project IKE uranium enrichment facility is to be built - and the US nuclear regulator has made its preliminary recommendation that the plant should be licensed.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant",
+   "title": "BWXT to 'nearly quadruple' TRISO capacity at Virginia plant",
+   "summary": "BWX Technologies said it is investing in expanding its TRISO fuel manufacturing capabilities in Lynchburg, Virginia, to support growing customer demand.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/taiwan-s-taipower-submits-formal-plan-to-restart-kuosheng-reactors-12-3-2026",
+   "title": "Taiwan’s Taipower Submits Formal Plan To Restart Kuosheng Reactors",
+   "summary": "Taiwan’s state-owned electricity provider has submitted a formal plan to restart the Kuosheng nuclear power station, marking another step towards reversing the island’s longstanding nuclear phaseout policy amid concerns over energy security and rising electricity demand. Taiwan Power Co, known as Taipower, submitted the proposal to the Nuclear Safety Commission (NSC) on 18 December, seeking regulatory approval to reactivate the facility, about 30 km northeast of the capital Taipei. The application came less than three weeks after voters approved the reversal of Taiwan’s “nuclear-free homeland” policy.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [
+     "Germany",
+     "Sweden",
+     "Europe"
+    ],
+    "matches": [
+     "project:NO-SVAL",
+     "project:SE-NORRS",
+     "project:SE-UNTRA",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec",
+     "vendor:nuward",
+     "vendor:sealer"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "application",
+     "agreement",
+     "submitted",
+     "approved",
+     "contract",
+     "approval",
+     "licence",
+     "site",
+     "JV"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; SMR term; step: construction, application, agreement",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns the restart of large boiling water reactors at Kuosheng in Taiwan, which is outside Europe and involves no tracked or small modular design. The related headlines (Blykalla, Holtec Uzbekistan) are only links, with no article text, dates or facts.",
+    "event_date": "2026-12-18",
+    "error": null
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/european-commission-approves-state-aid-for-two-new-nuclear-reactors-in-czech-republic-12-3-2026",
+   "title": "European Commission Approves State Aid For Two New Nuclear Reactors In Czech Republic",
+   "summary": "The European Commission on 22 December approved Czech government support for the construction and operation of two new large-scale nuclear power reactors at the Dukovany nuclear power station. The project, with estimated construction costs reported at €23bn-€30bn ($24.5bn-$32bn), will add more than 1,900 MW of low-carbon electricity generation capacity and will contribute to the decarbonisation of the Czech Republic’s electricity sector and to the security of electricity supply, the commission said in a statement. The project comprises two new APR1000 pressurised water reactor units at Dukovany, in the southern Czech Republic, about 50 km from the border with Austria. The reactors will be supplied by South Korea’s Korea Hydro & Nuclear Power.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [
+     "Austria",
+     "Czechia",
+     "Europe"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction",
+     "state aid",
+     "approved"
+    ],
+    "decision": "pass",
+    "reason": "Nuclear policy, Austria, Czechia, Europe: state aid"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns state aid for two large APR1000 units at Dukovany. Under the national policy exception this would update Czechia's 'State support for new build' row, but the Policy sheet already records the Commission's December 2026 approval of the Dukovany II aid package with the same details. There is no new fact for the tracker.",
+    "event_date": "2026-12-22",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-23/article-8694/swiss-researchers-develop-theory-to-explain-lh-transition-in-tokamaks/",
+   "title": "Swiss researchers develop theory to explain L–H transition in tokamaks",
+   "summary": "A team of scientists at the Swiss Plasma Center (SPC) of the École Polytechnique Fédérale de Lausanne (EPFL) in Lausanne, Switzerland, has developed a theory addressing decades-old questions about how fusion plasmas enter a state of improved energy confinement. This state is the “L–H transition” in tokamaks, when low plasma confinement (L-mode) changes to high plasma confinement (H-mode).",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [
+     "Switzerland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-22/article-8693/doe-proposes-removing-replacing-alara/",
+   "title": "DOE proposes removing, replacing ALARA",
+   "summary": "p.p1 {margin: 0.0px 0.0px 8.0px 0.0px; font: 10.0px Verdana; color: #000000} The Department of Energy has issued a notice of proposed rulemaking stating its intent to update its regulations covering limits for radiation exposure. The most notable proffered change is the removal of the long-standing “as low as reasonably achievable” (ALARA) principle from 10 CFR Part 835 and related rules governing exposure limits. In its place, the DOE is seeking to implement a graded approach to radiation dosages that allows for more stringent protections to be enacted when an individual approaches a regulatory limit, as opposed to requiring the strictest protections at all times.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Large reactor only: AP1000"
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-22/article-8692/argentina-seeks-developers-interested-in-smr-deployment/",
+   "title": "Argentina seeks developers interested in SMR deployment",
+   "summary": "Argentina’s Nucleoeléctrica has launched a request for proposals (RFP) to gather details from developers interested in deploying a small modular reactor adjacent to the Atucha nuclear power plant, north of Buenos Aires. According to the December 19 announcement, the power plant operator seeks private developers who could deploy an SMR with a generating capacity between 200 MWe and 400 MWe.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [
+     "France",
+     "Romania",
+     "Sweden",
+     "United Kingdom",
+     "Turkey"
+    ],
+    "matches": [
+     "design:bwrx-300",
+     "design:xe-100",
+     "project:RO-DOIC",
+     "project:SE-STUDS",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec",
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactor",
+     "modular reactor",
+     "SMRs",
+     "SMR"
+    ],
+    "steps": [
+     "first concrete",
+     "construction",
+     "application",
+     "agreement",
+     "submitted",
+     "applied",
+     "license",
+     "paused",
+     "halted",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; tracked design; step: first concrete, construction, application",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The Nucleoeléctrica RFP for an SMR at Atucha is in Argentina, outside Europe, and concerns the ACR-300, which is not a tracked design, so the out-of-Europe exception does not apply. The teaser snippets on Studsvik, Doicești and X-energy carry no dated facts beyond the current records.",
+    "event_date": "2026-12-19",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-22/article-8691/ornl-researchers-use-machine-learning-to-analyze-msr-fuel-component/",
+   "title": "ORNL researchers use machine learning to analyze MSR fuel component",
+   "summary": "In a boost for the development of commercially viable molten salt reactors, a team led by scientists from Oak Ridge National Laboratory has used simulations on the Oak Ridge Leadership Computing Facility’s Frontier supercomputer to produce “the most accurate description yet” of the atomic structure of molten thorium tetrachloride (ThCl4). The findings, which subsequently were validated by Raman spectroscopic analysis, are important for MSR development, because ThCl4 is being investigated as a potential component of fuels for MSRs.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:ap300",
+     "vendor:copenhagen-atomics"
+    ],
+    "smr_terms": [
+     "molten salt"
+    ],
+    "steps": [
+     "memorandum",
+     "signed",
+     "MoU"
+    ],
+    "decision": "pass",
+    "reason": "Full text: SMR term; step: memorandum, signed, MoU",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item covers basic US research at ORNL on molten thorium tetrachloride, with no European project, no named developer step and no move in the maturity of any tracked design. The Copenhagen Atomics and Urenco teaser is a fuel and supply-chain deal, which is out of scope, and it is not dated in this item.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/sveriges-internationella-overenskommelser/2025/06/so-20263/",
+   "title": "Avtal mellan Konungariket Sverige och Republiken Estland om verkställighet av svenska fängelsestraff i Estland",
+   "summary": "Regeringen beslutade den 17 juni 2025 att underteckna avtalet. Regeringen beslutade den 30 juni 2026 att godkänna avtalet. Avtalet trädde i kraft den 5 augusti 2026 efter notväxling.",
+   "published": "2025-06-17",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/sveriges-internationella-overenskommelser/2026/06/so-20262/",
+   "title": "Avtal mellan Konungariket Sveriges regering och Republiken Uzbekistans regering om ett heltäckande migrations- och rörlighetspartnerskap",
+   "summary": "Regeringen beslutade den 27 mars 2025 att ingå avtalet. Avtalet trädde i kraft den 1 juli 2026 efter notväxling.",
+   "published": "2026-06-09",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/sveriges-internationella-overenskommelser/2025/10/so-20261/",
+   "title": "Avtal mellan Konungariket Sveriges regering och Republiken Polens regering om ömsesidigt skydd av säkerhetsskyddsklassificerade uppgifter",
+   "summary": "Regeringen beslutade den 27 mars 2025 att ingå avtalet. Avtalet trädde i kraft den 1 juli 2026 efter notväxling.",
+   "published": "2025-10-29",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/departementsserien-och-promemorior/2026/12/mervardesskatt-pa-parkeringsplatser-i-anslutning-till-bostader--atgarder-for-att-neutralisera-mervardesskattekostnaden/",
+   "title": "Mervärdesskatt på parkeringsplatser i anslutning till bostäder – åtgärder för att neutralisera mervärdesskattekostnaden",
+   "summary": "Regeringskansliet beslutade den 19 mars 2026 att ge kammarrättslagmannen Petter Classon i uppdrag att biträda Finansdepartementet med att se över de mervärdesskatterättsliga reglerna som berör hyresvärdars och bostadsrättsföreningars uthyrning av parkeringsplats till sina lokalhyresgäster, bostadshyresgäster och bostadsrättshavare (Fi 2026:B). Uppdraget ska redovisas senast den 22 december 2026.",
+   "published": "2026-12-22",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "paa",
+   "source_name": "PAA (Polish nuclear regulator), news",
+   "tier": 1,
+   "url": "https://www.gov.pl/web/paa/wiadomosci",
+   "title": "PAA (Polish nuclear regulator), news: new text on the page",
+   "summary": "Platforma Szkoleniowa Administracji Publicznej oraz System Zapewnienia Usług Chmurowych – ZUCH będą czasowo niedostępne.\nOd 23 grudnia 2026 r. godz. 17.00 do 28 grudnia 2026 r. godz. 07.00 prowadzimy zaplanowane prace serwisowe. Przepraszamy za utrudnienia.\n22.12.2026\nWeta Prezydenta uderzają w bezpieczeństwo państwa i sprawiedliwe wybory\n19.12.2026 Kraków\nPremier w Krakowie: Ludzi dobrej woli jest więcej\n18.12.2026\nPolska wzmacnia bezpieczeństwo. Unijne środki na obronność i ochronę obywateli\nBez podwyżek cen gazu w 2027 r. Skuteczna ochrona milionów polskich rodzin\n23.12.2026 Terespol\n200 mln zł dla Straży Granicznej na rozbudowę systemu antydronowego na całej granicy z Rosją, Białorusią i Ukrainą\n23.12.2026\nWicepremier Kosiniak-Kamysz: rok 2027 to czas inwestycji w daleki, precyzyjny zasięg, drony i systemy antydronowe oraz sztuczną inteligencję.\nBezpieczna podróż z mObywatelem – usługi i dokumenty, które mogą się przydać",
+   "published": "2026-12-23",
+   "page_change": true,
+   "new_lines": 14,
+   "screen": {
+    "countries": [
+     "Poland"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [
+  {
+   "op": "set_policy",
+   "record_id": "Czechia",
+   "fields": {
+    "topic": "State support for new build",
+    "status": "State aid approved",
+    "strength": "2",
+    "detail": "The European Commission approved Czech state aid for two new Dukovany II units, comprising a 40-year two-way contract for difference, a state loan covering full construction costs and a risk-sharing mechanism.",
+    "date": "2026-12"
+   },
+   "quote": "Following a year-long investigation, the European Commission has approved, under EU State aid rules, a Czech support package for the construction and operation of two new reactors at the Dukovany nuclear power plant site.",
+   "check_no": 4,
+   "outcome": "written",
+   "source_id": "WNN_20261223_1",
+   "flag": "rests on trade press only; changes a country's policy",
+   "item": "https://www.world-nuclear-news.org/articles/czech-measures-meet-eu-state-aid-rules-commission-concludes"
+  }
+ ],
+ "held": [],
+ "flagged": [
+  {
+   "op": "set_policy",
+   "record_id": "Czechia",
+   "fields": {
+    "topic": "State support for new build",
+    "status": "State aid approved",
+    "strength": "2",
+    "detail": "The European Commission approved Czech state aid for two new Dukovany II units, comprising a 40-year two-way contract for difference, a state loan covering full construction costs and a risk-sharing mechanism.",
+    "date": "2026-12"
+   },
+   "quote": "Following a year-long investigation, the European Commission has approved, under EU State aid rules, a Czech support package for the construction and operation of two new reactors at the Dukovany nuclear power plant site.",
+   "check_no": 4,
+   "outcome": "written",
+   "source_id": "WNN_20261223_1",
+   "flag": "rests on trade press only; changes a country's policy",
+   "item": "https://www.world-nuclear-news.org/articles/czech-measures-meet-eu-state-aid-rules-commission-concludes"
+  }
+ ],
+ "usage": {
+  "input": 23773,
+  "output": 1887,
+  "cache_read": 30474
+ }
+}
