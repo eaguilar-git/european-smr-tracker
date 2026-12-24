@@ -1,0 +1,266 @@
+{
+ "date": "2026-12-24",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "49 entries, 3 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 2 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": false,
+   "detail": "HTTPSConnectionPool(host='www.gov.pl', port=443): Max retries exceeded with url: /web/paa/wiadomosci (Caused by NewConnectionError(\"HTTPSConnection(host='www.gov.pl', port=443): Failed to establish a "
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 5,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/work-on-first-hualong-one-20-demonstration-unit-progresses",
+   "title": "Work on first Hualong One 2.0 demonstration unit progresses",
+   "summary": "Excavation work for the nuclear island of unit 3 at the Jinqimen nuclear power plant - the first Hualong One 2.0 demonstration project - has begun, China National Nuclear Corporation announced.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "Large reactor only: Hualong",
+    "second_look": "full text: Large reactor only: Hualong"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/kairos-reserves-omterra-turbine-production-capacity",
+   "title": "Kairos 'reserves' Omterra turbine production capacity",
+   "summary": "Kairos Power has signed a slot reservation agreement with Omterra that reserves engineering and manufacturing capacity for Kairos Power's Hermes 2 Demonstration Plant in Oak Ridge, Tennessee, USA.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "agreement",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/nuclear-energys-key-moments-in-2026",
+   "title": "Nuclear energy's key moments in 2026",
+   "summary": "There were 8 grid connections and 15 construction starts for nuclear power reactors in 2026. Were they the most-read World Nuclear News stories? And what has World Nuclear Association Director General Sama Bilbao y León picked out as her key moments of 2026? Read a month-by-month summary, and listen to the full podcast episode.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design",
+    "second_look": "full text: Out of scope topic: fusion"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/dutch-government-finalises-eur115-million-acquisition-of-borssele-nuclear-plant-share-12-3-2026",
+   "title": "Dutch Government Finalises €115 Million Acquisition Of Borssele Nuclear Plant Share",
+   "summary": "The Dutch government has finalised its acquisition of 70% of EPZ, operator of the Borssele nuclear power station in Zeeland, for €115.7m ($123.7m). The shares, bought from Zeeuwse Energie Houdstermaatschappij (ZEH Energy), were transferred to state-owned entity NEO NL, giving the state an indirect majority stake. German energy company RWE retains the remaining 30%. The sellers – the Province of Zeeland and Zeeland municipalities – had said they saw no role for themselves in extending Borssele’s operating life. The province had warned that Borssele would otherwise have to close.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [
+     "Germany",
+     "Netherlands",
+     "Europe"
+    ],
+    "matches": [
+     "project:BE-MOL",
+     "project:FR-NEWCLEO",
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:holtec",
+     "vendor:newcleo",
+     "vendor:nuward"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "agreement",
+     "contract",
+     "chose",
+     "site",
+     "JV"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; SMR term; step: construction, agreement, contract",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns the state's purchase of a 70% share in EPZ to extend the operating life of the existing large Borssele reactor, which is outside the technology scope. The Nuclear Energy Act amendment is mentioned only as undated background and does not change the Netherlands' existing 'Supports new build' policy row. The SMR funding reference dates from October 2025 and is not new.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-23/article-8696/status-check-where-are-the-rpp-reactors-today/",
+   "title": "Status check: Where are the RPP reactors today?",
+   "summary": "2026 was chock-full of headlines counting off milestone after milestone from the companies involved in the Department of Energy’s Reactor Pilot Program (and the closely related Nuclear Energy Launch Pad). Executive Order 14301 challenged private companies to reach criticality with test reactors by July 4. Four companies met that goal by the deadline, and two more have achieved criticality since then. The accomplishments of those six companies beg an obvious question: What comes next? What will happen to the reactors turned on in 2026? The answer is different for each company.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "vendor:ap300"
+    ],
+    "smr_terms": [
+     "microreactor"
+    ],
+    "steps": [
+     "authorization",
+     "construction",
+     "application",
+     "memorandum",
+     "agreement",
+     "approved",
+     "approval",
+     "selected",
+     "funding",
+     "signed",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: SMR term; step: authorization, construction, application",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The article covers US Reactor Pilot Program test reactors (Antares, Valar, Deployable, Aalo, Oklo, Radiant), none of which is a design tracked in the Designs sheet or linked to a European project. Steps outside Europe count only when they move the maturity of a tracked design, so the item fails the place test. The passing mention of Westinghouse concerns a motor acquisition, not the AP300.",
+    "event_date": "",
+    "error": null
+   }
+  },
+  {
+   "source": "ans",
+   "source_name": "ANS Nuclear Newswire",
+   "tier": 3,
+   "url": "https://www.ans.org/news/2026-12-23/article-8695/taipower-eyes-kuosheng-restart/",
+   "title": "Taipower eyes Kuosheng restart",
+   "summary": "The potential return of nuclear power to Taiwan continues to gain momentum as one of the country’s shuttered power plants may come back on line. According to multiple news outlets, on December 18, Taiwan Power Co. (Taipower) submitted a plan to Taiwan’s Nuclear Safety Commission to restart the two-unit Kuosheng plant and renew its license accordingly. A Yahoo! Finance Taiwan report noted that the submission of a plan does not guarantee a restart. Taipower said the review process is conducted according to Taiwanese law.",
+   "published": "2026-12-23",
+   "screen": {
+    "countries": [],
+    "matches": [
+     "project:UK-COTTAM",
+     "project:UK-H160",
+     "vendor:ap300",
+     "vendor:holtec"
+    ],
+    "smr_terms": [],
+    "steps": [
+     "submitted",
+     "contract",
+     "license",
+     "review"
+    ],
+    "decision": "pass",
+    "reason": "Full text: tracked project; step: submitted, contract, license",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns Taipower's plan to restart the large Kuosheng reactors (985 MWe each) in Taiwan. This is outside Europe, involves large reactors rather than an SMR, and does not move the maturity of any tracked design. The Holtec mention is only a spent fuel storage contract, which is also out of scope.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 10480,
+  "output": 1215,
+  "cache_read": 10158
+ }
+}
