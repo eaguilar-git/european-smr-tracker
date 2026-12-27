@@ -1,0 +1,86 @@
+{
+ "date": "2026-12-27",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "41 entries, 0 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": false,
+   "detail": "HTTPSConnectionPool(host='www.gov.pl', port=443): Max retries exceeded with url: /web/paa/wiadomosci (Caused by NewConnectionError(\"HTTPSConnection(host='www.gov.pl', port=443): Failed to establish a "
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 0,
+ "items": [],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 0,
+  "output": 0,
+  "cache_read": 0
+ }
+}
