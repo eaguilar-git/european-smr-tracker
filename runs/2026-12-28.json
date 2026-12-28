@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-28",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "37 entries, 0 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "uk_anp",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "changed: lines removed only, nothing new"
+  },
+  {
+   "source": "ensreg",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "changed: 3 new lines"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 0,
+ "items": [
+  {
+   "source": "gevh",
+   "source_name": "GE Vernova, press releases",
+   "tier": 2,
+   "url": "https://www.gevernova.com/news/press-releases",
+   "title": "GE Vernova, press releases: new text on the page",
+   "summary": "691 Results\nGE Vernova Hosts ‘Innovators Play Land’ in Bengaluru, Announces Local Grants to Inspire and Train Next Generation Innovators in India\nBengaluru, India, December 1, 2026: GE Vernova today announced a combined CSR grant commitment of over INR 2 crore, as part of its ongoing efforts to contribute to India’s energy ecosystem. The local CSR grant* will focus on training the next generation of innovators, supporting homegrown energy technology startups and advancing skills development in renewable energy technologies.",
+   "published": "2026-12-28",
+   "page_change": true,
+   "new_lines": 3,
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "grant"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 0,
+  "output": 0,
+  "cache_read": 0
+ }
+}
