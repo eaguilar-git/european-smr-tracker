@@ -1,0 +1,142 @@
+{
+ "date": "2026-12-29",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "33 entries, 0 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 1 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 1,
+ "items": [
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/russia-begins-physical-startup-of-turkey-s-first-nuclear-power-plant-12-2-2026",
+   "title": "Russia Begins Physical Startup Of Turkey’s First Nuclear Power Plant",
+   "summary": "Russia’s state nuclear corporation Rosatom has begun the physical startup of Unit 1 at Turkey’s first commercial nuclear power station, director-general Alexey Likhachev said on 28 December. Likhachev said fuel is planned to be loaded into the Akkuyu-1 reactor in the first quarter of 2027 and the plant is expected to supply its first electricity in late March or early April. Rosatom is building the facility on Turkey’s Mediterranean coast in Mersin province under a 2010 agreement reported to be worth nearly $25bn (€23bn). Four reactor units are under construction and work on the remaining units is continuing, Likhachev said.",
+   "published": "2026-12-29",
+   "screen": {
+    "countries": [
+     "Germany",
+     "Turkey"
+    ],
+    "matches": [
+     "vendor:nuward"
+    ],
+    "smr_terms": [
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "construction",
+     "agreement",
+     "contract",
+     "site",
+     "JV"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Germany, Turkey; SMR term; step: construction, agreement, contract",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item concerns Akkuyu-1 in Turkey, a large VVER-1200 reactor, which fails the technology test. Mentions of Sinop and Thrace plans are not concrete steps by a named party, and there is no national policy adoption.",
+    "event_date": "2026-12-28",
+    "error": null
+   }
+  },
+  {
+   "source": "gov_se",
+   "source_name": "Government of Sweden, press releases",
+   "tier": 1,
+   "url": "https://www.regeringen.se/rattsliga-dokument/skrivelse/2026/12/skr.-20262732",
+   "title": "Riksrevisionens rapport om Skatteverkets åtgärder mot felaktiga avdrag",
+   "summary": "Riksrevisionen har i rapporten Riksrevisionens rapport När deklarationen inte stämmer – Skatteverkets åtgärder mot felaktiga avdrag (RiR 2026:14) granskat Skatteverkets åtgärder mot felaktiga avdrag i privatpersoners inkomstdeklarationer",
+   "published": "2026-12-29",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 2055,
+  "output": 126,
+  "cache_read": 0
+ }
+}
