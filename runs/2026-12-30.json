@@ -1,0 +1,212 @@
+{
+ "date": "2026-12-30",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "33 entries, 4 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 1 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 3,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/indonesia-positive-preliminary-assessment-of-floating-power-plant-design",
+   "title": "Indonesia gives positive preliminary assessment of floating power plant design",
+   "summary": "Rosatom says a preliminary safety review carried out by Indonesia's nuclear regulator of the planned floating power plant unit with two RITM-200M small modular reactors found \"no fundamental obstacles regarding safety principles … identified at this stage\".",
+   "published": "2026-12-30",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [
+     "small modular reactors"
+    ],
+    "steps": [
+     "review"
+    ],
+    "decision": "out",
+    "reason": "Not about Europe or a tracked design",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way",
+   "title": "Construction of innovative Chinese nuclear project fully under way",
+   "summary": "With the pouring of the first concrete for the nuclear island of the second Hualong One reactor at the site, all three reactors that form the initial phase of the Jiangsu Xuwei Nuclear Heating and Power Plant are now under construction.",
+   "published": "2026-12-30",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "first concrete",
+     "construction",
+     "site"
+    ],
+    "decision": "out",
+    "reason": "Large reactor only: Hualong",
+    "second_look": "full text: Not about Europe or a tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/candu-exports-would-be-worth-billions-for-canada-study-finds",
+   "title": "Candu exports would be worth billions for Canada, study finds",
+   "summary": "Exporting a twin-unit Enhanced Candu 6 would generate CAD33.8 billion (USD23.4 billion) in GDP for Canada and support thousands of jobs during both construction and operations, an economic assessment has found.",
+   "published": "2026-12-30",
+   "screen": {
+    "countries": [],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "construction"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/ukraine-moving-ahead-with-deep-geological-repository-planning",
+   "title": "Ukraine moving ahead with deep geological repository planning",
+   "summary": "Ukraine, which has identified three sites as potential locations for permanently burying radioactive waste deep underground, has signed a memorandum of understanding with the organisation working on developing such a deep geological repository in Switzerland.",
+   "published": "2026-12-30",
+   "screen": {
+    "countries": [
+     "Switzerland",
+     "Ukraine"
+    ],
+    "matches": [],
+    "smr_terms": [],
+    "steps": [
+     "memorandum",
+     "signed"
+    ],
+    "decision": "out",
+    "reason": "No SMR term, tracked project or tracked design"
+   }
+  },
+  {
+   "source": "nucnet",
+   "source_name": "NucNet",
+   "tier": 3,
+   "url": "https://www.nucnet.org/news/china-pours-first-concrete-for-hualong-one-at-world-s-first-hybrid-nuclear-power-station-12-3-2026",
+   "title": "China Pours First Concrete For Hualong One At ‘World’s First’ Hybrid Nuclear Power Station",
+   "summary": "First concrete has been poured for the nuclear island of the second Hualong One nuclear power reactor at the site of a “world first” hybrid nuclear power station in Jiangsu province, eastern China. According to official announcements from China National Nuclear Power (CNNP), a subsidiary of China National Nuclear Corporation (CNNC), construction of Phase I of the Jiangsu Xuwei Nuclear Energy Heating and Power Plant is now fully underway, with all three units having officially started construction in 2026. The Jiangsu Xuwei project, owned and managed by CNNC subsidiary CNNC Suneng Nuclear Power Company, will consist of two Hualong One pressurised water reactor (PWR) units and a high-temperature gas-cooled reactor (HTGR) known as Chilong One.",
+   "published": "2026-12-30",
+   "screen": {
+    "countries": [
+     "Netherlands"
+    ],
+    "matches": [
+     "vendor:nuward"
+    ],
+    "smr_terms": [
+     "HTGR",
+     "AMR",
+     "SMR"
+    ],
+    "steps": [
+     "first concrete",
+     "construction",
+     "application",
+     "contract",
+     "approved",
+     "site"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Netherlands; SMR term; step: first concrete, construction, application",
+    "first_look": "Not about Europe or a tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "The item reports first concrete for a large Hualong One unit at Xuwei in China; it is outside Europe and concerns neither a large reactor in scope nor a design already in the tracker, so the non-European exception does not apply.",
+    "event_date": "2026-12-27",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 2784,
+  "output": 219,
+  "cache_read": 0
+ }
+}
