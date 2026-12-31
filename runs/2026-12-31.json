@@ -1,0 +1,127 @@
+{
+ "date": "2026-12-31",
+ "mode": "write",
+ "health": [
+  {
+   "source": "wnn",
+   "ok": true,
+   "detail": "28 entries, 1 new"
+  },
+  {
+   "source": "nei",
+   "ok": true,
+   "detail": "10 entries, 0 new"
+  },
+  {
+   "source": "nucnet",
+   "ok": true,
+   "detail": "15 entries, 0 new"
+  },
+  {
+   "source": "ans",
+   "ok": true,
+   "detail": "50 entries, 0 new"
+  },
+  {
+   "source": "asnr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "onr_news",
+   "ok": true,
+   "detail": "16 entries, 0 new"
+  },
+  {
+   "source": "gov_se",
+   "ok": true,
+   "detail": "100 entries, 0 new"
+  },
+  {
+   "source": "paa",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "rr_smr",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "gevh",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "fortum",
+   "ok": true,
+   "detail": "24 entries, 0 new"
+  },
+  {
+   "source": "cez",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "last_energy",
+   "ok": true,
+   "detail": "unchanged"
+  },
+  {
+   "source": "steady",
+   "ok": true,
+   "detail": "unchanged"
+  }
+ ],
+ "second_look_fetches": 1,
+ "items": [
+  {
+   "source": "wnn",
+   "source_name": "World Nuclear News",
+   "tier": 3,
+   "url": "https://www.world-nuclear-news.org/articles/in-quotes-what-to-watch-out-for-in-2027",
+   "title": "In quotes: What to watch out for in 2027",
+   "summary": "What are the main priorities, the key events and the likely big developments in new nuclear capacity in 2027? Here's an edited transcript of World Nuclear Association Director General Sama Bilbao y León's World Nuclear News podcast interview.",
+   "published": "2026-12-31",
+   "screen": {
+    "countries": [
+     "Sweden",
+     "Turkey",
+     "Europe"
+    ],
+    "matches": [
+     "vendor:xe-100"
+    ],
+    "smr_terms": [
+     "small modular reactors",
+     "small modular reactor",
+     "modular reactor",
+     "SMRs"
+    ],
+    "steps": [
+     "construction",
+     "signed",
+     "permit",
+     "review"
+    ],
+    "decision": "pass",
+    "reason": "Full text: European country: Sweden, Turkey, Europe; SMR term; step: construction, signed, permit",
+    "first_look": "No SMR term, tracked project or tracked design"
+   },
+   "model": {
+    "relevant": false,
+    "reason": "This is a forward-looking interview with no new dated step by a named party in Europe. The X-energy construction permit is already recorded as Xe-100 design milestone level 3, and Darlington, the Chinese SMR and the Akkuyu items are either forecasts or large reactors.",
+    "event_date": "",
+    "error": null
+   }
+  }
+ ],
+ "written": [],
+ "held": [],
+ "flagged": [],
+ "usage": {
+  "input": 3524,
+  "output": 134,
+  "cache_read": 0
+ }
+}
